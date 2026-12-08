@@ -83,13 +83,19 @@ function productionResults(result) {
 
   return `<section class="production-results" aria-labelledby="productionResultsTitle">
     <div class="flux-heading">
-      <div><p>${esc(result.target.name)} · ${esc(result.gene)}</p>
+      <div><p>${esc(result.name || result.target.name)} · ${esc(result.gene || result.enzyme)}</p>
       <h4 id="productionResultsTitle">Modeled production by scenario</h4></div>
       <span>${esc(result.method)}</span>
     </div>
     <div class="flux-body">
       ${productionInsights(result)}
-      <p class="flux-units">Maximum eugenol output in ${esc(result.unit)}</p>
+      <details class="notice${result.downstream_handoff ? ' green' : ''}">
+        <summary>What C4 passes to later processes</summary>
+        ${result.downstream_handoff ? `<p><strong>Molecular prediction</strong> can use the linked compound structure. Production scenarios describe potential supply under this model.</p>
+        <p><strong>Availability is unverified.</strong> Formulation can use the low, default and high supply scenarios for exploratory comparisons. Physical yield, batch quantities and dosing need measured data.</p>`
+        : '<p>This older saved run predates the C4 handoff record.</p>'}
+      </details>
+      <p class="flux-units">Maximum modeled output in ${esc(result.unit)}</p>
       <ul class="flux-legend" aria-label="Chart legend">
         <li><i class="flux-legend-bar" aria-hidden="true"></i>Nominal supply (${format(assumptions.precursor_capacity)})</li>
         <li><i class="flux-legend-range" aria-hidden="true"></i>Supply sensitivity (${format(lowSupply)}–${format(highSupply)})</li>
@@ -130,34 +136,214 @@ async function renderProduction() {
   }
   if (!stillViewing()) return;
 
-  const result = current.production;
-  const assumptions = config.assumptions;
-  const [lowSupply, highSupply] = assumptions.precursor_sensitivity_range;
+  const models = config.models;
+  const runs = current.production_runs || (current.production ? { eugenol: current.production } : {});
+  const searches = current.production_searches || {};
+  const latestSearch = Object.values(searches).find(search => search.input_revision + 1 === current.revision);
+  const selected = latestSearch?.compound || current.production?.compound
+    || (runs.eugenol ? 'eugenol' : Object.values(models).find(model => model.available)?.compound)
+    || 'eugenol';
   panel.innerHTML = `<div class="section-top"><div>
     <div class="panel-kicker">PROCESS 04 · C3 → C4</div>
     <h3>Genetic & production simulation</h3>
     <p class="subtle">Compare how hypothetical changes in enzyme capacity affect compound production in a pathway model.</p>
-    </div><span class="pill">${result ? 'C4 SAVED' : config.available ? 'READY' : 'HELD'}</span></div>
-    ${config.reason ? `<div class="notice">${esc(config.reason)}</div>` : ''}
-    ${config.target ? `<div class="notice green"><strong>${esc(config.target.name)}</strong> from Process 3 ·
-      ${esc(config.species)} leaves · ${esc(config.gene)} (eugenol synthase)
-      ${config.target.source_url ? ` · <a href="${esc(safeURL(config.target.source_url))}" target="_blank" rel="noopener">Compound evidence ↗</a>` : ''}</div>
-    <details class="notice"><summary>Model assumptions and evidence</summary>
-      <p>COBRApy maximizes eugenol output in a reduced steady-state pathway. The baseline enzyme capacity is ${assumptions.egs1_capacity}.
-      Knockdown halves this capacity, knockout removes the reaction, and the overexpression proxy doubles the capacity.
-      Precursor supply is ${assumptions.precursor_capacity} by default, with sensitivity checks at ${lowSupply} and ${highSupply}.</p>
-      ${config.sources.map(ref => `<p><a href="${esc(safeURL(ref.url))}" target="_blank" rel="noopener">${esc(ref.label)} ↗</a></p>`).join('')}
-    </details>` : ''}
-    ${config.available ? `<button class="button primary" id="runProduction">${result ? 'Rerun' : 'Run'} production scenarios →</button>` : ''}
-    ${result ? productionResults(result) : ''}`;
-  bind('runProduction', async () => {
-    const button = $('runProduction');
-    button.disabled = true;
-    try {
-      await mutate('production', {});
-      toast('Production scenarios saved as C4.');
-    } finally {
-      button.disabled = false;
+    </div><span class="pill" id="productionStatus"></span></div>
+    <label>Compound to simulate<select id="productionCompound">
+      ${Object.values(models).map(model => `<option value="${esc(model.compound)}" ${model.compound === selected ? 'selected' : ''}>
+        ${esc(model.name)}${runs[model.compound] ? ' · saved' : model.available ? '' : ' · unavailable'}</option>`).join('')}
+    </select></label>
+    <div id="productionModel"></div>`;
+
+  const picker = $('productionCompound');
+  function showModel() {
+    const model = models[picker.value];
+    const result = runs[model.compound];
+    const search = searches[model.compound];
+    const branches = (current.production_branches || []).filter(branch => branch.result.compound === model.compound);
+    const assumptions = model.assumptions;
+    const [lowSupply, highSupply] = assumptions.precursor_sensitivity_range;
+    $('productionStatus').textContent = result || search ? 'C4 SAVED' : model.available ? 'READY' : 'HELD';
+    $('productionModel').innerHTML = `
+      ${model.reason ? `<div class="notice">${esc(model.reason)}</div>` : ''}
+      ${model.target ? `<div class="notice green"><strong>${esc(model.name)}</strong> from Process 3 ·
+        ${esc(model.species)} leaves · ${esc(model.enzyme)}
+        ${model.target.source_url ? ` · <a href="${esc(safeURL(model.target.source_url))}" target="_blank" rel="noopener">Compound evidence ↗</a>` : ''}</div>` : ''}
+      <details class="notice"><summary>Model assumptions and evidence</summary>
+        <p>${esc(model.pathway_description)} ${esc(model.evidence_note)}</p>
+        <p>The default reaction capacity for this compound is ${assumptions.reaction_capacity} illustrative flux units.
+        The three interventions halve, block or double that capacity.
+        Each precursor pool (${esc(model.precursors.join(', '))}) has nominal supply ${assumptions.precursor_capacity},
+        with sensitivity checks at ${lowSupply} and ${highSupply}.</p>
+        ${model.sources.map(ref => `<p><a href="${esc(safeURL(ref.url))}" target="_blank" rel="noopener">${esc(ref.label)} ↗</a></p>`).join('')}
+      </details>
+      ${model.available ? '<button class="button primary" id="productionAutoSearch">Find best scenario automatically</button>' : ''}
+      ${search ? productionSearchResult(search, model) : ''}
+      ${branches.length ? `<label>View saved simulation<select id="productionBranch">
+        <option value="">Standard run</option>
+        ${branches.map((branch,index)=>`<option value="${index}">${esc(branch.name)} · revision ${branch.parent_revision + 1}</option>`).join('')}
+      </select></label>` : ''}
+      <div id="productionOutput"></div>
+      ${['C4','C5','C6'].includes(current.stage) ? '<button class="button outline full" id="continueToMolecular">Continue to molecular prediction →</button>' : ''}`;
+    bind('continueToMolecular', async () => { step = 5; render(); });
+    const branchPicker = $('productionBranch');
+    function showResult() {
+      const branch = branchPicker?.value ? branches[Number(branchPicker.value)] : null;
+      const output = $('productionOutput');
+      if (!branch) {
+        output.innerHTML = result ? productionResults(result) : '';
+        return;
+      }
+      const format = value => productionNumber.format(value);
+      const reference = branch.reference_assumptions;
+      const variant = branch.result.assumptions;
+      output.innerHTML = `<section class="notice green" aria-label="Comparison with default assumptions">
+        <h4>${esc(branch.name)}</h4>
+        <p>Default to what-if · nominal supply ${format(reference.precursor_capacity)} → ${format(variant.precursor_capacity)}
+          · reaction capacity ${format(reference.reaction_capacity)} → ${format(variant.reaction_capacity)}</p>
+        <p>Modeled output at each run’s nominal supply (arbitrary flux units)</p>
+        <ul>${branch.nominal_comparison.map(row => `<li><strong>${esc(row.scenario)}</strong>
+          · ${format(row.default_flux)} → ${format(row.branch_flux)} (${signedProductionNumber.format(row.delta)})</li>`).join('')}</ul>
+      </section>${productionResults(branch.result)}`;
     }
+    if (branchPicker) {
+      const latest = branches.findIndex(branch => branch.parent_revision + 1 === current.revision);
+      if (latest >= 0) branchPicker.value = String(latest);
+      branchPicker.onchange = showResult;
+    }
+    showResult();
+    bind('productionAutoSearch', async () => {
+      const button = $('productionAutoSearch');
+      button.disabled = picker.disabled = true;
+      button.textContent = 'Searching…';
+      try {
+        const what_if = {
+          name: 'Automatic search',
+          low_supply: lowSupply,
+          nominal_supply: assumptions.precursor_capacity,
+          high_supply: highSupply,
+          reaction_capacity: assumptions.reaction_capacity,
+        };
+        await mutate('production', { compound: model.compound, what_if, automatic: true });
+        toast('Automatic search saved to C4.');
+      } finally {
+        button.disabled = picker.disabled = false;
+        button.textContent = 'Find best scenario automatically';
+      }
+    });
+  }
+  picker.onchange = showModel;
+  showModel();
+}
+
+function productionSearchCurve(search) {
+  const format = value => productionNumber.format(value);
+  const best = search.best;
+  const [low, high] = search.assumptions.precursor_sensitivity_range;
+  const maxFlux = Math.max(1, best.flux);
+  const left = 48, right = 330, top = 19, bottom = 138;
+  const x = value => low === high ? (left + right) / 2 : left + (value - low) / (high - low) * (right - left);
+  const y = value => bottom - value / maxFlux * (bottom - top);
+  const groups = new Map();
+  for (const point of search.candidates) {
+    if (!groups.has(point.scenario)) groups.set(point.scenario, []);
+    groups.get(point.scenario).push(point);
+  }
+  const ties = search.candidates.filter(point => point.flux === best.flux);
+  const supplyTies = ties.filter(point => point.supply === best.supply);
+  let reason = '';
+  if (ties.length > 1) {
+    reason = `${ties.length} combinations reached the highest output. The winner uses the lowest supply among them${supplyTies.length > 1 ? ' and the lowest reaction capacity at that supply' : ''}.`;
+  }
+  const supplyTicks = low === high ? [low] : [low, (low + high) / 2, high];
+  const panels = [...groups].map(([scenario, rows]) => {
+    const sorted = rows.sort((a,b) => a.supply - b.supply);
+    const winningCurve = scenario === best.scenario;
+    const color = winningCurve ? '#18765d' : '#536e8a';
+    return `<section class="production-combo-panel">
+      <h5>${esc(scenario)}${winningCurve ? ' <span class="pill">Best run</span>' : ''}</h5>
+      <p>Reaction capacity ${format(sorted[0].reaction_capacity)} · ${sorted.length} supply combinations</p>
+      <svg viewBox="0 0 350 173" role="img" aria-label="${esc(`${scenario}, modeled flux versus precursor supply`)}">
+        ${[0,.5,1].map(f => `<line x1="${left}" x2="${right}" y1="${y(f*maxFlux)}" y2="${y(f*maxFlux)}" stroke="#dce7df"/>
+          <text x="${left-7}" y="${y(f*maxFlux)+4}" text-anchor="end">${format(f*maxFlux)}</text>`).join('')}
+        <path d="M ${left} ${top} V ${bottom} H ${right}" fill="none" stroke="#718279"/>
+        ${supplyTicks.map(value => `<text x="${x(value)}" y="${bottom+20}" text-anchor="middle">${format(value)}</text>`).join('')}
+        <polyline fill="none" stroke="${color}" stroke-width="2.5"
+          points="${sorted.map(row => `${x(row.supply)},${y(row.flux)}`).join(' ')}"/>
+        ${sorted.map(row => {
+          const winner = winningCurve && row.supply === best.supply && row.reaction_capacity === best.reaction_capacity;
+          const tied = !winner && row.flux === best.flux;
+          return `<circle cx="${x(row.supply)}" cy="${y(row.flux)}" r="${winner ? 7 : 4}"
+            fill="${tied ? '#fff' : color}" stroke="${winner ? '#fff' : color}" stroke-width="${winner || tied ? 2 : 1}">
+            <title>${winner ? 'Best run · ' : ''}Supply ${format(row.supply)} · capacity ${format(row.reaction_capacity)} · flux ${format(row.flux)}</title></circle>`;
+        }).join('')}
+      </svg>
+    </section>`;
   });
+  return `<figure class="production-search-curve">
+    ${reason ? `<figcaption>${reason}</figcaption>` : ''}
+    <p>Each dot is one tested combination. Supply is on the horizontal axis and modeled flux is on the vertical axis. Every curve uses the same scale.</p>
+    <div class="production-combo-grid">${panels.join('')}</div>
+  </figure>`;
+}
+
+function productionSearchResult(search, model) {
+  const format = value => productionNumber.format(value);
+  const best = search.best;
+  const [low, high] = search.assumptions.precursor_sensitivity_range;
+  const baseline = search.candidates.find(row => row.scenario === 'Baseline' && row.supply === best.supply);
+  const gain = baseline ? best.flux - baseline.flux : null;
+  const action = {
+    'EGS1 overexpression proxy':'Increase reaction capacity',
+    'EGS1 knockdown':'Reduce reaction capacity',
+    'EGS1 knockout':'Block the reaction',
+    'Increased reaction capacity':'Increase reaction capacity',
+    'Reduced reaction capacity':'Reduce reaction capacity',
+    'Reaction blocked':'Block the reaction',
+    Baseline:'Use the original reaction capacity',
+  }[best.scenario] || best.scenario;
+  const takeaway = gain > 0
+    ? `At the winning supply level, this change raised modeled output from ${format(baseline.flux)} to ${format(best.flux)}.`
+    : baseline ? 'At the winning supply level, the baseline already reaches the same modeled output.'
+    : 'The highlighted result reaches the highest output among the settings tested.';
+  const stable = search.best_worst_case;
+  const bottleneckLabels = {reaction_blocked:'The modeled reaction is blocked', both:'Supply and reaction capacity',
+    precursor_supply:'Starting material supply', reaction_capacity:'Reaction capacity'};
+  return `<section class="result-story" aria-label="Automatic production search result">
+    <div class="result-story-hero"><div>
+      <p class="result-story-label">Production simulation · ${esc(model.name)}</p>
+      <h4>${esc(action)}</h4><p>${takeaway}</p>
+    </div><div class="result-story-number"><strong>${format(best.flux)}</strong><span>Maximum modeled output</span></div></div>
+    <div class="result-story-body">
+      ${stable ? `<div class="production-decision">
+        <div><h5>Best at low supply</h5><p><strong>${esc(stable.scenario)}</strong> · worst tested output ${format(stable.worst)} · peak ${format(stable.peak)}.</p>
+          <p>The search compares each intervention’s lowest output across the tested settings. Ties favor the lower reaction capacity.</p></div>
+        <div><h5>What to measure next</h5><p><strong>Limit at the winning point:</strong> ${esc(bottleneckLabels[search.bottleneck])}.</p><p>${esc(search.measure_next)}</p></div>
+      </div>` : '<p class="subtle">Run the search again to add stability and measurement guidance to this saved result.</p>'}
+      <h5>How the combinations compare</h5>
+      <p>Tested ${search.candidates.length} combinations across supply ${format(low)}–${format(high)}. The larger dot marks the selected run.</p>
+    ${productionSearchCurve(search)}
+    ${search.precursor_grid ? productionPrecursorGrid(search.precursor_grid, best.scenario) : ''}
+    <details><summary>See ranked combinations</summary>
+      <ol>${search.candidates.map(row => `<li>${esc(row.scenario)} ·
+        supply ${format(row.supply)} · reaction capacity ${format(row.reaction_capacity)} ·
+        flux ${format(row.flux)}</li>`).join('')}</ol>
+    </details>
+    <p class="result-story-note"><strong>Input provenance.</strong> Supply and reaction capacity are illustrative assumptions. The pathway citations support the choice of reactions. The formulation handoff retains these labels and marks physical availability as unverified.</p>
+    </div>
+  </section>`;
+}
+
+function productionPrecursorGrid(grid, preferred) {
+  const format = value => productionNumber.format(value);
+  const scenarios = [...new Set(grid.rows.map(row => row.scenario))];
+  return `<details><summary>Independent precursor tests · ${grid.rows.length} combinations</summary>
+    <p>Each starting material was varied independently. Compare outputs at the same reaction setting to see which one limits production.</p>
+    ${scenarios.map(scenario => `<details ${scenario === preferred ? 'open' : ''}><summary>${esc(scenario)}</summary>
+      <div class="research-table-wrap"><table class="research-table"><thead><tr>
+        ${grid.names.map(name => `<th scope="col">${esc(name)}</th>`).join('')}<th scope="col">Modeled output</th><th scope="col">Limiting factor</th>
+      </tr></thead><tbody>${grid.rows.filter(row=>row.scenario === scenario).map(row => `<tr>
+        ${row.supplies.map(value => `<td>${format(value)}</td>`).join('')}<td>${format(row.flux)}</td>
+        <td>${esc([...row.limiting_precursors, ...(row.reaction_limited ? ['Reaction capacity'] : [])].join(', ') || '—')}</td>
+      </tr>`).join('')}</tbody></table></div></details>`).join('')}
+  </details>`;
 }

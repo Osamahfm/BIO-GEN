@@ -264,3 +264,15 @@
 .production-insight-points dd { margin: .25rem 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 .production-insight-note { color: var(--flux-muted); font-size: .85rem; }
 .flux-scenario .production-bottleneck { display: block; margin-top: .25rem; color: var(--flux-muted); }
+
+.production-search-curve { margin: 1rem 0; max-width: 48rem; }
+.production-search-curve svg { display: block; width: 100%; height: auto; background: #fff; border: 1px solid #d8e5dc; border-radius: 8px; }
+.production-search-curve svg text { fill: #344f42; font: 13px "Segoe UI", sans-serif; }
+.production-search-curve figcaption { font-size: .75rem; color: #344f42; }
+
+.production-combo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; }
+.production-combo-panel { padding: .65rem .8rem; border: 1px solid #d8e5dc; border-radius: 8px; background: #fff; }
+.production-combo-panel h5 { margin: 0; color: var(--ink); font-size: .9rem; }
+.production-combo-panel p { margin: .2rem 0 .45rem; }
+.production-combo-panel svg { border: 0; }
+.production-search-curve figcaption { font-size: .9rem; }

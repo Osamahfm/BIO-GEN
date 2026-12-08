@@ -13,3 +13,7 @@ torchvision
 httpx
 pytest
 cobra==0.30.0
+
+onnxruntime==1.23.2
+admet-ai==2.0.0
+chemprop==2.2.2

@@ -1,0 +1,3 @@
+# Keep trained model artifacts byte-for-byte intact across platforms.
+*.onnx binary
+*.pt binary

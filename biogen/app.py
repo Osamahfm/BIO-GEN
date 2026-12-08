@@ -13,10 +13,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from typing import Annotated
 
-from . import chemistry, part_profiles, production, profiling, quality, store
+from . import chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store
 from .settings import DATA, ROOT
 
-app = FastAPI(title='BIO-GEN', description='Processes 1–4 research proof of concept', version='0.1.0')
+app = FastAPI(title='BIO-GEN', description='Processes 1–6 research proof of concept', version='0.1.0')
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 (DATA / 'images').mkdir(exist_ok=True)
 
@@ -42,6 +42,51 @@ PhotoCoordinate = Annotated[float, Field(ge=0, le=1)]
 
 class QualityRequest(Revision):
     outline: list[tuple[PhotoCoordinate, PhotoCoordinate]] | None = Field(default=None, min_length=3, max_length=80)
+
+
+class ProductionWhatIf(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    low_supply: float = Field(ge=0, le=100)
+    nominal_supply: float = Field(ge=0, le=100)
+    high_supply: float = Field(ge=0, le=100)
+    reaction_capacity: float = Field(ge=0, le=100)
+
+
+class ProductionRequest(Revision):
+    compound: str = Field(default='eugenol', max_length=60)
+    what_if: ProductionWhatIf | None = None
+    automatic: bool = False
+
+
+class MolecularRequest(Revision):
+    compound_index: int = Field(ge=0)
+    human_only: bool = True
+
+
+TargetID = Annotated[str, Field(pattern=r'^CHEMBL\d+$', max_length=24)]
+
+
+class MolecularEvidenceRequest(Revision):
+    target_id: TargetID
+
+
+class SafetyShortlistRequest(Revision):
+    target_ids: list[TargetID] = Field(max_length=10)
+
+
+class ADMETRequest(Revision):
+    compound_smiles: str = Field(min_length=1, max_length=20000)
+
+
+class ADMETEvidenceRequest(ADMETRequest):
+    endpoint: str = Field(min_length=1, max_length=80)
+
+
+class ADMETEvidenceReview(ADMETEvidenceRequest):
+    reviewer: str = Field(min_length=2, max_length=120)
+    outcome: str = Field(pattern=r'^(measured|conflicting|insufficient)$')
+    notes: str = Field(min_length=5, max_length=2000)
+    citation_url: str = Field(default='', max_length=1000)
 
 
 class RenameCase(Revision):
@@ -89,7 +134,7 @@ def status():
     import importlib.metadata as md
     return {'application': 'BIO-GEN', 'model': profiling.model_status(), 'plants': len(profiling.knowledge().plants),
             'components': {x: md.version(x) for x in ['plantcv', 'rdkit', 'fastapi']},
-            'scope': 'Processes 1–4', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
+            'scope': 'Processes 1–6', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
 
 
 @app.get('/api/plants')
@@ -177,7 +222,7 @@ async def upload(case_id: str, revision: int = Form(...), file: UploadFile = Fil
     # Identity confirmation refers to the specimen/image: replacing it requires reconfirmation.
     profile.pop('confirmed', None)
     return store.update(case_id, revision, {'profile': profile, 'stage': 'C0', 'prediction': None,
-                        'quality': None, 'discovery': None, 'production': None}, 'Specimen image uploaded; downstream results reset')
+                        'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None}, 'Specimen image uploaded; downstream results reset')
 
 
 @app.get('/api/images/{filename}')
@@ -233,7 +278,7 @@ def confirm(case_id: str, body: Profile):
     refs = part_profiles.references(data['scientific_name'], data['plant_part'], data['target_disease'])
     profile = dict(case['profile'], **data, confirmed=True, confirmed_at=store.now(),
                    part_references={key: refs[key] for key in ('images', 'studies')})
-    changes = {'profile': profile, 'stage': 'C1', 'quality': None, 'discovery': None, 'production': None}
+    changes = {'profile': profile, 'stage': 'C1', 'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None}
     if data['plant_part'] != 'leaves':
         changes['prediction'] = None
     return store.update(case_id, body.revision, changes,
@@ -254,7 +299,7 @@ def assess(case_id: str, body: QualityRequest):
                                  part, body.outline)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
-    return store.update(case_id, body.revision, {'quality': result, 'discovery': None, 'production': None, 'stage': 'C2'}, 'Specimen photo quality analysis completed')
+    return store.update(case_id, body.revision, {'quality': result, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'stage': 'C2'}, 'Specimen photo quality analysis completed')
 
 
 @app.post('/api/cases/{case_id}/discovery')
@@ -269,28 +314,241 @@ def discover(case_id: str, body: Filters):
     result = chemistry.discover(case['profile']['scientific_name'], case['profile']['plant_part'],
                                 **body.model_dump(exclude={'revision'}))
     result['recommendations_held'] = any(f['critical'] for f in case['quality']['flags'])
-    return store.update(case_id, body.revision, {'discovery': result, 'production': None, 'stage': 'C3'}, 'Phytochemical evidence retrieved and molecular descriptors calculated')
+    return store.update(case_id, body.revision, {'discovery': result, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'stage': 'C3'}, 'Phytochemical evidence retrieved and molecular descriptors calculated')
 
 
 @app.get('/api/cases/{case_id}/production')
 def production_options(case_id: str):
-    return production.options(store.get(case_id))
+    models = production.catalog(store.get(case_id))
+    return dict(models['eugenol'], models=models)
 
 
 @app.post('/api/cases/{case_id}/production')
-def simulate_production(case_id: str, body: Revision):
+def simulate_production(case_id: str, body: ProductionRequest):
     case = store.get(case_id)
     if case['revision'] != body.revision:
         raise HTTPException(409, 'This case changed in another window. Reload before saving.')
-    configuration = production.options(case)
+    configuration = production.catalog(case).get(body.compound)
+    if configuration is None:
+        raise HTTPException(422, 'Choose a supported compound.')
     if not configuration['available']:
         raise HTTPException(422, configuration['reason'])
+    branch = body.what_if
+    if body.automatic and not branch:
+        raise HTTPException(422, 'Supply bounds and reaction capacity are required for automatic search.')
+    if branch and (not branch.name.strip() or not branch.low_supply <= branch.nominal_supply <= branch.high_supply):
+        raise HTTPException(422, 'Enter a scenario name and use low supply ≤ nominal supply ≤ high supply.')
     try:
-        result = production.simulate(case, configuration)
+        if branch:
+            assumptions = {
+                'precursor_capacity': branch.nominal_supply,
+                'precursor_sensitivity_range': [branch.low_supply, branch.high_supply],
+                'reaction_capacity': branch.reaction_capacity,
+            }
+            if body.automatic:
+                result = production.automatic_search(case, configuration, assumptions)
+            else:
+                reference, comparison = production.what_if(case, configuration, branch.name.strip(), assumptions)
+        else:
+            result = production.simulate(case, configuration)
     except (ImportError, RuntimeError) as exc:
         raise HTTPException(503, 'The production solver could not complete the simulation.') from exc
-    return store.update(case_id, body.revision, {'production': result, 'stage': 'C4'},
-                        'EGS1 production scenarios simulated and saved')
+    if body.automatic:
+        searches = {**case.get('production_searches', {}), body.compound: result}
+        return store.update(case_id, body.revision, {'production_searches': searches, 'stage': 'C6' if case.get('admet_runs') else ('C5' if case.get('molecular_prediction') else 'C4')},
+                            f'Automatic production search saved for {configuration["name"]}')
+    if branch:
+        variants = case.get('production_branches', [])
+        runs = {**production.saved_runs(case)}
+        runs.setdefault(body.compound, reference)
+        return store.update(case_id, body.revision, {
+            'production': runs[body.compound], 'production_runs': runs, 'stage': 'C6' if case.get('admet_runs') else ('C5' if case.get('molecular_prediction') else 'C4'),
+            'production_branches': [*variants, comparison],
+        }, f'Production what-if saved for {configuration["name"]}: {branch.name.strip()}')
+    runs = {**production.saved_runs(case), body.compound: result}
+    return store.update(case_id, body.revision, {'production': result, 'production_runs': runs, 'stage': 'C6' if case.get('admet_runs') else ('C5' if case.get('molecular_prediction') else 'C4')},
+                        f'{configuration["name"]} production scenarios simulated and saved')
+
+
+@app.post('/api/cases/{case_id}/molecular')
+def predict_molecular(case_id: str, body: MolecularRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed in another window. Reload before saving.')
+    if case['stage'] not in {'C4', 'C5', 'C6'}:
+        raise HTTPException(422, 'Complete a Process 4 production run before starting Process 5.')
+    compounds = (case.get('discovery') or {}).get('compounds', [])
+    if body.compound_index >= len(compounds) or not compounds[body.compound_index].get('smiles'):
+        raise HTTPException(422, 'Choose a compound with a structure from Process 3.')
+    try:
+        result = molecular.predict(case, compounds[body.compound_index], body.human_only)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (OSError, RuntimeError, ImportError) as exc:
+        raise HTTPException(503, 'The local ChEMBL target model could not run. Check the model files and ONNX Runtime.') from exc
+    previous = case.get('molecular_prediction') or {}
+    if previous.get('compound', {}).get('smiles') == result['compound']['smiles']:
+        result['evidence'] = previous.get('evidence', {})
+    return store.update(case_id, body.revision, {'molecular_prediction': result, 'stage': 'C6' if case.get('admet_runs') else 'C5'},
+                        f'Molecular target predictions saved for {result["compound"]["name"]}')
+
+
+def molecular_case(case_id, revision):
+    case = store.get(case_id)
+    if case['revision'] != revision:
+        raise HTTPException(409, 'This case changed in another window. Reload before saving.')
+    result = case.get('molecular_prediction')
+    if not result:
+        raise HTTPException(422, 'Save a Process 5 prediction first.')
+    return case, result
+
+
+@app.post('/api/cases/{case_id}/molecular-evidence')
+def molecular_evidence_lookup(case_id: str, body: MolecularEvidenceRequest):
+    case, result = molecular_case(case_id, body.revision)
+    target = next((row for row in result['targets'] if row['id'] == body.target_id), None)
+    if not target:
+        raise HTTPException(422, 'Choose a target from the saved prediction.')
+    evidence = dict(molecular_evidence.lookup(result, target), retrieved_at=store.now())
+    current_evidence = {**result.get('evidence', {}), target['id']: evidence}
+    return store.update(case_id, case['revision'], {'molecular_prediction': dict(result, evidence=current_evidence)},
+                        f'Evidence lookup recorded for {target["name"]}')
+
+
+@app.post('/api/cases/{case_id}/safety-shortlist')
+def safety_shortlist(case_id: str, body: SafetyShortlistRequest):
+    case, result = molecular_case(case_id, body.revision)
+    selected = set(body.target_ids)
+    targets = {row['id']: row for row in result['targets']}
+    if selected - targets.keys():
+        raise HTTPException(422, 'Select only targets from the saved prediction.')
+    key = result['compound']['smiles']
+    shortlist = {**case.get('safety_shortlist', {})}
+    if selected:
+        evidence = result.get('evidence', {})
+        rows = [dict(row, evidence=evidence.get(target_id)) for target_id, row in targets.items() if target_id in selected]
+        gaps = ['Safety and organ risks require separate assessment.']
+        if any(not row.get('evidence') or row['evidence']['activity']['status'] != 'found' for row in rows):
+            gaps.append('At least one target still lacks retrieved exact-compound activity evidence.')
+        if any(not row.get('evidence') or row['evidence']['disease']['status'] != 'found' for row in rows):
+            gaps.append('At least one target still lacks retrieved evidence for the case indication.')
+        shortlist[key] = dict(compound=result['compound'], properties=result['properties'], targets=rows,
+                              indication=result['indication'], model_commit=result['model_commit'],
+                              unresolved_questions=gaps, input_revision=case['revision'])
+    else:
+        shortlist.pop(key, None)
+    runs = {**case.get('admet_runs', {})}
+    previous_entry = case.get('safety_shortlist', {}).get(key) or {}
+    revised_entry = shortlist.get(key) or {}
+    # The revision records when the shortlist was saved; identical content
+    # does not change the compound or evidence used by a completed screen.
+    handoff = case.get('formulation_input')
+    if ({k: v for k, v in revised_entry.items() if k != 'input_revision'} !=
+        {k: v for k, v in previous_entry.items() if k != 'input_revision'}):
+        runs.pop(key, None)
+        if handoff and handoff['compound']['smiles'] == key:
+            handoff = None
+    elif previous_entry:
+        shortlist[key] = previous_entry
+    return store.update(case_id, case['revision'], {'safety_shortlist': shortlist, 'admet_runs': runs, 'formulation_input': handoff,
+                                                     'stage': 'C6' if runs else 'C5'},
+                        f'Process 6 shortlist updated for {result["compound"]["name"]}')
+
+
+def save_admet_runs(case, candidates):
+    try:
+        predictions = safety.assess_many(case, candidates)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (OSError, RuntimeError, ImportError) as exc:
+        raise HTTPException(503, 'ADMET-AI could not run. Check the installed pretrained model.') from exc
+    runs = dict(case.get('admet_runs', {}))
+    for key, result in predictions.items():
+        result['endpoint_evidence'] = runs.get(key, {}).get('endpoint_evidence', {})
+    runs.update(predictions)
+    handoff = case.get('formulation_input')
+    if handoff and handoff['compound']['smiles'] in predictions:
+        handoff = safety.formulation_handoff(runs[handoff['compound']['smiles']])
+    return store.update(case['id'], case['revision'], {'admet_runs': runs, 'stage': 'C6',
+                        'formulation_input': handoff}, f'ADMET predictions saved for {len(predictions)} compound(s)')
+
+
+@app.post('/api/cases/{case_id}/admet')
+def predict_admet(case_id: str, body: ADMETRequest):
+    case, _ = molecular_case(case_id, body.revision)
+    candidate = case.get('safety_shortlist', {}).get(body.compound_smiles)
+    if candidate is None:
+        raise HTTPException(422, 'Choose a compound saved to the Process 6 shortlist.')
+    return save_admet_runs(case, [candidate])
+
+
+@app.post('/api/cases/{case_id}/admet-batch')
+def predict_admet_batch(case_id: str, body: Revision):
+    case, _ = molecular_case(case_id, body.revision)
+    shortlist = case.get('safety_shortlist', {})
+    if not shortlist:
+        raise HTTPException(422, 'Save one or more compounds to the Process 6 shortlist.')
+    return save_admet_runs(case, shortlist.values())
+
+
+def admet_run(case_id, body):
+    case, _ = molecular_case(case_id, body.revision)
+    run = case.get('admet_runs', {}).get(body.compound_smiles)
+    if not run:
+        raise HTTPException(422, 'Run ADMET prediction for this compound first.')
+    return case, run
+
+
+def edit_endpoint_evidence(case, run, endpoint, update, action):
+    evidence = dict(run.get('endpoint_evidence', {}))
+    evidence[endpoint] = {**evidence.get(endpoint, {}), **update}
+    key = run['compound']['smiles']
+    updated = {**run, 'endpoint_evidence': evidence}
+    runs = {**case['admet_runs'], key: updated}
+    handoff = case.get('formulation_input')
+    if handoff and handoff['compound']['smiles'] == key:
+        handoff = safety.formulation_handoff(updated)
+    return store.update(case['id'], case['revision'], {'admet_runs': runs, 'formulation_input': handoff}, action)
+
+
+def evidence_endpoint(case_id, body):
+    case, run = admet_run(case_id, body)
+    if body.endpoint not in safety_evidence.SEARCH_TERMS or not any(
+            row['id'] == body.endpoint for row in run['endpoints']):
+        raise HTTPException(422, 'Choose a supported Process 6 evidence endpoint.')
+    return case, run
+
+
+@app.post('/api/cases/{case_id}/admet-evidence')
+def find_admet_evidence(case_id: str, body: ADMETEvidenceRequest):
+    case, run = evidence_endpoint(case_id, body)
+    lookup = safety_evidence.lookup(run['compound'], body.endpoint)
+    lookup['retrieved_at'] = store.now()
+    return edit_endpoint_evidence(case, run, body.endpoint, {'lookup': lookup},
+                                  f'Process 6 evidence lookup saved for {run["compound"]["name"]} / {body.endpoint}')
+
+
+@app.post('/api/cases/{case_id}/admet-evidence-review')
+def review_admet_evidence(case_id: str, body: ADMETEvidenceReview):
+    case, run = evidence_endpoint(case_id, body)
+    https_url = body.citation_url.strip()
+    if ((body.outcome != 'insufficient' or https_url)
+            and not re.fullmatch(r'https://[^/\s?#]+(?:[^\s]*)', https_url)):
+        raise HTTPException(422, 'Enter an HTTPS citation link for the measured or conflicting evidence.')
+    if len(body.reviewer.strip()) < 2 or len(body.notes.strip()) < 5:
+        raise HTTPException(422, 'Enter your name and review notes.')
+    entry = dict(reviewer=body.reviewer.strip(), outcome=body.outcome, notes=body.notes.strip(),
+                 citation_url=https_url, at=store.now())
+    return edit_endpoint_evidence(case, run, body.endpoint, {'review': entry},
+                                  f'Process 6 evidence review saved for {run["compound"]["name"]} / {body.endpoint}')
+
+
+@app.post('/api/cases/{case_id}/formulation-input')
+def save_formulation_input(case_id: str, body: ADMETRequest):
+    case, run = admet_run(case_id, body)
+    handoff = safety.formulation_handoff(run)
+    return store.update(case_id, body.revision, {'formulation_input': handoff},
+                        f'Process 7 input saved for {run["compound"]["name"]}')
 
 
 @app.post('/api/cases/{case_id}/reviews')
@@ -379,11 +637,20 @@ def report(case_id: str):
         parts.extend('<p class="notice">'+e(x)+'</p>' for x in d['evidence_gaps'])
         for record in d.get('invalid', []):
             parts.append('<p>Unanalysed source record: '+e(record.get('name'))+' · '+e(record.get('reason'))+' · '+source(record.get('source_url'))+'</p>')
-    if simulation := c.get('production'):
+    if simulations := production.saved_runs(c):
         parts.append('<h2>04 · Genetic & production simulation</h2>')
+    for simulation in simulations.values():
+        parts.append(f'<h3>{e(simulation["target"]["name"])}</h3>')
         parts.append(f'<p>{e(simulation["model_id"])} · input revision {e(simulation["input_revision"])} · '
                      f'{e(simulation["method"])} with {e(simulation["engine"])} {e(simulation["engine_version"])}. '
                      f'Objective: {e(simulation["objective"])}. Values in {e(simulation["unit"])}.</p>')
+        if simulation.get('evidence_note'):
+            parts.append(f'<p><strong>{e(simulation["enzyme"])}</strong> · '
+                         f'{e(simulation["pathway_description"])} {e(simulation["evidence_note"])}</p>')
+        if simulation.get('downstream_handoff'):
+            parts.append('<p><strong>Downstream handoff.</strong> The linked structure supports molecular prediction. '
+                         'The simulated supply scenarios support exploratory comparisons. '
+                         'Availability, physical yield, batch quantities and dosing require measured evidence.</p>')
         parts.append('<table><tr><th>Scenario</th><th>Nominal flux</th><th>Low supply</th><th>High supply</th></tr>')
         for row in simulation['scenarios']:
             parts.append('<tr>' + ''.join(f'<td>{e(row[key])}</td>' for key in
@@ -394,8 +661,98 @@ def report(case_id: str):
     parts.append('<h2>Review records</h2>')
     for r in c['reviews']:
         parts.append('<p><b>'+e(r['reviewer'])+' · '+e(r['role'])+'</b> · '+e(r['outcome'])+'<br>'+e(r['note'])+'<br>'+source(r.get('source_url'))+'</p>')
+    if branches := c.get('production_branches'):
+        parts.append('<h3>Digital twin what-if scenarios</h3>')
+        for branch in branches:
+            result = branch['result']
+            baseline = branch['reference_assumptions']
+            variant = result['assumptions']
+            parts.append(f'<h4>{e(result["name"])}: {e(branch["name"])}</h4>'
+                         f'<p>Parent revision {e(branch["parent_revision"])}. Default to what-if nominal supply '
+                         f'{e(baseline["precursor_capacity"])} to {e(variant["precursor_capacity"])}. '
+                         f'Reaction capacity {e(baseline["reaction_capacity"])} to {e(variant["reaction_capacity"])}. '
+                         'Values are in arbitrary flux units.</p><ul>')
+            for row in branch['nominal_comparison']:
+                parts.append(f'<li>{e(row["scenario"])}: {e(row["default_flux"])} to {e(row["branch_flux"])} '
+                             f'(change {e(row["delta"])}).</li>')
+            parts.append('</ul>')
+    if searches := c.get('production_searches'):
+        parts.append('<h3>Automatic production searches</h3>')
+        for search in searches.values():
+            best = search['best']
+            parts.append(f'<p><strong>{e(search["compound"])}</strong> · {e(len(search["candidates"]))} combinations. '
+                         f'Highest modeled flux: {e(best["flux"])} {e(search["unit"])} '
+                         f'with {e(best["scenario"])} at supply {e(best["supply"])} '
+                         f'and reaction capacity {e(best["reaction_capacity"])}. Availability remains unverified.</p>')
+            if stable := search.get('best_worst_case'):
+                parts.append(f'<p>Best worst-case intervention: {e(stable["scenario"])} '
+                             f'with a minimum modeled output of {e(stable["worst"])}. '
+                             f'{e(search["measure_next"])} Numerical inputs are illustrative assumptions.</p>')
+            if grid := search.get('precursor_grid'):
+                parts.append(f'<p>{e(len(grid["rows"]))} independent tests crossed the supply levels of '
+                             f'{e(" and ".join(grid["names"]))}. Full results are in the case export.</p>')
+    if prediction := c.get('molecular_prediction'):
+        parts.append('<h2>05 · Molecular &amp; therapeutic prediction</h2>')
+        parts.append(f'<p><strong>{e(prediction["compound"]["name"])}</strong> · {e(prediction["model"])} · '
+                     f'Input revision {e(prediction["input_revision"])} · {source(prediction["model_source"])}</p>')
+        parts.append(f'<p>Research indication: {e(prediction["indication"])}.</p><ol>')
+        for target in prediction['targets']:
+            parts.append(f'<li>{e(target["name"])} · {e(target["organism"] or "Organism unlabelled")} · '
+                         f'Model score {e(target["score"])} · {source(target["source_url"])}')
+            if evidence := prediction.get('evidence', {}).get(target['id']):
+                activity = evidence['activity']
+                disease = evidence['disease']
+                parts.append('<p>Exact-compound assay lookup: ' + e(activity['status'].replace('_', ' ')) +
+                             '. Target–disease lookup: ' + e(disease['status'].replace('_', ' ')) + ' ' +
+                             source(disease.get('source_url')) + '.</p>')
+                for row in activity.get('rows', []):
+                    assay = row.get('assay_chembl_id')
+                    if assay:
+                        parts.append('<p>' + e(' '.join(str(row[field] or '') for field in
+                                                       ('standard_type', 'standard_relation', 'standard_value', 'standard_units'))) +
+                                     ' · ' + source(f'https://www.ebi.ac.uk/chembl/explore/assay/{assay}') + '</p>')
+                if reference := evidence['similarity'].get('nearest'):
+                    parts.append(f'<p>Closest sampled assay ligand: {e(reference["molecule_id"])}. '
+                                 f'Tanimoto similarity {e(reference["similarity"])}. Training membership is unverified.</p>')
+            parts.append('</li>')
+        parts.append('</ol>')
+        parts.extend(f'<p>{e(note)}</p>' for note in prediction['limitations'])
+    if shortlist := c.get('safety_shortlist'):
+        parts.append('<h3>Process 6 shortlist</h3>')
+        for item in shortlist.values():
+            parts.append(f'<p><strong>{e(item["compound"]["name"])}</strong> · '
+                         f'{e(", ".join(row["name"] for row in item["targets"]))}. '
+                         f'{e(" ".join(item["unresolved_questions"]))}</p>')
+    if admet_runs := c.get('admet_runs'):
+        parts.append('<h2>06 · ADMET &amp; Organ-Risk Prediction</h2>')
+        for run in admet_runs.values():
+            parts.append(f'<h3>{e(run["compound"]["name"])}</h3><p>ADMET-AI {e(run["model_version"])} '
+                         f'· Case input revision {e(run["input_revision"])} · {source(run["model_source"])}</p>')
+            parts.append('<ul>')
+            for signal in run['signals']:
+                endpoint = signal['endpoint']
+                reading = (f'Model score {endpoint["value"]}' if endpoint and endpoint['value'] is not None
+                           else 'No valid direct endpoint' if not endpoint else 'Endpoint output unavailable')
+                parts.append(f'<li>{e(signal["name"])} · {e(reading)}. {e(signal["explanation"])}</li>')
+            parts.append('</ul>')
+            unavailable = sum(row['status'] != 'modeled' for row in run['endpoints'])
+            parts.append(f'<p>{e(len(run["endpoints"]))} model endpoints in the case export. '
+                         f'{e(unavailable)} unavailable or outside the endpoint range.</p>')
+            parts.extend(f'<p>{e(note)}</p>' for note in run['limitations'])
+            parts.extend(f'<p><strong>{e(flag["title"])}</strong> · {e(flag["action"])}</p>'
+                         for flag in safety.follow_up(run))
+            for endpoint, item in run.get('endpoint_evidence', {}).items():
+                if review := item.get('review'):
+                    parts.append(f'<p>{e(endpoint)} · {e(review["outcome"])} · {e(review["reviewer"])} · '
+                                 f'{e(review["notes"])} · {source(review["citation_url"])}</p>')
+    if handoff := c.get('formulation_input'):
+        parts.append(f'<h2>07 · Formulation intake</h2><p>{e(handoff["compound"]["name"])} · '
+                     f'Process 6 input revision {e(handoff["input_revision"])}</p>')
+        for row in handoff['estimates']:
+            value = f'{row["value"]} {row["units"] or ""}'.strip() if row['status'] == 'modeled' else 'Unavailable'
+            parts.append(f'<p>{e(row["name"])} · {e(value)} · {source(row["dataset_url"])}</p>')
     if not c['reviews']:
         parts.append('<p>No review has been recorded. No expert validation is implied.</p>')
     parts.append('<h2>Case history</h2><ol>'+''.join('<li>'+e(ev['action'])+' · '+e(ev['at'])+'</li>' for ev in c['events'])+'</ol>')
     parts.insert(0, f'<p><a href="/api/cases/{c["id"]}/export.json">Download full case and history (JSON)</a> · <a href="/api/cases/{c["id"]}/compounds.csv">Download compound results (CSV)</a></p>')
-    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–4 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
+    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–6 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'

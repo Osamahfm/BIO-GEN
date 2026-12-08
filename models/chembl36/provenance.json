@@ -1,0 +1,13 @@
+{
+  "model_repository": "https://github.com/chembl/chembl_multitask_model",
+  "commit": "872a38a6457364dd2478168a991fb1a7be0c811f",
+  "target_metadata_source": "https://www.ebi.ac.uk/chembl/api/data/target.json",
+  "target_metadata_retrieved_utc": "2026-11-16T13:36:09.774429+00:00",
+  "sha256": {
+    "chembl_36_metrics.json": "be7b74debe07e9d8a17c06ab497612f9635fd5597cb3ce47833447b0b617ecf1",
+    "chembl_36_multitask.onnx": "e52e8d1986e0d832ae5d113874dd95909f80732736e0a3f3fc5f7c9dc7bfe8a7",
+    "LICENSE": "f2926c95daa1c73aded6ad2977634e06d6d03ae7585d3a3ea6a81975f54151ad",
+    "target_metadata.json": "13bb91219aff58d2d96798a47eecc1dce5bea3d4e193b463bca470ca49cecbb9",
+    "targets_36_all.json": "581d9cabb248d130cd48a25fc5f5734ff6b72a1f68b93d71d2e59eb05a579bf8"
+  }
+}

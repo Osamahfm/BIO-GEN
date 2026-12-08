@@ -62,3 +62,21 @@ The LOTUS Initiative, frozen export 2026-04-13, Zenodo record 19360665: https://
 ## COCONUT lookup fallback
 
 Public organism search and exact-taxonomic annotations from COCONUT: https://coconut.naturalproducts.net/ . Each cached result retains its compound URL, source timestamp and JSON-LD license annotation. Compound-level database citations are not automatically treated as evidence of that compound in a particular plant part. Consult the original linked database record and contributing collection terms before scientific use or redistribution.
+
+## ChEMBL multitask target prediction (Process 5)
+
+Process 5 runs the upstream ChEMBL 36 ONNX model locally using RDKit and CPU ONNX Runtime.
+Source: https://github.com/chembl/chembl_multitask_model/tree/872a38a6457364dd2478168a991fb1a7be0c811f
+The upstream MIT notice, artifact hashes, and target metadata provenance are in models/chembl36/.
+ChEMBL supplies the underlying bioactivity data and target metadata under CC BY-SA 3.0.
+See https://www.ebi.ac.uk/chembl/ and https://creativecommons.org/licenses/by-sa/3.0/.
+BIO-GEN adds case selection, result persistence and presentation. Model outputs are
+target-activity hypotheses requiring experimental and disease-specific evidence.
+
+## ADMET-AI (Process 6)
+
+BIO-GEN runs ADMET-AI 2.0.0 and its pretrained Chemprop ensembles locally.
+Source: https://github.com/swansonk14/admet_ai/tree/v_2.0.0 (MIT).
+Method: https://doi.org/10.1093/bioinformatics/btae416.
+ADMET dataset definitions and attribution links come from the installed package.
+BIO-GEN adds shortlist selection, versioned results, range checks, and endpoint summaries.

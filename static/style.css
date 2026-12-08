@@ -44,3 +44,15 @@
 .leaf-outline-editor svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .leaf-outline-editor polygon{fill:#2da46c33;stroke:#fff;stroke-width:2px}
 .leaf-outline-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+@media (min-width: 1151px) { .steps { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+@media (min-width: 721px) and (max-width: 1150px) { .steps { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+.molecular-results { margin-top: 1.5rem; }
+.molecular-targets { padding-left: 1.5rem; }
+.molecular-targets li { padding: .65rem .25rem; border-bottom: 1px solid var(--line); }
+.molecular-targets li::marker { color: var(--muted); }
+.molecular-targets li > div { display: inline-block; vertical-align: top; }
+.molecular-targets li > div:last-child { float: right; margin-left: .75rem; text-align: right; }
+.molecular-targets li small, .molecular-targets li .subtle { display: block; }
+.molecular-targets li::after { content: ''; display: block; clear: both; }
+#continueToMolecular { margin-top: 1rem; }
