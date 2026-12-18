@@ -1,0 +1,476 @@
+{
+  "part": "leaves",
+  "task": "plant_condition_classification",
+  "model_version": "dinov2-v1",
+  "backbone_type": "dinov2-small",
+  "feature_recipe": "Concatenated CLS token and mean patch token; official pinned DINOv2 preprocessing",
+  "classifier": "linear",
+  "labels": [
+    "Kalanchoe_Healthy",
+    "Kalanchoe_Web_Blight",
+    "Kalanchoe_Yellow",
+    "Kalanchoe_Yellow_Blight",
+    "Neem_Healthy",
+    "Neem_Spot",
+    "Neem_Web_Blight",
+    "Neem_Yellow",
+    "Tulsi_Downy_Mildew",
+    "Tulsi_Healthy",
+    "Tulsi_Web_Blight",
+    "Tulsi_Yellow_Spot"
+  ],
+  "total_images": 1196,
+  "class_counts": {
+    "Kalanchoe_Healthy": 100,
+    "Kalanchoe_Web_Blight": 100,
+    "Kalanchoe_Yellow": 100,
+    "Kalanchoe_Yellow_Blight": 100,
+    "Neem_Healthy": 98,
+    "Neem_Spot": 98,
+    "Neem_Web_Blight": 100,
+    "Neem_Yellow": 100,
+    "Tulsi_Downy_Mildew": 100,
+    "Tulsi_Healthy": 100,
+    "Tulsi_Web_Blight": 100,
+    "Tulsi_Yellow_Spot": 100
+  },
+  "split_counts": {
+    "train": 729,
+    "validation": 235,
+    "test": 232
+  },
+  "source_groups": {
+    "train": 705,
+    "validation": 227,
+    "test": 227
+  },
+  "group_overlap": 0,
+  "sources": [
+    {
+      "name": "Ahmmed et al. Medicinal Plant Leaf Disease Dataset (2025)",
+      "url": "https://doi.org/10.17632/ncg7kk3gwx.1",
+      "license": "CC BY 4.0"
+    },
+    {
+      "name": "Ahmmed et al. Medicinal Plant Leaf Disease Dataset (2025); balanced original-image sample",
+      "url": "https://doi.org/10.17632/ncg7kk3gwx.1",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "split_method": "Fixed grouped splits retained; source tree IDs for bark and perceptual-hash groups otherwise.",
+  "validation_accuracy": 1.0,
+  "validation_macro_f1": 1.0,
+  "model_selection": [
+    {
+      "kind": "linear",
+      "C": 0.01,
+      "validation_accuracy": 0.9914893617021276,
+      "validation_macro_f1": 0.9915572232645404
+    },
+    {
+      "kind": "linear",
+      "C": 0.1,
+      "validation_accuracy": 0.9957446808510638,
+      "validation_macro_f1": 0.9957264957264957
+    },
+    {
+      "kind": "linear",
+      "C": 1.0,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 0.1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 1,
+      "validation_accuracy": 0.9914893617021276,
+      "validation_macro_f1": 0.9917582417582418
+    },
+    {
+      "kind": "rbf",
+      "alpha": 10,
+      "validation_accuracy": 0.9574468085106383,
+      "validation_macro_f1": 0.9573253777201146
+    }
+  ],
+  "temperature": 0.030004642156925953,
+  "accept_threshold": 0.8,
+  "test_accuracy": 0.9956896551724138,
+  "test_macro_f1": 0.9956109956109955,
+  "report": {
+    "Kalanchoe_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Kalanchoe_Web_Blight": {
+      "precision": 1.0,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.972972972972973,
+      "support": 19.0
+    },
+    "Kalanchoe_Yellow": {
+      "precision": 0.95,
+      "recall": 1.0,
+      "f1-score": 0.9743589743589743,
+      "support": 19.0
+    },
+    "Kalanchoe_Yellow_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "Neem_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Neem_Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Neem_Web_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Neem_Yellow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Downy_Mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Web_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Yellow_Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 0.9956896551724138,
+    "macro avg": {
+      "precision": 0.9958333333333332,
+      "recall": 0.9956140350877193,
+      "f1-score": 0.9956109956109955,
+      "support": 232.0
+    },
+    "weighted avg": {
+      "precision": 0.9959051724137932,
+      "recall": 0.9956896551724138,
+      "f1-score": 0.9956866681004612,
+      "support": 232.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      18,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "test_selective_count": 226,
+  "test_selective_accuracy": 0.995575221238938,
+  "accuracy_target": 0.8,
+  "accuracy_target_met": true,
+  "scope": "Neem, Tulsi and Kalanchoe leaves only, twelve healthy/disease/symptom labels. Internal grouped source-photo benchmark; not independent field diagnosis or whole-plant health confirmation.",
+  "limitations": [
+    "Closed-set scores do not establish identity of unfamiliar species.",
+    "No physical plant IDs are available for most data sources.",
+    "Source/background bias and small per-class samples limit generalisation.",
+    "Model selection and temperature use validation only; test is not used to choose configurations."
+  ],
+  "sha256": {
+    "head.npz": "832176dd4d03b8dccec6c5998f4f1311a35b0ebca7288d1a45a8788376cb043f",
+    "backbone": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "training_manifest": "0cec6b73d2d23501043ca72ca7d70a5481d8f691bd555515d9513974e13d2b63"
+  },
+  "validation_report": {
+    "Kalanchoe_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Kalanchoe_Web_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Kalanchoe_Yellow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Kalanchoe_Yellow_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 21.0
+    },
+    "Neem_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Neem_Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Neem_Web_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Neem_Yellow": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Downy_Mildew": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 19.0
+    },
+    "Tulsi_Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Web_Blight": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "Tulsi_Yellow_Spot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 235.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 235.0
+    }
+  },
+  "test_accuracy_wilson95": [
+    0.9759921006641434,
+    0.9992387322338698
+  ],
+  "supported_species": [
+    "Azadirachta indica",
+    "Kalanchoe pinnata",
+    "Ocimum tenuiflorum"
+  ],
+  "source_dataset_images": 2547,
+  "balanced_original_image_sample": 1200
+}

@@ -1,0 +1,12 @@
+{
+  "bark": "Pinus rigida and Populus grandidentata bark only, tested on held-out tree IDs; not other medicinal barks.",
+  "flower": "Only the named TPC-268 flower species in this model; source-matched grouped image evaluation, not field validation.",
+  "fruit": "Only the named TPC-268 fruit species in this model; fungal and inconsistent taxonomy rows excluded.",
+  "root": "Storage-root photographs for the listed species only. This model does not cover Withania somnifera or arbitrary dried medicinal roots.",
+  "seed": "Only the named TPC-268 seed species and photographed material types; unknown seeds remain unsupported.",
+  "stem": "TPC-268 modified stems/bulbs/tubers and shoots for the listed species. This is not a general woody-stem classifier.",
+  "whole plant": "Only the listed TPC-268 whole-plant species and source photographic conditions.",
+  "rhizome": "Curcuma longa and Curcuma zanthorrhiza rhizome photographs only; not all ginger-family or medicinal rhizomes.",
+  "leaves": "Five author-labelled medicinal leaf species from original raw photographs; ambiguous Mentha spp. excluded. This head is an additional check, not a replacement for all general leaf labels.",
+  "resin": "Boswellia sacra resin photographs, with Senegalia senegal gum as a comparison class. Gum is not botanical resin; other resin species are unsupported."
+}

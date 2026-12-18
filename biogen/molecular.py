@@ -38,7 +38,7 @@ def load_model():
     return session, labels, metadata
 
 
-def predict(case, compound, human_only=True):
+def score_panel(compound):
     mol = Chem.MolFromSmiles(compound['smiles'])
     if mol is None:
         raise ValueError('Choose a compound with a valid molecular structure.')
@@ -49,6 +49,11 @@ def predict(case, compound, human_only=True):
     scores = np.concatenate(predictions).ravel()
     if len(scores) != len(labels) or not np.isfinite(scores).all() or np.any((scores < 0) | (scores > 1)):
         raise RuntimeError('The ChEMBL model returned invalid scores.')
+    return labels, metadata, scores
+
+
+def predict(case, compound, human_only=True):
+    labels, metadata, scores = score_panel(compound)
     panel = ((target, float(score)) for target, score in zip(labels, scores)
              if not human_only or metadata.get(target, {}).get('organism') == 'Homo sapiens')
     ranked = sorted(panel, key=lambda row: (-row[1], row[0]))

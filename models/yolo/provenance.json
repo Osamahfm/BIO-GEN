@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/aaslihanyildirim/GenYOLO-Leaf",
+  "repository_commit": "94c1c20ef677d2ee4a725f7eaf63f29f8a8483b6",
+  "checkpoint_url": "https://github.com/aaslihanyildirim/GenYOLO-Leaf/releases/download/shared_best_models/genyolo_leaf_yolov11n.pt",
+  "sha256": "5541af7a4eb476b76d08e82756bb9db03160faf06436ea7581381dbbf3fea6ec",
+  "paper": "https://doi.org/10.1007/s00371-025-04351-4",
+  "scope": "Leaf instance segmentation; species identification remains a separate model.",
+  "code_license": "BSD-3-Clause; Ultralytics runtime AGPL-3.0"
+}

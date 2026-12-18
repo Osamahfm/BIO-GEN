@@ -1,0 +1,28 @@
+{
+  "source": "https://huggingface.co/farmaieu/upernet-swin-small-finetuned-plantorgans",
+  "revision": "24ae109046ac3f7317a0296cef8ad811959f184e",
+  "license": "MIT",
+  "dataset": "https://huggingface.co/datasets/farmaieu/plantorgans",
+  "dataset_license": "CDLA-Permissive-2.0",
+  "preprocessing": {
+    "size": [
+      512,
+      512
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "interpolation": "bilinear"
+  },
+  "sha256": {
+    "config.json": "3c826e1c0bb3d4d95a8bc8602a009df8236b53824f644b7948cd246d3606aa41",
+    "model.safetensors": "f55c3e20c7f51caf57597177a3d019ed5eaa3c4af34401c9a6666529e9b7dd9a"
+  }
+}

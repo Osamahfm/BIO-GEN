@@ -1,9 +1,10 @@
 """Evidence-linked, steady-state production scenarios for supported C3 compounds."""
 
+import hashlib
 from importlib.util import find_spec
 from itertools import product
 
-from .part_profiles import normalize_part, species_key
+from .part_profiles import normalize_part, species_key, PART_TERMS
 from .production_models import PATHWAYS
 
 SPECIES = 'Ocimum tenuiflorum'
@@ -33,7 +34,7 @@ def preset(compound):
                 reaction_capacity=reaction, reduced_capacity_factor=.5, increased_capacity_factor=2)
 
 
-def catalog(case):
+def curated_catalog(case):
     profile = case['profile']
     discovery = case.get('discovery')
     supported = (profile.get('species_confirmed') is not False
@@ -49,13 +50,13 @@ def catalog(case):
         if not discovery:
             reason = 'Complete Process 3 to link compounds to a pathway model.'
         elif not supported:
-            reason = 'These five pathway models cover Tulsi leaves. This species or part needs its own model.'
+            reason = 'This curated route does not apply to the selected species or part; use batch planning for a Process 3 compound.'
         elif not target:
             reason = f'Process 3 needs a {pathway.name} structure with Tulsi leaf evidence to run this model.'
         elif not ready:
             reason = 'Install the COBRApy dependency to run Process 4.'
         models[compound] = {
-            'compound': compound, 'name': pathway.name, 'available': reason is None, 'reason': reason,
+            'kind': 'curated_pathway', 'compound': compound, 'name': pathway.name, 'available': reason is None, 'reason': reason,
             'model_id': f'tulsi-leaf-{compound}-v2', 'species': SPECIES, 'plant_part': PART,
             'gene': pathway.gene, 'enzyme': pathway.enzyme, 'precursors': pathway.precursors,
             'pathway_description': pathway.description, 'evidence_note': pathway.evidence_note,
@@ -65,6 +66,65 @@ def catalog(case):
             'assumptions': preset(compound),
         }
     return models
+
+
+def catalog(case):
+    """Use curated routes where available; otherwise expose explicit material-balance planning."""
+    if normalize_part(case.get("profile",{}).get("plant_part","")) not in PART_TERMS:
+        return {}
+    from rdkit import Chem
+    profile=case['profile']
+    native=(species_key(profile.get('scientific_name',''))==species_key(SPECIES)
+            and normalize_part(profile.get('plant_part',''))==PART)
+    models=curated_catalog(case) if native else {}
+    existing={row['target']['smiles'] for row in models.values() if row.get('available') and row.get('target')}
+    context=hashlib.sha256((species_key(profile.get('scientific_name',''))+'|'+normalize_part(profile.get('plant_part',''))).encode()).hexdigest()[:12]
+    for index,target in enumerate((case.get('discovery') or {}).get('compounds',[])):
+        smiles=target.get('smiles')
+        if not smiles or smiles in existing or Chem.MolFromSmiles(smiles) is None:continue
+        key='candidate-'+hashlib.sha256(smiles.encode()).hexdigest()[:16]
+        if key in models:continue
+        reason=None if find_spec('cobra') else 'Install COBRApy to run production planning.'
+        if profile.get('species_confirmed') is False:reason='Confirm the exact species before production planning.'
+        sources=[dict(label='Process 3 compound record; not a production measurement',url=target['source_url'])] if target.get('source_url') else []
+        models[key]=dict(kind='material_balance',compound=key,name=target.get('name') or key,available=reason is None,reason=reason,
+            model_id=f'material-{context}-{key}-v1',species=profile.get('scientific_name'),plant_part=normalize_part(profile.get('plant_part','')),
+            gene=None,enzyme='Batch recovery and processing limits',precursors=['Recoverable compound mass'],
+            pathway_description='Batch material balance: dry biomass × compound concentration × recovery, bounded by processing capacity. No species-specific biosynthetic pathway is asserted.',
+            evidence_note='Enter concentration and material inputs. Compound occurrence in Process 3 does not establish concentration or yield in this specimen.',
+            target={k:target.get(k) for k in ('name','smiles','part_status','source_url','references')},compound_index=index,sources=sources,
+            assumptions=dict(precursor_capacity=1,precursor_sensitivity_range=[0,1],reaction_capacity=1,reduced_capacity_factor=.5,increased_capacity_factor=2),
+            requires_planning_inputs=True)
+    if not models:
+        models['production-planning']=dict(kind='material_balance',compound='production-planning',name='Production planning',available=False,
+            reason='Complete Process 3 and retrieve a valid compound structure before planning production.',model_id='material-planning-v1',
+            species=profile.get('scientific_name'),plant_part=normalize_part(profile.get('plant_part','')),gene=None,enzyme='Batch recovery and processing limits',
+            precursors=['Recoverable compound mass'],pathway_description='Production planning is available for any species and plant part with a Process 3 compound.',
+            evidence_note='Concentration and recovery inputs are required; no values are inferred from the species name.',target=None,sources=[],
+            assumptions=dict(precursor_capacity=1,precursor_sensitivity_range=[0,1],reaction_capacity=1,reduced_capacity_factor=.5,increased_capacity_factor=2),requires_planning_inputs=True)
+    return models
+
+
+def planning_configuration(case,configuration,inputs):
+    """Convert declared batch inputs into a finite, one-pool material balance."""
+    if configuration.get('kind')!='material_balance':raise ValueError('Batch planning inputs apply only to a material-balance model.')
+    low,nominal,high=(inputs[k] for k in ('recovery_low','recovery_nominal','recovery_high'))
+    if not 0<=low<=nominal<=high<=1:raise ValueError('Use 0 ≤ low recovery ≤ nominal recovery ≤ high recovery ≤ 1.')
+    if inputs['concentration_basis']!='assumed' and not inputs.get('reference_url','').startswith(('http://','https://')):
+        raise ValueError('Provide a source URL for literature or measured concentration inputs.')
+    mass=inputs['biomass_g']*inputs['concentration_mg_g']
+    capacity=inputs.get('processing_capacity_mg')
+    derived=capacity is None
+    if derived:capacity=mass*nominal
+    assumptions=dict(precursor_capacity=mass*nominal,precursor_sensitivity_range=[mass*low,mass*high],reaction_capacity=capacity,
+        reduced_capacity_factor=.5,increased_capacity_factor=2)
+    return dict(configuration,assumptions=assumptions,unit='mg per batch (scenario estimate)',
+        planning_inputs=dict(inputs,theoretical_compound_mass_mg=mass,capacity_derived=derived),
+        method='Batch material balance',
+        limitations=['Amounts are conditional calculations from declared batch inputs, not measured production yields.',
+            'The model does not simulate gene expression, biosynthesis, growth, time, chemical degradation, extraction selectivity or product purity.',
+            'Concentration may vary by species, plant part, harvest, batch and extraction method. Species-only compound records do not confirm the selected part.',
+            'Compare compounds only when their concentration and recovery inputs have a comparable measurement basis.'])
 
 
 def saved_runs(case):
@@ -132,9 +192,12 @@ def automatic_search(case, configuration, assumptions):
     }[bottleneck]
     input_provenance = dict(supply='illustrative_assumption', reaction_capacity='illustrative_assumption',
                             pathway_sources=configuration['sources'])
-    return dict(compound=configuration['compound'], model_id=configuration['model_id'],
+    if configuration.get('kind')=='material_balance':
+        input_provenance.update(supply='declared_batch_inputs',reaction_capacity='scenario_assumption',planning_inputs=configuration['planning_inputs'])
+        measured_next='Verify compound concentration in the selected plant part, extraction recovery, and batch processing capacity.'
+    return dict(kind=configuration.get('kind','curated_pathway'), planning_inputs=configuration.get('planning_inputs'), compound=configuration['compound'], compound_name=configuration['name'], model_id=configuration['model_id'],
                 compound_smiles=configuration['target']['smiles'], input_revision=case['revision'],
-                assumptions=config['assumptions'], unit=run['unit'], objective='maximize_modeled_flux',
+                assumptions=config['assumptions'], unit=run['unit'], objective='maximize_recoverable_batch_mass' if configuration.get('kind')=='material_balance' else 'maximize_modeled_flux',
                 availability_status='unverified', best=best, candidates=candidates,
                 stability=stability, best_worst_case=stability[0], bottleneck=bottleneck,
                 measure_next=measured_next, input_provenance=input_provenance,
@@ -166,7 +229,7 @@ def simulate(case, configuration, search_levels=()):
     gene = configuration['gene']
     if gene:
         conversion.gene_reaction_rule = gene
-    sink = Reaction(f'{product.id.upper()}_OUTPUT', lower_bound=0, upper_bound=1000)
+    sink = Reaction(f'{product.id.upper()}_OUTPUT', lower_bound=0, upper_bound=float('inf'))
     sink.add_metabolites({product: -1})
     model.add_reactions([*supplies, conversion, sink])
     model.objective = sink
@@ -175,6 +238,8 @@ def simulate(case, configuration, search_levels=()):
         (f'{gene} knockdown', f'{gene} knockout', f'{gene} overexpression proxy')
         if gene else ('Reduced reaction capacity', 'Reaction blocked', 'Increased reaction capacity')
     )
+    if configuration.get('kind')=='material_balance':
+        reduced,blocked,increased=('Reduced processing capacity','Processing blocked','Increased processing capacity')
     scenarios = []
     for name, factor in (
         ('Baseline', 1.0),
@@ -221,12 +286,12 @@ def simulate(case, configuration, search_levels=()):
         'compound_smiles': configuration['target']['smiles'],
         'evidence_scope': 'simulation_only',
         'availability_status': 'unverified',
-        'model_flux_unit': 'arbitrary flux units',
+        'model_flux_unit': configuration.get('unit','arbitrary flux units'),
         'paired_supply_scenarios': comparisons,
         'molecular_prediction_input': 'compound_structure',
         'validation_required_for': ['physical_yield', 'batch_quantity', 'dose'],
     }
     return dict(configuration, downstream_handoff=handoff, engine='COBRApy', engine_version=__version__, engine_url=ENGINE_URL,
-                solver='GLPK', method='Flux balance analysis', objective=f'Maximize {sink.id}',
-                unit='arbitrary flux units', input_revision=case['revision'], scenarios=scenarios,
-                limitations=LIMITATIONS, recommendations_held=True)
+                solver='GLPK', method=configuration.get('method','Flux balance analysis'), objective=f'Maximize {sink.id}',
+                unit=configuration.get('unit','arbitrary flux units'), input_revision=case['revision'], scenarios=scenarios,
+                limitations=configuration.get('limitations',LIMITATIONS), recommendations_held=True)

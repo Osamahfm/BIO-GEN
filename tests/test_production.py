@@ -15,7 +15,7 @@ def test_production_uses_c3_and_invalidates_when_inputs_change():
     assert config['available'], config['reason']
     assert config['target']['name'].casefold() == 'eugenol'
     assert config['target']['part_status'] == 'reported_for_selected_part'
-    assert set(config['models']) == {'eugenol', 'rosmarinic-acid', 'ursolic-acid', 'apigenin', 'linalool'}
+    assert set(config['models']) >= {'eugenol', 'rosmarinic-acid', 'ursolic-acid', 'apigenin', 'linalool'}
     assert all(model['available'] for model in config['models'].values())
     result = client.post(url + '/production', json={'revision': c3['revision']})
     assert result.status_code == 200, result.text

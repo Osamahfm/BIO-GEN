@@ -13,12 +13,27 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from typing import Annotated
 
-from . import chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store
+from . import condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
 from .settings import DATA, ROOT
 
 app = FastAPI(title='BIO-GEN', description='Processes 1–6 research proof of concept', version='0.1.0')
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 (DATA / 'images').mkdir(exist_ok=True)
+
+
+@app.middleware('http')
+async def supported_case_part(request, call_next):
+    match = re.fullmatch(r'/api/cases/([a-f0-9]{32})/([^/]+)', request.url.path)
+    if match and request.method == 'POST' and match[2] not in {'profile', 'identify', 'image', 'reviews'}:
+        try:
+            case = store.get(match[1])
+        except KeyError:
+            case = None
+        part = (case or {}).get('profile', {}).get('plant_part')
+        if part and part_profiles.normalize_part(part) not in part_profiles.PART_TERMS:
+            from fastapi.responses import JSONResponse
+            return JSONResponse({'detail': 'This case uses a removed plant part. Select a supported part in Process 1 before continuing.'}, status_code=422)
+    return await call_next(request)
 
 
 @app.exception_handler(KeyError)
@@ -40,8 +55,21 @@ class Revision(BaseModel):
 PhotoCoordinate = Annotated[float, Field(ge=0, le=1)]
 
 
+class VisionRequest(Revision):
+    plant_part: str | None = Field(default=None, max_length=60)
+    threshold: float = Field(default=.25, ge=.1, le=.9)
+    method: str = Field(default='auto', pattern='^(auto|background|guided)$')
+    box: list[PhotoCoordinate] | None = Field(default=None, min_length=4, max_length=4)
+
+
+class VisionSelectionRequest(Revision):
+    leaf_id: int | None = Field(default=None, ge=1, le=50)
+    confirm_region: bool = False
+
+
 class QualityRequest(Revision):
     outline: list[tuple[PhotoCoordinate, PhotoCoordinate]] | None = Field(default=None, min_length=3, max_length=80)
+    observations: dict[str, str] = Field(default_factory=dict)
 
 
 class ProductionWhatIf(BaseModel):
@@ -52,10 +80,22 @@ class ProductionWhatIf(BaseModel):
     reaction_capacity: float = Field(ge=0, le=100)
 
 
+class BatchPlanningInputs(BaseModel):
+    biomass_g: float = Field(gt=0, le=1_000_000, allow_inf_nan=False)
+    concentration_mg_g: float = Field(gt=0, le=1000, allow_inf_nan=False)
+    recovery_low: float = Field(ge=0, le=1, allow_inf_nan=False)
+    recovery_nominal: float = Field(gt=0, le=1, allow_inf_nan=False)
+    recovery_high: float = Field(ge=0, le=1, allow_inf_nan=False)
+    processing_capacity_mg: float | None = Field(default=None, gt=0, le=1_000_000_000, allow_inf_nan=False)
+    concentration_basis: str = Field(default='assumed', pattern='^(assumed|literature|measured)$')
+    reference_url: str = Field(default='',max_length=1000)
+
+
 class ProductionRequest(Revision):
     compound: str = Field(default='eugenol', max_length=60)
     what_if: ProductionWhatIf | None = None
     automatic: bool = False
+    planning: BatchPlanningInputs | None = None
 
 
 class MolecularRequest(Revision):
@@ -89,12 +129,25 @@ class ADMETEvidenceReview(ADMETEvidenceRequest):
     citation_url: str = Field(default='', max_length=1000)
 
 
+class CandidateComparisonRequest(Revision):
+    target_id: TargetID
+    evidence_objective: bool = False
+
+
+class CandidateSelectionRequest(ADMETRequest):
+    comparison_revision: int = Field(ge=0)
+    reason: str = Field(default='', max_length=2000)
+
+
 class RenameCase(Revision):
     title: str = Field(min_length=1, max_length=180)
 
 
 class Identify(Revision):
+    photo_first: bool = False
     plant_part: str | None = Field(default=None, max_length=60)
+    whole_image: bool = False
+    species_hint: str = Field(default='',max_length=160)
 
 
 class Profile(Revision):
@@ -132,7 +185,7 @@ def index():
 @app.get('/api/status')
 def status():
     import importlib.metadata as md
-    return {'application': 'BIO-GEN', 'model': profiling.model_status(), 'plants': len(profiling.knowledge().plants),
+    return {'application': 'BIO-GEN', 'plant_parts':list(part_profiles.PART_TERMS), 'photo_identity':photo_identity.status(), 'condition_screening':condition_screening.status(), 'vision': vision.status(), 'model': profiling.model_status(), 'species_models':part_species.status(), 'plants': len(profiling.knowledge().plants),
             'components': {x: md.version(x) for x in ['plantcv', 'rdkit', 'fastapi']},
             'scope': 'Processes 1–6', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
 
@@ -152,6 +205,8 @@ def plant_options():
 def plant_part_references(scientific_name: str = '', plant_part: str = 'leaves', target_disease: str = ''):
     from .plant_catalog import profile_identity
     identity = profile_identity(scientific_name[:160])
+    if part_profiles.normalize_part(plant_part) not in part_profiles.PART_TERMS:
+        raise HTTPException(422, 'Choose a supported plant part.')
     return part_profiles.references(identity['scientific_name'], plant_part[:60], target_disease[:250])
 
 
@@ -221,8 +276,8 @@ async def upload(case_id: str, revision: int = Form(...), file: UploadFile = Fil
     profile = dict(old['profile'], image=name)
     # Identity confirmation refers to the specimen/image: replacing it requires reconfirmation.
     profile.pop('confirmed', None)
-    return store.update(case_id, revision, {'profile': profile, 'stage': 'C0', 'prediction': None,
-                        'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None}, 'Specimen image uploaded; downstream results reset')
+    return store.update(case_id, revision, {'profile': profile, 'stage': 'C0', 'prediction': None, 'identity_review': None, 'vision': None,
+                        'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'candidate_comparison': None, 'candidate_selection': None}, 'Specimen image uploaded; downstream results reset')
 
 
 @app.get('/api/images/{filename}')
@@ -235,21 +290,115 @@ def image(filename: str):
     return FileResponse(path)
 
 
+def image_region_reset(case):
+    return dict(quality=None, discovery=None, production=None,
+                production_runs={}, production_branches=[], production_searches={},
+                molecular_prediction=None, safety_shortlist={}, admet_runs={}, formulation_input=None,
+                candidate_comparison=None, candidate_selection=None,
+                stage='C1' if case['profile'].get('confirmed') else 'C0')
+
+
+@app.get('/api/vision/evaluation')
+def vision_evaluation():
+    from .settings import MODELS
+    results={}
+    for name in ['plant-organs','organ-check','turmeric-quality','identity-review','photo-identity','condition-screening']:
+        path=MODELS/name/'evaluation.json'
+        if path.is_file():
+            results[name]=json.loads(path.read_text(encoding='utf-8'))
+    results['part-species']={part:part_species.metadata(part) for part in part_profiles.PART_TERMS if part_species.ready(part)}
+    return results
+
+
+@app.get('/api/species-models')
+def species_models():
+    return part_species.status()
+
+
+@app.post('/api/cases/{case_id}/vision')
+def detect_leaves(case_id: str, body: VisionRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before detecting leaves.')
+    part = part_profiles.normalize_part(body.plant_part or case['profile'].get('plant_part') or 'leaves')
+    if part not in part_profiles.PART_TERMS:
+        raise HTTPException(422, 'Choose a supported plant part.')
+    if not case['profile'].get('confirmed'):
+        raise HTTPException(422, 'Save the plant profile in Process 1 before detecting specimen regions in Process 2.')
+    if part != part_profiles.normalize_part(case['profile'].get('plant_part') or 'leaves'):
+        raise HTTPException(422, 'Change the plant part in Process 1 before running Process 2.')
+    if not case['profile'].get('image'):
+        raise HTTPException(422, 'Upload a specimen photo first.')
+    if body.method == 'guided' and not body.box:
+        raise HTTPException(422, 'Select a specimen area first.')
+    try:
+        result = vision.detect(DATA / 'images' / case['profile']['image'], DATA / 'images', body.threshold, part, method=body.method, box=body.box)
+    except (OSError, RuntimeError, ImportError) as exc:
+        raise HTTPException(503, 'The specimen detector could not run. Check the model files and dependencies; you can outline the specimen in Process 2.') from exc
+    changes = image_region_reset(case) if vision.selected(case) else {}
+    try:
+        return store.update(case_id, body.revision, {**changes, 'vision': result},
+                            f'Specimen detection saved: {len(result["leaves"])} regions')
+    except Exception:
+        for name in vision.artifact_files(result):
+            (DATA / 'images' / name).unlink(missing_ok=True)
+        raise
+
+
+@app.post('/api/cases/{case_id}/vision-selection')
+def select_leaf(case_id: str, body: VisionSelectionRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before choosing a leaf.')
+    if not case['profile'].get('confirmed'):
+        raise HTTPException(422, 'Save the plant profile in Process 1 before selecting specimen regions.')
+    result = case.get('vision')
+    if not result or result.get('image') != case['profile'].get('image') or result.get('plant_part', 'leaves') != part_profiles.normalize_part(case['profile'].get('plant_part') or 'leaves'):
+        raise HTTPException(422, 'Detect regions in the current specimen photo first.')
+    if body.leaf_id is not None and not any(row['id'] == body.leaf_id for row in result['leaves']):
+        raise HTTPException(422, 'Choose one of the detected specimen regions.')
+    if body.confirm_region and body.leaf_id is None:
+        raise HTTPException(422, 'Select a visible specimen region before confirming it.')
+    confirmed_id = body.leaf_id if body.confirm_region else (result.get('confirmed_id') if result.get('selected_id') == body.leaf_id else None)
+    if result.get('selected_id') == body.leaf_id and result.get('confirmed_id') == confirmed_id:
+        return case
+    return store.update(case_id, body.revision,
+                        {**image_region_reset(case), 'vision': dict(result, selected_id=body.leaf_id, confirmed_id=confirmed_id, region_reviewed_at=store.now() if body.confirm_region else None)},
+                        'Target specimen region selected for image analysis' if body.leaf_id else 'Whole-photo analysis selected')
+
+
 @app.post('/api/cases/{case_id}/identify')
 def identify(case_id: str, body: Identify):
     case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before requesting a prediction.')
     selected_part = body.plant_part if body.plant_part is not None else case['profile'].get('plant_part', '')
+    if (body.photo_first or not selected_part.strip()) and photo_identity.ready():
+        if not case['profile'].get('image'):
+            raise HTTPException(422, 'Upload a specimen photo first.')
+        try:
+            result=photo_identity.identify(DATA/'images'/case['profile']['image'])
+        except (OSError,RuntimeError,ImportError) as exc:
+            raise HTTPException(503, 'Photo identification could not run. Check the installed model files; no species was confirmed.') from exc
+        return store.update(case_id,body.revision,{'prediction':result,'identity_review':None},'Photo-first plant species suggestions and supported parts recorded')
     if not selected_part.strip():
         return dict(case, identity_guidance={
             'mode': 'select_part',
             'message': 'Choose the plant part shown in the image before requesting a suggestion.',
         })
+    if part_profiles.normalize_part(selected_part) not in part_profiles.PART_TERMS:
+        raise HTTPException(422, 'Choose a supported plant part.')
     if part_profiles.normalize_part(selected_part) != 'leaves':
-        return dict(case, identity_guidance={
-            'mode': 'reference_review',
-            'plant_part': part_profiles.normalize_part(selected_part),
-            'message': 'Use the plant-part references to review the species, then save the profile.',
-        })
+        part=part_profiles.normalize_part(selected_part)
+        if part_species.ready(part):
+            if not case['profile'].get('image'):
+                raise HTTPException(422,'Upload a specimen photograph before requesting species suggestions.')
+            result=part_species.identify(DATA/'images'/case['profile']['image'],part,body.species_hint.strip())
+            saved=store.update(case_id,body.revision,{'prediction':result,'identity_review':None},f'{part} species-model prediction and cited evidence recorded')
+            return dict(saved,identity_guidance=dict(mode='part_species_model',plant_part=part,message='Review the part-specific species suggestions and confirm the specimen independently.'))
+        review=identity.reference_review(body.species_hint.strip() or case['profile'].get('scientific_name',''),part)
+        saved=store.update(case_id,body.revision,{'prediction':None,'identity_review':review},'Part-specific identity references retrieved; image species model unavailable')
+        return dict(saved,identity_guidance=dict(mode='reference_review',plant_part=part,message=review['message']))
     if not case['profile'].get('image'):
         raise HTTPException(422, 'Upload a leaf image first.')
     path = DATA / 'images' / case['profile']['image']
@@ -261,8 +410,9 @@ def identify(case_id: str, body: Identify):
             'plant_part': 'leaves',
             'message': 'Too little green tissue for a leaf suggestion. Check the plant part and confirm the identity using a reference.',
         })
-    result = dict(profiling.identify(path), plant_part='leaves')
-    return store.update(case_id, body.revision, {'prediction': result}, 'Ayur-Ai image prediction recorded')
+    # Fresh, transient identity crops are independent of saved Process 2 masks.
+    result = identity.identify(path)
+    return store.update(case_id, body.revision, {'prediction': result,'identity_review':None}, 'YOLO-assisted species and cited identity evidence review recorded')
 
 
 @app.post('/api/cases/{case_id}/profile')
@@ -275,12 +425,22 @@ def confirm(case_id: str, body: Profile):
     from .plant_catalog import profile_identity
     data.update(profile_identity(data['scientific_name']))
     data['plant_part'] = part_profiles.normalize_part(data['plant_part'])
+    if data['plant_part'] not in part_profiles.PART_TERMS:
+        raise HTTPException(422, 'Choose a supported plant part.')
+    if (case.get('prediction') or {}).get('photo_first') and data['plant_part'] not in photo_identity.supported_parts(data['scientific_name']):
+        raise HTTPException(422, 'This species and plant part are not supported together. Choose a part offered for the identified species.')
     refs = part_profiles.references(data['scientific_name'], data['plant_part'], data['target_disease'])
     profile = dict(case['profile'], **data, confirmed=True, confirmed_at=store.now(),
                    part_references={key: refs[key] for key in ('images', 'studies')})
-    changes = {'profile': profile, 'stage': 'C1', 'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None}
-    if data['plant_part'] != 'leaves':
+    changes = {'profile': profile, 'stage': 'C1', 'quality': None, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'candidate_comparison': None, 'candidate_selection': None}
+    if case.get('prediction') and not case['prediction'].get('photo_first') and case['prediction'].get('plant_part') != data['plant_part']:
         changes['prediction'] = None
+    reviewed=case.get('identity_review') or {}
+    if reviewed and (reviewed.get('plant_part') != data['plant_part'] or part_profiles.species_key(reviewed.get('species_hint','')) != part_profiles.species_key(data['scientific_name'])):
+        changes['identity_review'] = None
+    detection = case.get('vision')
+    if detection and detection.get('plant_part', 'leaves') != data['plant_part']:
+        changes['vision'] = None
     return store.update(case_id, body.revision, changes,
                         ('Plant profile saved; exact species unconfirmed' if not data['species_confirmed'] else 'Plant identity and disease context confirmed; downstream results reset'))
 
@@ -288,18 +448,84 @@ def confirm(case_id: str, body: Profile):
 @app.post('/api/cases/{case_id}/quality')
 def assess(case_id: str, body: QualityRequest):
     case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before measuring quality.')
     if not case['profile'].get('confirmed') or not case['profile'].get('image'):
         raise HTTPException(422, 'Confirm Process 1 and upload an image before running Process 2.')
     overlay = uuid.uuid4().hex + '-overlay.png'
     part = case['profile'].get('plant_part', 'leaves')
-    if body.outline and part_profiles.normalize_part(part) != 'leaves':
-        raise HTTPException(422, 'Leaf outlines are available only for leaf photos.')
+    part = part_profiles.normalize_part(part)
+    checks = part_profiles.PART_CHECKS.get(part)
+    if checks is None:
+        raise HTTPException(422, 'Choose a supported plant part in Process 1.')
+    if any(key not in checks or value not in ('clear', 'concern', 'not_assessed') for key, value in body.observations.items()):
+        raise HTTPException(422, 'Use the review checks and options for the selected plant part.')
+    detection = case.get('vision')
+    generated = None
+    detection_error = False
+    if not body.outline:
+        if not detection or detection.get('image') != case['profile']['image'] or detection.get('plant_part', 'leaves') != part:
+            try:
+                detection = vision.detect(DATA / 'images' / case['profile']['image'], DATA / 'images', plant_part=part)
+                generated = detection
+            except (OSError, RuntimeError, ImportError):
+                detection = None
+                detection_error = True
+        if part == 'leaves' and detection and not detection.get('requires_confirmation') and detection.get('selected_id') is None and detection['leaves']:
+            detection = dict(detection, selected_id=detection['leaves'][0]['id'], selection_method='largest_detected_leaf' if part == 'leaves' else 'largest_detected_specimen')
+    leaf = vision.selected({**case, 'vision': detection}) if detection and not body.outline else None
+    metadata = dict(id=leaf['id'], detector_score=leaf['score'], count=len(detection['leaves']),
+                    selection_method=detection.get('selection_method', 'researcher_selected'),
+                    crop=leaf['crop'], touches_frame=leaf['touches_frame'], model=detection['model'], organ_check=leaf.get('organ_check'), confirmed=part == 'leaves' or detection.get('confirmed_id') == leaf['id']) if leaf else None
     try:
         result = quality.analyse(DATA / 'images' / case['profile']['image'], DATA / 'images' / overlay,
-                                 part, body.outline)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc)) from exc
-    return store.update(case_id, body.revision, {'quality': result, 'discovery': None, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'stage': 'C2'}, 'Specimen photo quality analysis completed')
+                                 part, body.outline, DATA / 'images' / leaf['mask'] if leaf else None, metadata)
+        result['vision_note'] = ('YOLO is unavailable; these results use the existing image checks.' if detection_error
+                                 else 'No specimen region passed the detection threshold; draw an outline to measure the target area.'
+                                 if detection and not detection['leaves'] and not body.outline else None)
+        if detection and (part != 'leaves' or detection.get('requires_confirmation')) and detection['leaves'] and leaf is None and not body.outline:
+            result['vision_note'] = 'Candidate regions are unverified. Confirm a mask that follows the visible specimen, or draw an outline. Unverified masks are not used for measurements.'
+        try:
+            result['visual_pattern'] = turmeric_quality.predict(DATA / 'images' / case['profile']['image'], case['profile'].get('scientific_name',''), part)
+        except (OSError, RuntimeError, ImportError):
+            result['visual_pattern'] = None
+            result['pattern_note'] = 'The turmeric visual-pattern model is unavailable. Image measurements remain available.'
+        if detection and detection.get('unavailable'):
+            result['vision_note'] = 'No dataset-trained detector is available for this part. Draw an outline to measure the specimen region.'
+        if part == 'leaves' and detection and detection.get('requires_confirmation') and not leaf and not body.outline:
+            for key in ('foreground_percent', 'green_percent', 'yellow_brown_percent', 'dark_tissue_percent'):
+                result['metrics'][key] = None
+            result['overlay'] = None
+            result['status'] = 'review_required'
+            result['flags'].append(dict(code='unconfirmed_foreground', critical=True, message='Confirm the proposed specimen mask before interpreting tissue measurements.'))
+        try:
+            result['condition_screening']=condition_screening.screen(DATA/'images'/case['profile']['image'],case['profile'].get('scientific_name',''),part,result['flags'])
+        except (OSError,RuntimeError,ImportError,ValueError):
+            result['condition_screening']=dict(status='unknown',species=case['profile'].get('scientific_name',''),part=part,label=None,score=None,predictions=[],fully_healthy_confirmed=False,message='Condition screening could not run. Disease status remains unknown.')
+        screening=result['condition_screening']
+        if screening['status'] in {'unknown','disease_suspected'}:
+            result['flags'].append(dict(code='condition_unknown' if screening['status']=='unknown' else 'condition_suspected',critical=False,message=screening['message']))
+        result['review_checks'] = checks
+        previous = case.get('quality') or {}
+        saved_observations = previous.get('observations', {}) if previous.get('plant_part') == part else {}
+        result['observations'] = {key: body.observations.get(key, saved_observations.get(key, 'not_assessed')) for key in checks}
+        for key, value in result['observations'].items():
+            if value == 'concern':
+                result['flags'].append(dict(code='researcher_concern', critical=False, message='Researcher review: ' + key))
+        pending = sum(value == 'not_assessed' for value in result['observations'].values())
+        if pending:
+            result['flags'].append(dict(code='review_pending', critical=False, message=f'{pending} specimen-condition checks still need researcher review.'))
+        result['status'] = 'review_required' if result['flags'] else 'visual_checks_passed'
+        return store.update(case_id, body.revision, {
+            **image_region_reset(case), 'prediction': case.get('prediction'), 'vision': detection, 'quality': result, 'stage': 'C2'},
+            'Specimen photo quality analysis completed')
+    except Exception as exc:
+        for name in vision.artifact_files(generated) | {overlay}:
+            (DATA / 'images' / name).unlink(missing_ok=True)
+        if isinstance(exc, ValueError) and not str(exc).startswith('This case changed'):
+            raise HTTPException(422, str(exc)) from exc
+        raise
+
 
 
 @app.post('/api/cases/{case_id}/discovery')
@@ -314,13 +540,14 @@ def discover(case_id: str, body: Filters):
     result = chemistry.discover(case['profile']['scientific_name'], case['profile']['plant_part'],
                                 **body.model_dump(exclude={'revision'}))
     result['recommendations_held'] = any(f['critical'] for f in case['quality']['flags'])
-    return store.update(case_id, body.revision, {'discovery': result, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'stage': 'C3'}, 'Phytochemical evidence retrieved and molecular descriptors calculated')
+    return store.update(case_id, body.revision, {'discovery': result, 'production': None, 'production_runs': {}, 'production_branches': [], 'production_searches': {}, 'molecular_prediction': None, 'safety_shortlist': {}, 'admet_runs': {}, 'formulation_input': None, 'candidate_comparison': None, 'candidate_selection': None, 'stage': 'C3'}, 'Phytochemical evidence retrieved and molecular descriptors calculated')
 
 
 @app.get('/api/cases/{case_id}/production')
 def production_options(case_id: str):
     models = production.catalog(store.get(case_id))
-    return dict(models['eugenol'], models=models)
+    default=next((row for row in models.values() if row['available']),next(iter(models.values())))
+    return dict(default, models=models)
 
 
 @app.post('/api/cases/{case_id}/production')
@@ -333,13 +560,26 @@ def simulate_production(case_id: str, body: ProductionRequest):
         raise HTTPException(422, 'Choose a supported compound.')
     if not configuration['available']:
         raise HTTPException(422, configuration['reason'])
+    if configuration.get('kind')=='material_balance':
+        if body.planning is None:
+            raise HTTPException(422,'Enter dry biomass, compound concentration, and recovery bounds for this production plan.')
+        if body.what_if is not None:
+            raise HTTPException(422,'Use batch planning inputs for this model.')
+        try:
+            configuration=production.planning_configuration(case,configuration,body.planning.model_dump())
+        except ValueError as exc:
+            raise HTTPException(422,str(exc)) from exc
+    elif body.planning is not None:
+        raise HTTPException(422,'Use the curated pathway inputs for this compound.')
     branch = body.what_if
-    if body.automatic and not branch:
+    if body.automatic and not branch and body.planning is None:
         raise HTTPException(422, 'Supply bounds and reaction capacity are required for automatic search.')
     if branch and (not branch.name.strip() or not branch.low_supply <= branch.nominal_supply <= branch.high_supply):
         raise HTTPException(422, 'Enter a scenario name and use low supply ≤ nominal supply ≤ high supply.')
     try:
-        if branch:
+        if body.planning is not None and body.automatic:
+            result=production.automatic_search(case,configuration,configuration['assumptions'])
+        elif branch:
             assumptions = {
                 'precursor_capacity': branch.nominal_supply,
                 'precursor_sensitivity_range': [branch.low_supply, branch.high_supply],
@@ -551,6 +791,51 @@ def save_formulation_input(case_id: str, body: ADMETRequest):
                         f'Process 7 input saved for {run["compound"]["name"]}')
 
 
+@app.get('/api/cases/{case_id}/candidate-comparison')
+def candidate_comparison_status(case_id: str):
+    return candidates.status(store.get(case_id))
+
+
+@app.post('/api/cases/{case_id}/candidate-comparison')
+def compare_candidates(case_id: str, body: CandidateComparisonRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before comparing candidates.')
+    try:
+        result, changes = candidates.build(case, body.target_id, body.evidence_objective)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (OSError, RuntimeError, ImportError) as exc:
+        raise HTTPException(503, 'The connected comparison could not run. Check the model installations.') from exc
+    return store.update(case_id, body.revision, {**changes, 'candidate_comparison': result,
+                        'candidate_selection': None, 'stage': 'C6'},
+                        f'Connected comparison saved for {len(result["candidates"])} candidates')
+
+
+@app.post('/api/cases/{case_id}/candidate-selection')
+def select_candidate(case_id: str, body: CandidateSelectionRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before selecting a candidate.')
+    state = candidates.status(case)
+    result = state['comparison']
+    if not state['current'] or result['input_revision'] != body.comparison_revision:
+        raise HTTPException(409, 'Source results changed. Run the connected comparison again before selecting.')
+    chosen = next((row for row in result['candidates'] if row['compound']['smiles'] == body.compound_smiles), None)
+    if not chosen or chosen['missing']:
+        raise HTTPException(422, 'Choose a compared candidate with complete objective values.')
+    selection = dict(compound=chosen['compound'], target=result['target'], objectives=chosen['objectives'],
+                     frontier=chosen['frontier'], source_signature=result['source_signature'],
+                     comparison_revision=result['input_revision'], reason=body.reason.strip(),
+                     production=chosen['production'], flags=chosen['flags'], evidence=chosen['evidence'])
+    # The comparison choice and its formulation inputs are committed together.
+    handoff = safety.formulation_handoff(case['admet_runs'][body.compound_smiles])
+    handoff['production_context'] = chosen['production']
+    handoff['candidate_selection'] = selection
+    return store.update(case_id, body.revision, {'candidate_selection': selection, 'formulation_input': handoff},
+                        f'Candidate selected for formulation study: {chosen["compound"]["name"]}')
+
+
 @app.post('/api/cases/{case_id}/reviews')
 def review(case_id: str, body: Review):
     case = store.get(case_id)
@@ -598,6 +883,15 @@ def report(case_id: str):
     parts = [f'<h2>01 · Plant & disease profiling</h2><table>{facts}</table>']
     if p.get('source_url'):
         parts.append(f'<p>Identity reference: {source(p["source_url"])}</p>')
+    identity_result=c.get('prediction') or c.get('identity_review') or {}
+    if evidence_review:=identity_result.get('evidence_review'):
+        parts.append('<h3>Evidence-assisted identity review</h3><p>'+e(identity_result.get('identity_status'))+'</p>')
+        parts.extend('<p>'+e(reason)+'</p>' for reason in identity_result.get('review_reasons',[]))
+        for candidate in evidence_review['candidates']:
+            parts.append('<p><strong>'+e(candidate['scientific_name'])+'</strong> · '+e(candidate['summary'])+'</p>')
+            parts.extend('<p>'+e(doc['title'])+' · '+source(doc['url'])+'</p>' for doc in candidate['evidence'])
+            parts.extend('<p>'+e(gap)+'</p>' for gap in candidate['gaps'])
+        parts.append('<p>'+e(evidence_review['ranking_policy'])+'</p>')
     refs = p.get('part_references') or {}
     for heading, records in [('Image references', refs.get('images', [])),
                              ('Part-specific research', refs.get('studies', []))]:
@@ -606,6 +900,10 @@ def report(case_id: str):
             for ref in records:
                 context = ' · '.join(ref[key] for key in ('kind', 'indication', 'note') if ref.get(key))
                 parts.append(f'<p><strong>{e(ref["label"])}</strong> {e(context)}<br>{source(ref["url"])}</p>')
+    if detection := c.get('vision'):
+        parts.append(f'<h3>YOLO leaf regions / specimen regions</h3><p>{e(len(detection["leaves"]))} detected regions · '
+                     f'Threshold {e(detection["threshold"])} · selected region {e(detection.get("selected_id"))} · '
+                     f'{source(detection["source"])}</p>')
     if q and not quality.current_for_part(q, p.get('plant_part')):
         parts.append('<h2>02 · Visual quality</h2><p>Rerun Process 2 to assess this plant part.</p>')
         q, d = None, None
@@ -617,6 +915,11 @@ def report(case_id: str):
         parts.append('<table>' + ''.join(f'<tr><th>{e(k.replace("_", " "))}</th><td>{e(v)}</td></tr>' for k,v in q['metrics'].items() if k not in hidden_metrics) + '</table>')
         parts.extend('<p class="notice"><strong>' + ('Retake photo' if f['critical'] else 'Review photo') + '</strong> · ' + e(f['message']) + '</p>' for f in q['flags'])
         parts.append('<ul>' + ''.join('<li>'+e(x)+'</li>' for x in q['limitations']) + '</ul>')
+    if q and q.get('visual_pattern'):
+        pattern=q['visual_pattern']
+        parts.append('<h3>Bounded visual-pattern model</h3><p>' + e(pattern.get('label') or pattern['status']) + ' · ' + e(pattern['scope']) + '</p><p>' + source(pattern['source']) + '</p><p>Model hash: ' + e(pattern['model_sha256']) + '</p>')
+    if q and q.get('observations'):
+        parts.append('<h3>Researcher specimen review</h3><ul>' + ''.join('<li>' + e(key) + ': ' + e(value.replace('_', ' ')) + '</li>' for key, value in q['observations'].items()) + '</ul>')
     if d:
         parts.append('<h2>03 · Phytochemicals & candidate triage</h2>')
         if d.get('coverage'):
@@ -681,13 +984,15 @@ def report(case_id: str):
         for search in searches.values():
             best = search['best']
             parts.append(f'<p><strong>{e(search["compound"])}</strong> · {e(len(search["candidates"]))} combinations. '
-                         f'Highest modeled flux: {e(best["flux"])} {e(search["unit"])} '
+                         f'Highest modeled output: {e(best["flux"])} {e(search["unit"])} '
                          f'with {e(best["scenario"])} at supply {e(best["supply"])} '
-                         f'and reaction capacity {e(best["reaction_capacity"])}. Availability remains unverified.</p>')
+                         f'and capacity {e(best["reaction_capacity"])}. Availability remains unverified.</p>')
             if stable := search.get('best_worst_case'):
                 parts.append(f'<p>Best worst-case intervention: {e(stable["scenario"])} '
                              f'with a minimum modeled output of {e(stable["worst"])}. '
                              f'{e(search["measure_next"])} Numerical inputs are illustrative assumptions.</p>')
+            if inputs := search.get('planning_inputs'):
+                parts.append('<h4>Declared batch planning inputs</h4><table>' + ''.join('<tr><th>' + e(key.replace('_',' ')) + '</th><td>' + e(value) + '</td></tr>' for key,value in inputs.items()) + '</table>')
             if grid := search.get('precursor_grid'):
                 parts.append(f'<p>{e(len(grid["rows"]))} independent tests crossed the supply levels of '
                              f'{e(" and ".join(grid["names"]))}. Full results are in the case export.</p>')
@@ -745,6 +1050,18 @@ def report(case_id: str):
                 if review := item.get('review'):
                     parts.append(f'<p>{e(endpoint)} · {e(review["outcome"])} · {e(review["reviewer"])} · '
                                  f'{e(review["notes"])} · {source(review["citation_url"])}</p>')
+    if comparison := c.get('candidate_comparison'):
+        fresh = candidates.status(c)['current']
+        parts.append('<h2>Connected candidate comparison · Processes 4–6</h2>')
+        parts.append(f'<p>{e(comparison["algorithm"])} · {e(comparison["target"]["name"])} · '
+                     + ('Current source results' if fresh else 'Source results changed. Recomparison required.') + '</p>')
+        for row in comparison['candidates']:
+            label = 'Incomplete objectives' if row['missing'] else ('Pareto candidate' if row['frontier'] else 'Dominated on selected objectives')
+            parts.append(f'<p><strong>{e(row["compound"]["name"])}</strong> · {e(label)} · '
+                         + e(', '.join(f'{goal["label"]}: {row["objectives"].get(goal["key"])}' for goal in comparison['objectives'])) + '</p>')
+        parts.extend(f'<p>{e(note)}</p>' for note in comparison['assumptions'])
+        if fresh and (selection := c.get('candidate_selection')):
+            parts.append(f'<p>Selected candidate: {e(selection["compound"]["name"])} · {e(selection["reason"])}</p>')
     if handoff := c.get('formulation_input'):
         parts.append(f'<h2>07 · Formulation intake</h2><p>{e(handoff["compound"]["name"])} · '
                      f'Process 6 input revision {e(handoff["input_revision"])}</p>')
@@ -756,3 +1073,18 @@ def report(case_id: str):
     parts.append('<h2>Case history</h2><ol>'+''.join('<li>'+e(ev['action'])+' · '+e(ev['at'])+'</li>' for ev in c['events'])+'</ol>')
     parts.insert(0, f'<p><a href="/api/cases/{c["id"]}/export.json">Download full case and history (JSON)</a> · <a href="/api/cases/{c["id"]}/compounds.csv">Download compound results (CSV)</a></p>')
     return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–6 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
+
+
+from .compound3d import conformer
+
+
+@app.get('/api/cases/{case_id}/structure/{index}')
+def structure_3d(case_id: str, index: int, revision: int):
+    case = store.get(case_id)
+    rows = (case.get('discovery') or {}).get('compounds', [])
+    if revision != case['revision'] or not 0 <= index < len(rows):
+        raise HTTPException(409, 'Reload this case to view the current compound.')
+    block = conformer(rows[index].get('smiles') or '')
+    if not block:
+        raise HTTPException(422, 'No 3D model available for this structure. Use the 2D diagram.')
+    return {'mol': block}

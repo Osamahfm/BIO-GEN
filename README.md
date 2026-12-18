@@ -134,3 +134,68 @@ git switch -c feature/your-change
 After editing, run the relevant tests, commit your changes, and push your feature branch. Each computer has its own local cases. Share exported JSON reports when the team needs to inspect a research case.
 
 The bundled ChEMBL ONNX model and plant identification checkpoint are included. LOTUS is downloaded and indexed using the setup commands above. No API key is needed for the included workflow.
+
+
+## YOLO leaf regions in Processes 1 and 2
+
+The bundled GenYOLO-Leaf YOLO11n-seg checkpoint is under `models/yolo/`. Install the pinned Ultralytics dependency using the normal setup command. No API key or model download is needed for this checkpoint after cloning the model files.
+
+In Process 1, select leaves, choose **Locate specimen**, and choose a numbered leaf. **Review plant identity** compares the original photograph and its isolated crop using the existing 40-label species model. A disagreement is shown explicitly. You can select the whole photo for comparison. Detection scores and species scores describe separate tasks.
+
+Process 2 uses the selected instance mask for color measurements. If no leaf is selected, it selects the largest detected leaf. The page shows the detected count, selected region, and green, yellow/brown and dark pixel proportions. Inspect the overlay and use the existing outline tool to correct the measured region.
+
+Roots and other non-leaf parts use researcher-confirmed identity, experimental YOLOE region localization, neutral region visibility checks, and part-specific condition review. Leaf detection counts depend on the threshold and visibility. Performance on the BIO-GEN specimen distribution requires a separately annotated evaluation set.
+
+
+### Plant-part workflow
+Processes 1 and 2 accept leaves, root, bark, seed, flower, and fruit. Leaves retain GenYOLO-Leaf and the existing 40-label leaf species classifier. Other parts use experimental YOLOE-26s-seg localization with saved text embeddings (`models/yolo/plant-parts.npz`); inference needs no encoder download or network access. Model/embedding checksums and prompts are recorded in `models/yolo/parts-provenance.json`. No part-specific detection accuracy has been established. Species for non-leaf specimens must be researcher-confirmed with references.
+
+Process 2 supports drawn outlines for every part, neutral region coverage and exposure checks, and part-specific researcher condition observations. Natural brown or yellow non-leaf tissue is not labeled as unhealthy. Neither the visual detector nor these measurements establish potency, purity, microbial safety, or botanical identity. Changing part/image/selected region invalidates affected downstream results; observations and masks are recorded in case history and JSON exports.
+
+
+### Labeled data and reliability revision
+`data/reference/plant-part-datasets.json` records annotation types, licensing, local import manifests, scope and missing coverage. Dataset files stay in ignored `data/training/plant-parts-v1/`. `GET /api/vision/evaluation` returns the actual recorded evaluations. Software tests are not model-accuracy measurements.
+
+For fruits and stems, a supervised UPerNet-Swin model replaces forced single-text-prompt segmentation. It predicts background and competing organs together. Its 20-image audit is from the upstream validation split, so it does not establish independent field accuracy. Flowers have no positive masks in that particular audit, and are explicitly unmeasured there. Leaves retain the existing dedicated detector.
+
+All non-leaf model regions require an explicit researcher confirmation before Process 2 uses their masks. Historical non-leaf measurements without confirmation require a rerun. A low-confidence text match is a candidate region, never a confirmed root. Manual outlines remain available for every part. The advisory organ classifier is trained on source-group-separated organ crops and abstains when evidence, confidence or feature familiarity is insufficient. It does not identify species.
+
+The turmeric visual-pattern model is restricted to researcher-confirmed `Curcuma longa` leaves. It uses raw labeled images, near-duplicate-grouped train/validation/test splits, validation temperature scaling and part-consistency checks. Its single-source results do not establish disease diagnosis, chemical purity, potency, microbial safety or accuracy for other species.
+
+Reproduction (run from the project root):
+- `python scripts/fetch_plant_part_assets.py --models` restores the large supervised checkpoint omitted from git.
+- `python scripts/fetch_plant_part_assets.py --datasets` downloads the licensed raw archives (about 2 GB); split manifests and image hashes are retained locally.
+- `python scripts/extract_plant_part_data.py` safely extracts manual annotations and bark archives.
+- `python scripts/train_turmeric_quality.py` trains the turmeric head and records its grouped evaluation.
+- `python scripts/train_organ_check.py` trains the advisory organ head from the extracted annotations and records source-disjoint results.
+- `python scripts/evaluate_organs.py` reruns the fixed mask audit if its local sample manifest is installed.
+
+
+
+### Process 4 coverage across species and plant parts
+Process 4 exposes every valid compound structure retrieved in Process 3. Existing Tulsi-leaf curated pathways remain available where their part evidence matches. Other candidates use explicit **batch material-balance planning**, not an invented genetic pathway. This includes any recorded species and plant part with a valid retrieved compound; absence of chemical evidence is still visible.
+
+A batch plan requires dry biomass (g), concentration (mg/g), low/nominal/high recovery, and optionally processing capacity (mg/batch). It computes `biomass × concentration × recovery`, bounded by declared processing capacity. The automated search crosses recovery-derived supply levels with processing-capacity scenarios, displays every tested combination, and saves the assumptions and concentration citation. A blank processing-capacity input explicitly uses nominal recovered mass as an assumed reference bound. No concentration is guessed from the species or image.
+
+The outputs are conditional **mg per batch scenario estimates**. They do not establish measured yield, genetic effects, compound presence in the selected part, purity or dosing. C4 passes the exact compound structure to Processes 5–6; physical availability remains unverified. The comparison engine does not silently create material-balance plans without batch inputs. Changing the upstream profile or discovery clears affected plans.
+
+### Evidence-assisted species review
+
+Process 1 now runs its own transient YOLO leaf localisation and compares up to three crops, including original background context, with the whole-photo ResNet18 result. These crops do not read or change Process 2 masks. Weak scores, ambiguous scientific-name mappings, missing crops, or disagreement withhold a primary suggestion. Raw model scores remain visible and uncalibrated.
+
+Identity retrieval uses an exact-species-filtered TF-IDF index over 38 locally cached GBIF species-name records and the existing curated part-specific reference-image links. A fixed-template synthesis cites retrieved fields; no generative LLM is used. Taxonomic matches do not authenticate training images or specimens. Disease and medicinal-use text never influence image ranking. Non-leaf parts support researcher-supplied name retrieval, not automatic species recognition.
+
+The exploratory 40-image source-matched audit matched 34 dataset labels with the baseline model; only 2 images met the strict suggestion rule, and 38 were withheld. This is not a claim of improved general accuracy. Dataset labels are not independently authenticated botanical species. Results, input hashes and limits are retained in `models/identity-review/evaluation.json`, also returned by `/api/vision/evaluation`. Reproduce with `python scripts/evaluate_identity_review.py`. An independent field dataset, unknown-species evaluation and trained non-leaf species models are still needed.
+
+
+### Species models trained by photographed plant part
+
+The new models classify **species**, not organ categories, visual condition or chemical quality. They use frozen ResNet18 image features with a separately fitted species head for each supported part. Dataset names, actual training/validation/test counts, supported scientific names, head/backbone checksums and held-out metrics are stored in `models/part-species/<part>/evaluation.json`. The original grouped source records are retained in `splits.json`; `scripts/train_part_species.py` reproduces head fitting from these manifests. JSON manifests contain local source-image paths that must be remapped when reproducing on another computer.
+
+Source data and curation decisions are documented in `data/reference/species-training-sources.json`. Bark images split by physical tree ID. Other source sets use connected perceptual-hash groups before splitting; those groups reduce near-duplicate leakage but cannot establish independent physical plants. Only raw author photographs are used; augmented copies do not count as new data. Hyperparameter and temperature selection use validation, with a separate held-out test. Small per-species supports, source-specific backgrounds and unknown species limit interpretation.
+
+Process 1 routes non-leaf photos to their own trained head and shows its limited species list. Unfamiliar photos, weak class evidence and names outside that list remain review cases. The five-species medicinal leaf head is an additional bounded check alongside the existing broader leaf suggestions; it cannot reject species outside its five-name training list. Process 2 remains responsible for specimen localization and visible-condition review; species predictions do not authenticate plant material or determine chemical composition.
+
+
+
+Active plant-part options are limited to leaves, root, bark, seed, flower and fruit. Removed options are rejected by the API and cannot start new processing runs. Existing cases and historical model/dataset provenance are retained; update an old case in Process 1 before continuing it.

@@ -30,7 +30,7 @@ function renderSafety() {
       <p class="subtle">ADMET-AI calculates predictions from the compound’s structure. Shortlisted protein targets travel with the case as research context.</p>
       <div class="admet-actions"><button type="submit" class="button primary">Run ADMET prediction</button>
         <button type="button" class="button outline" id="admetBatch">Run all shortlisted compounds (${shortlist.length})</button></div>
-    </form>${admetComparison(shortlist,runs)}<div id="admetOutput"></div>
+    </form><div id="candidateEngine"></div><div id="admetOutput"></div>
     ${formulationIntake(current.formulation_input)}` : `<div class="notice"><strong>No shortlisted compounds yet.</strong> In Process 5, select a target and save the compound to the Process 6 shortlist.</div>
       <button type="button" class="button outline" id="backToMolecular">Go to Process 5 →</button>`}`;
   bind('backToMolecular', async () => { step = 5; render(); });
@@ -42,13 +42,14 @@ function renderSafety() {
     const result = runs.get(candidate().compound.smiles);
     $('admetStatus').textContent = result ? 'C6 SAVED' : 'READY';
     $('admetOutput').innerHTML = result ? safetyResults(result) + safetyEvidencePanel(result) : '';
-    if (result) bindSafetyEvidence(result);
+    if (result) { bindSafetyEvidence(result); bindAnatomy(result); }
   }
   picker.onchange = () => {
     admetSelection = {caseId:current.id, smiles:candidate().compound.smiles};
     showResult();
   };
   showResult();
+  bindCandidateEngine();
   const buttons = [...form.querySelectorAll('button')];
   function run(action, data, button) {
     if (button.disabled) return;
@@ -88,15 +89,7 @@ function safetyResults(result) {
       <div class="result-story-number"><strong>${result.endpoints.length}</strong><span>Model endpoints</span></div>
     </div>
     <div class="result-story-body">
-      <h5>Organ and toxicity signals</h5>
-      <p>Scores run from 0 to 1 within each endpoint. A higher score favors that endpoint’s positive class, such as channel blocking.</p>
-      <div class="admet-signal-grid">${result.signals.map(signal => {
-        const reading = signal.endpoint;
-        const score = reading?.value;
-        return `<article class="admet-signal"><h6>${esc(signal.name)}</h6><strong>${esc(safetyReading(reading))}</strong>
-          ${score != null ? `<div class="target-score-track" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,score*100))}%"></span></div>` : ''}
-          <p>${esc(signal.explanation)}</p></article>`;
-      }).join('')}</div>
+      ${anatomyExplorer(result)}
       ${admetFollowUp(result)}
       ${unavailable ? `<p class="result-story-note">${unavailable} endpoint(s) returned no usable value. Raw out-of-range outputs are labelled in the details below.</p>` : ''}
       ${Object.entries(admetGroups).map(([category,label]) => {

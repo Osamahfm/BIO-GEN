@@ -1,0 +1,605 @@
+{
+  "pipeline": "yolo-cited-review-v1",
+  "created_at": "2026-12-09T02:48:18.949041+00:00",
+  "scope": "One deterministically selected held-out image per dataset label; same source collection, not independently authenticated botanical species.",
+  "n": 40,
+  "baseline_correct": 34,
+  "suggestions_emitted": 1,
+  "correct_emitted": 1,
+  "incorrect_emitted": 0,
+  "withheld": 39,
+  "elapsed_seconds": 19.91,
+  "model_sha256": "a6d3a19467090ed53345af84b92327593c63aa324e10a9ea1878c03e315881f1",
+  "taxonomy_sha256": "80e5f05bbbdbaedc2de6882eb82616a28853b7ee65d7af64d0c12f40b59bb2e2",
+  "limitations": [
+    "Small source-matched sample, not field validation or proof of improved species accuracy.",
+    "The visual ranking is unchanged; retrieval supplies context and abstention changes coverage.",
+    "Dataset labels and suggested scientific-name mappings are not independently authenticated specimens.",
+    "Unknown species, non-leaf parts and internet domain shift are not quantified by this audit."
+  ],
+  "records": [
+    {
+      "path": "Aloevera\\339.jpg",
+      "dataset_label": "Aloevera",
+      "predicted_label": "Aloevera",
+      "baseline_correct": true,
+      "identity_status": "consistent_suggestion",
+      "suggestion_emitted": true,
+      "crop_count": 3,
+      "agreement": true,
+      "reasons": [],
+      "image_sha256": "5f4bf996e51aa2420f0754b7556aaa68670cb7caab5ff0fbc1ef0ea2a7902032"
+    },
+    {
+      "path": "Amla\\1306.jpg",
+      "dataset_label": "Amla",
+      "predicted_label": "Amla",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view."
+      ],
+      "image_sha256": "4ffc7f4596b7242d069e3e5b7a16a4a18defc71b7b355a9b02308ee927da7e64"
+    },
+    {
+      "path": "Amruta_Balli\\2417.jpg",
+      "dataset_label": "Amruta_Balli",
+      "predicted_label": "Amruta_Balli",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "8e5d4d81044283549895d90398a8fcb51ea041ba662565ec43adbabbde111094"
+    },
+    {
+      "path": "Arali\\355.jpg",
+      "dataset_label": "Arali",
+      "predicted_label": "Arali",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "9e95db4486db001cc2c7e19f808bb245122461b07e0f4b74bba2f3fc5cc07976"
+    },
+    {
+      "path": "Ashoka\\1425.jpg",
+      "dataset_label": "Ashoka",
+      "predicted_label": "Ashoka",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 1,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "ea328c958b59727fd2b90297a4eceded8e68c59ace3537d847a27e7a3f2c304f"
+    },
+    {
+      "path": "Ashwagandha\\130.jpg",
+      "dataset_label": "Ashwagandha",
+      "predicted_label": "Ashwagandha",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 1,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "87e918ad73167d6194c9fa9a6c601d19bc78811a2bf45f4c49e8f6e75e2ccc7c"
+    },
+    {
+      "path": "Avacado\\1004.jpg",
+      "dataset_label": "Avacado",
+      "predicted_label": "Avacado",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "8d82e230b6e2412fd132f21f699b9b8bea837dddb677a4c08bb1252865bcf846"
+    },
+    {
+      "path": "Bamboo\\235.jpg",
+      "dataset_label": "Bamboo",
+      "predicted_label": "Bamboo",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "a5828413e93d8b9d9a4f0d9845f75b982f3ae600620bbc21295dbee8021ee80b"
+    },
+    {
+      "path": "Basale\\291.jpg",
+      "dataset_label": "Basale",
+      "predicted_label": "Basale",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "c87d99090caef9dc6721aa414a8a9a2f1c7b8d2aad7306fff10fb04b61212d36"
+    },
+    {
+      "path": "Betel\\334.jpg",
+      "dataset_label": "Betel",
+      "predicted_label": "Betel",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "fbf943c9bc41d83ebf6d83b787bf46039dbb86df66b937539116f53032cc2b7b"
+    },
+    {
+      "path": "Betel_Nut\\1687.jpg",
+      "dataset_label": "Betel_Nut",
+      "predicted_label": "Betel_Nut",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "4cdfea878d8c077acedd96c81ca284ecccff334c586399b8a53a17c57765ac34"
+    },
+    {
+      "path": "Brahmi\\396.jpg",
+      "dataset_label": "Brahmi",
+      "predicted_label": "Brahmi",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "60ffcb4885e5b03ba2124ee8ce02e29fb4d17ed1105e43314f45422a6061c84f"
+    },
+    {
+      "path": "Castor\\367.jpg",
+      "dataset_label": "Castor",
+      "predicted_label": "Castor",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "0424e44bc91d3d86ef04ce279066c63dc0fd424758ac1e992b90591a620e05ae"
+    },
+    {
+      "path": "Curry_Leaf\\300.jpg",
+      "dataset_label": "Curry_Leaf",
+      "predicted_label": "Curry_Leaf",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view."
+      ],
+      "image_sha256": "bb1b304fb782f3483bb619b5c17fd6d62065cc80332fc32dfaf6debd6cdb5ecf"
+    },
+    {
+      "path": "Doddapatre\\456.jpg",
+      "dataset_label": "Doddapatre",
+      "predicted_label": "Doddapatre",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "69ce16c0f61456e63ec7bbcb78f821eed948ebe9a9b4625993516681fa825213"
+    },
+    {
+      "path": "Ekka\\164.jpg",
+      "dataset_label": "Ekka",
+      "predicted_label": "Ekka",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "f5163cd9229e95483b400e92c220f3395dc99deab48df5e2f5b98752cc10d2ca"
+    },
+    {
+      "path": "Ganike\\280.jpg",
+      "dataset_label": "Ganike",
+      "predicted_label": "Nagadali",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "99fbcac9d55254f17f8d400fefbf6c1b73252493ba9228acf5ac509178b7b994"
+    },
+    {
+      "path": "Gauva\\170.jpg",
+      "dataset_label": "Gauva",
+      "predicted_label": "Gauva",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "97206c44547ccd2a5d38f623e6c9fc613b5c8a25f9e8af798a653fb907b9d4b0"
+    },
+    {
+      "path": "Geranium\\1043.jpg",
+      "dataset_label": "Geranium",
+      "predicted_label": "Geranium",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "3df8c6d2d807e166fa02cf5e1b0a09f5937b2e189c7344713854e08cb100bdc4"
+    },
+    {
+      "path": "Henna\\378.jpg",
+      "dataset_label": "Henna",
+      "predicted_label": "Amla",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "b51d0cf660babd261c4c5acbb3ffe89f10181d85f1981596095daa79f7a12e6d"
+    },
+    {
+      "path": "Hibiscus\\1162.jpg",
+      "dataset_label": "Hibiscus",
+      "predicted_label": "Hibiscus",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "59aaf3304c53bf5ccc402a857de4432a127f52014e827a88334ebf81bc2c3341"
+    },
+    {
+      "path": "Honge\\224.jpg",
+      "dataset_label": "Honge",
+      "predicted_label": "Honge",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "6a5c87abac53411708bdab7d2a62b0ddbe71b56eb0e57fb7b7a5179f8c140748"
+    },
+    {
+      "path": "Insulin\\1025.jpg",
+      "dataset_label": "Insulin",
+      "predicted_label": "Insulin",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "674908d19418981173d9f6c1bddf767d68f9b830046e2158999f3c04c37c6032"
+    },
+    {
+      "path": "Jasmine\\3371.jpg",
+      "dataset_label": "Jasmine",
+      "predicted_label": "Jasmine",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 2,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "08293d7d6017e838465ab659526468aaacbe676a3a0e33d21f3bddee037e07a8"
+    },
+    {
+      "path": "Lemon\\5106.jpg",
+      "dataset_label": "Lemon",
+      "predicted_label": "Lemon",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "c07b4e3bdf0726742b5c0ef9a99f87deb9f9d94355f435a5303c7c24592a1514"
+    },
+    {
+      "path": "Lemon_grass\\472.jpg",
+      "dataset_label": "Lemon_grass",
+      "predicted_label": "Bamboo",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The leading class label is taxonomically ambiguous.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "369be7b9805f5d8fadac25fb69b15ad7f6467ef25090f7575b1398b985220087"
+    },
+    {
+      "path": "Mango\\418.jpg",
+      "dataset_label": "Mango",
+      "predicted_label": "Neem",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "8abdb226a8876e81f23d10f218bb5aa1c5f46c1e9d339ef6be7bc5ae672b0f85"
+    },
+    {
+      "path": "Mint\\314.jpg",
+      "dataset_label": "Mint",
+      "predicted_label": "Mint",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "e873081ac6dc1267e29ce3bd1054107e05fc46596eb3968de04e7f8cfe71dc2f"
+    },
+    {
+      "path": "Nagadali\\134.jpg",
+      "dataset_label": "Nagadali",
+      "predicted_label": "Nagadali",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "c00db322010575dddd653cf533394ef8fc361a85b824ea87a07bed925a8ea951"
+    },
+    {
+      "path": "Neem\\1784.jpg",
+      "dataset_label": "Neem",
+      "predicted_label": "Neem",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 1,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "b1dd63bd87df950b9af4c6cf430bc197e9a5e54def968d1bb4572d889fce9ee4"
+    },
+    {
+      "path": "Nithyapushpa\\206.jpg",
+      "dataset_label": "Nithyapushpa",
+      "predicted_label": "Nithyapushpa",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "4c7e319785de30def45e92ecfad9002232d801ff8f5ecd71a0aeb1ea1758a3e8"
+    },
+    {
+      "path": "Nooni\\183.jpg",
+      "dataset_label": "Nooni",
+      "predicted_label": "Nooni",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "285e07cdbf3375fc887b178ffdd44242dbc2ceafff15906551157f2ff648d997"
+    },
+    {
+      "path": "Pappaya\\107.jpg",
+      "dataset_label": "Pappaya",
+      "predicted_label": "Pappaya",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "cddee33076e2ab5d964b4cc4f3dd98b8c8ff114edec73c0f3aebc89e4d695eb1"
+    },
+    {
+      "path": "Pepper\\450.jpg",
+      "dataset_label": "Pepper",
+      "predicted_label": "Pepper",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "87556f7233c23904e3a530e24edf9a6bfeb6198398d0d459910bfd72d51f66c3"
+    },
+    {
+      "path": "Pomegranate\\209.jpg",
+      "dataset_label": "Pomegranate",
+      "predicted_label": "Pomegranate",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "be9018ba64eb06a26cf0b1355e86cdacb50a5c310888889dbe6d8807a21cea89"
+    },
+    {
+      "path": "Raktachandini\\1033.jpg",
+      "dataset_label": "Raktachandini",
+      "predicted_label": "Pepper",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The leading class label is taxonomically ambiguous.",
+        "The model score or separation between candidates is below the prototype review threshold."
+      ],
+      "image_sha256": "69cd634a80943abbbe1e939918f4f5399ac872a9968c3559ef4fa0dfd41c4c7b"
+    },
+    {
+      "path": "Rose\\103.jpg",
+      "dataset_label": "Rose",
+      "predicted_label": "Hibiscus",
+      "baseline_correct": false,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "c26f0a3205d139e8ee27e955c2e28b49abc4edd3df69d171223f736c45fce482"
+    },
+    {
+      "path": "Sapota\\1548.jpg",
+      "dataset_label": "Sapota",
+      "predicted_label": "Sapota",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "54e8830d1552e06704ba78e0677daede9a099a7beccbc2d0d8baf352f4c9a1dd"
+    },
+    {
+      "path": "Tulasi\\265.jpg",
+      "dataset_label": "Tulasi",
+      "predicted_label": "Tulasi",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 3,
+      "agreement": false,
+      "reasons": [
+        "The whole photo and detected leaf crops disagree on the leading species label."
+      ],
+      "image_sha256": "0b3f0bdb77c5d353ee2186799d54d6fb05a103d7ebb2fb04c06830bd1d67ad66"
+    },
+    {
+      "path": "Wood_sorel\\406.jpg",
+      "dataset_label": "Wood_sorel",
+      "predicted_label": "Wood_sorel",
+      "baseline_correct": true,
+      "identity_status": "review_required",
+      "suggestion_emitted": false,
+      "crop_count": 0,
+      "agreement": false,
+      "reasons": [
+        "No suitable YOLO leaf crop was available for a second view.",
+        "The leading class label is taxonomically ambiguous."
+      ],
+      "image_sha256": "8488426fbf4f34cf4db09f502a8662d5345813e8f4d552ac7d4235189810418a"
+    }
+  ]
+}

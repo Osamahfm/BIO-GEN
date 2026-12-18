@@ -112,8 +112,40 @@ def test_molecular_uses_saved_case_structure_and_real_chembl_model(monkeypatch):
     case = review.json()
     assert case['formulation_input']['endpoint_evidence']['hERG']['review']['outcome'] == 'conflicting'
     assert 'Formulation intake' in client.get(url + '/report').text
+    comparison_request = {'revision': case['revision'], 'target_id': chosen['id'], 'evidence_objective': True}
+    response = client.post(url + '/candidate-comparison', json=comparison_request)
+    assert response.status_code == 200, response.text
+    case = response.json()
+    comparison = case['candidate_comparison']
+    assert len(comparison['candidates']) == 2
+    assert comparison['target']['id'] == chosen['id']
+    assert {row['key'] for row in comparison['objectives']} == {'target_score', 'hERG', 'DILI', 'AMES', 'evidence'}
+    assert all(row['production']['status'] == 'modeled' for row in comparison['candidates'])
+    assert comparison['candidates'][0]['objectives']['target_score'] != comparison['candidates'][1]['objectives']['target_score']
+    assert client.get(url + '/candidate-comparison').json()['current']
+    assert client.post(url + '/candidate-comparison', json=comparison_request).status_code == 409
+    best = next(row for row in comparison['candidates'] if row['frontier'])
+    selection_request = {'revision': case['revision'], 'compound_smiles': best['compound']['smiles'],
+                         'comparison_revision': comparison['input_revision'], 'reason': 'Review the displayed trade-offs.'}
+    response = client.post(url + '/candidate-selection', json=selection_request)
+    assert response.status_code == 200, response.text
+    case = response.json()
+    assert case['candidate_selection']['compound'] == best['compound']
+    assert case['formulation_input']['production_context'] == best['production']
+    assert client.get(url + '/candidate-comparison').json()['selection']['compound'] == best['compound']
+    assert 'Connected candidate comparison' in client.get(url + '/report').text
+    changed_review = client.post(url + '/admet-evidence-review', json={
+        'revision':case['revision'], 'compound_smiles':key, 'endpoint':'hERG', 'reviewer':'Test researcher',
+        'outcome':'insufficient', 'notes':'Further exact-compound evidence is required.'})
+    assert changed_review.status_code == 200, changed_review.text
+    case = changed_review.json()
+    assert client.get(url + '/candidate-comparison').json()['current'] is False
+    assert client.get(url + '/candidate-comparison').json()['selection'] is None
+    assert client.post(url + '/candidate-selection', json={**selection_request, 'revision':case['revision']}).status_code == 409
     changed = confirm(case, part='root')
     assert changed['molecular_prediction'] is None
     assert changed['safety_shortlist'] == {}
     assert changed['admet_runs'] == {}
     assert changed['formulation_input'] is None
+    assert changed['candidate_comparison'] is None
+    assert changed['candidate_selection'] is None

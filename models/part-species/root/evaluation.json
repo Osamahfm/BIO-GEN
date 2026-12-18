@@ -1,0 +1,185 @@
+{
+  "part": "root",
+  "task": "plant_species_identification",
+  "model_version": "dinov2-v1",
+  "backbone_type": "dinov2-small",
+  "feature_recipe": "Concatenated CLS token and mean patch token; official pinned DINOv2 preprocessing",
+  "classifier": "linear",
+  "labels": [
+    "Daucus carota",
+    "Ipomoea batatas",
+    "Raphanus sativus"
+  ],
+  "total_images": 55,
+  "class_counts": {
+    "Daucus carota": 20,
+    "Ipomoea batatas": 15,
+    "Raphanus sativus": 20
+  },
+  "split_counts": {
+    "train": 33,
+    "validation": 11,
+    "test": 11
+  },
+  "source_groups": {
+    "train": 33,
+    "validation": 11,
+    "test": 11
+  },
+  "group_overlap": 0,
+  "sources": [
+    {
+      "name": "TPC-268 species-organ labels (selected source subset)",
+      "url": "https://huggingface.co/datasets/jinyu-xu/TPC-268",
+      "license": "CC BY-NC 4.0 per upstream LICENSE; also retain CC BY-NC-SA 4.0 repository-card notice"
+    }
+  ],
+  "split_method": "Fixed grouped splits retained; source tree IDs for bark and perceptual-hash groups otherwise.",
+  "validation_accuracy": 1.0,
+  "validation_macro_f1": 1.0,
+  "model_selection": [
+    {
+      "kind": "linear",
+      "C": 0.01,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "linear",
+      "C": 0.1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "linear",
+      "C": 1.0,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 0.1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 10,
+      "validation_accuracy": 0.9090909090909091,
+      "validation_macro_f1": 0.8962962962962964
+    }
+  ],
+  "temperature": 0.030005549462558748,
+  "accept_threshold": 0.8,
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "report": {
+    "Daucus carota": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Ipomoea batatas": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Raphanus sativus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      4
+    ]
+  ],
+  "test_selective_count": 11,
+  "test_selective_accuracy": 1.0,
+  "accuracy_target": 0.8,
+  "accuracy_target_met": true,
+  "scope": "Only the named training species and source-photo conditions; not independent field accuracy or botanical authentication.",
+  "limitations": [
+    "Closed-set scores do not establish identity of unfamiliar species.",
+    "No physical plant IDs are available for most data sources.",
+    "Source/background bias and small per-class samples limit generalisation.",
+    "Model selection and temperature use validation only; test is not used to choose configurations."
+  ],
+  "sha256": {
+    "head.npz": "b34cc8bf07e22cf23f2736748b338363dd34d016979338df2f7f89cf7f565ba7",
+    "backbone": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "training_manifest": "d08f501846f9c6762235b8f2d5c1fc5dcfbc8e9b8cd165f2c90047e14e5f5aba"
+  },
+  "validation_report": {
+    "Daucus carota": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Ipomoea batatas": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Raphanus sativus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    }
+  },
+  "test_accuracy_wilson95": [
+    0.7411599827511859,
+    1.0
+  ]
+}

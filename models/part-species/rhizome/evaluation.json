@@ -1,0 +1,89 @@
+{
+  "part": "rhizome",
+  "task": "plant_species_identification",
+  "labels": [
+    "Curcuma longa",
+    "Curcuma zanthorrhiza"
+  ],
+  "total_images": 200,
+  "class_counts": {
+    "Curcuma longa": 100,
+    "Curcuma zanthorrhiza": 100
+  },
+  "split_counts": {
+    "train": 121,
+    "validation": 40,
+    "test": 39
+  },
+  "source_groups": {
+    "train": 121,
+    "validation": 39,
+    "test": 39
+  },
+  "group_overlap": 0,
+  "split_method": "Disjoint physical tree IDs when available; otherwise connected perceptual-hash groups.",
+  "sources": [
+    {
+      "name": "Pratondo et al. Curcuma rhizome species dataset (balanced 200-image subset)",
+      "url": "https://doi.org/10.6084/m9.figshare.19561213.v1",
+      "license": "Data licence unspecified in Figshare API; author-published research data; local academic use only"
+    }
+  ],
+  "chosen_C": 0.1,
+  "validation_macro_f1": 0.85,
+  "temperature": 1.7886328072319833,
+  "accept_threshold": 0.8,
+  "test_accuracy": 0.8974358974358975,
+  "test_macro_f1": 0.8973684210526316,
+  "report": {
+    "Curcuma longa": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1-score": 0.9,
+      "support": 20.0
+    },
+    "Curcuma zanthorrhiza": {
+      "precision": 0.8947368421052632,
+      "recall": 0.8947368421052632,
+      "f1-score": 0.8947368421052632,
+      "support": 19.0
+    },
+    "accuracy": 0.8974358974358975,
+    "macro avg": {
+      "precision": 0.8973684210526316,
+      "recall": 0.8973684210526316,
+      "f1-score": 0.8973684210526316,
+      "support": 39.0
+    },
+    "weighted avg": {
+      "precision": 0.8974358974358975,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.8974358974358975,
+      "support": 39.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      18,
+      2
+    ],
+    [
+      2,
+      17
+    ]
+  ],
+  "test_selective_count": 24,
+  "test_selective_accuracy": 0.9166666666666666,
+  "scope": "Curcuma longa and Curcuma zanthorrhiza rhizome photographs only; not all ginger-family or medicinal rhizomes.",
+  "limitations": [
+    "A closed species list can mislabel unknown species; unfamiliar images must remain review cases.",
+    "Image perceptual groups do not establish independent physical plants when specimen IDs are unavailable.",
+    "Small per-class test supports and source/background effects limit conclusions.",
+    "Predicted names do not authenticate a specimen, establish chemical composition or assess safety."
+  ],
+  "sha256": {
+    "head.npz": "301e3f08d020f4a157362313dabfc7ff4997914c7408670555f9cba1975be97b",
+    "backbone": "a6d3a19467090ed53345af84b92327593c63aa324e10a9ea1878c03e315881f1",
+    "training_manifest": "ba37f957955a0f294b80d5e7e396337779d2b2e176a9d2af8241f8d837f5371f"
+  }
+}

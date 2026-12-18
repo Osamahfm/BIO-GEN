@@ -146,7 +146,7 @@ async function renderProduction() {
   panel.innerHTML = `<div class="section-top"><div>
     <div class="panel-kicker">PROCESS 04 · C3 → C4</div>
     <h3>Genetic & production simulation</h3>
-    <p class="subtle">Compare how hypothetical changes in enzyme capacity affect compound production in a pathway model.</p>
+    <p class="subtle">Compare curated pathway scenarios or plan batch recovery for any Process 3 compound using declared material inputs.</p>
     </div><span class="pill" id="productionStatus"></span></div>
     <label>Compound to simulate<select id="productionCompound">
       ${Object.values(models).map(model => `<option value="${esc(model.compound)}" ${model.compound === selected ? 'selected' : ''}>
@@ -160,13 +160,14 @@ async function renderProduction() {
     const result = runs[model.compound];
     const search = searches[model.compound];
     const branches = (current.production_branches || []).filter(branch => branch.result.compound === model.compound);
+    if(model.kind==='material_balance'){renderBatchProduction(model,search,caseId);return;}
     const assumptions = model.assumptions;
     const [lowSupply, highSupply] = assumptions.precursor_sensitivity_range;
     $('productionStatus').textContent = result || search ? 'C4 SAVED' : model.available ? 'READY' : 'HELD';
     $('productionModel').innerHTML = `
       ${model.reason ? `<div class="notice">${esc(model.reason)}</div>` : ''}
       ${model.target ? `<div class="notice green"><strong>${esc(model.name)}</strong> from Process 3 ·
-        ${esc(model.species)} leaves · ${esc(model.enzyme)}
+        ${esc(model.species)} · ${esc(model.plant_part)} · ${esc(model.enzyme)}
         ${model.target.source_url ? ` · <a href="${esc(safeURL(model.target.source_url))}" target="_blank" rel="noopener">Compound evidence ↗</a>` : ''}</div>` : ''}
       <details class="notice"><summary>Model assumptions and evidence</summary>
         <p>${esc(model.pathway_description)} ${esc(model.evidence_note)}</p>
@@ -237,6 +238,7 @@ async function renderProduction() {
 
 function productionSearchCurve(search) {
   const format = value => productionNumber.format(value);
+  const batch=search.kind==='material_balance';
   const best = search.best;
   const [low, high] = search.assumptions.precursor_sensitivity_range;
   const maxFlux = Math.max(1, best.flux);
@@ -252,7 +254,7 @@ function productionSearchCurve(search) {
   const supplyTies = ties.filter(point => point.supply === best.supply);
   let reason = '';
   if (ties.length > 1) {
-    reason = `${ties.length} combinations reached the highest output. The winner uses the lowest supply among them${supplyTies.length > 1 ? ' and the lowest reaction capacity at that supply' : ''}.`;
+    reason = `${ties.length} combinations reached the highest output. The winner uses the lowest supply among them${supplyTies.length > 1 ? ` and the lowest ${batch?'processing':'reaction'} capacity at that supply` : ''}.`;
   }
   const supplyTicks = low === high ? [low] : [low, (low + high) / 2, high];
   const panels = [...groups].map(([scenario, rows]) => {
@@ -261,8 +263,8 @@ function productionSearchCurve(search) {
     const color = winningCurve ? '#18765d' : '#536e8a';
     return `<section class="production-combo-panel">
       <h5>${esc(scenario)}${winningCurve ? ' <span class="pill">Best run</span>' : ''}</h5>
-      <p>Reaction capacity ${format(sorted[0].reaction_capacity)} · ${sorted.length} supply combinations</p>
-      <svg viewBox="0 0 350 173" role="img" aria-label="${esc(`${scenario}, modeled flux versus precursor supply`)}">
+      <p>${batch?'Processing':'Reaction'} capacity ${format(sorted[0].reaction_capacity)} · ${sorted.length} supply combinations</p>
+      <svg viewBox="0 0 350 173" role="img" aria-label="${esc(`${scenario}, ${batch?'recovered mass versus available mass':'modeled flux versus precursor supply'}`)}">
         ${[0,.5,1].map(f => `<line x1="${left}" x2="${right}" y1="${y(f*maxFlux)}" y2="${y(f*maxFlux)}" stroke="#dce7df"/>
           <text x="${left-7}" y="${y(f*maxFlux)+4}" text-anchor="end">${format(f*maxFlux)}</text>`).join('')}
         <path d="M ${left} ${top} V ${bottom} H ${right}" fill="none" stroke="#718279"/>
@@ -274,20 +276,21 @@ function productionSearchCurve(search) {
           const tied = !winner && row.flux === best.flux;
           return `<circle cx="${x(row.supply)}" cy="${y(row.flux)}" r="${winner ? 7 : 4}"
             fill="${tied ? '#fff' : color}" stroke="${winner ? '#fff' : color}" stroke-width="${winner || tied ? 2 : 1}">
-            <title>${winner ? 'Best run · ' : ''}Supply ${format(row.supply)} · capacity ${format(row.reaction_capacity)} · flux ${format(row.flux)}</title></circle>`;
+            <title>${winner ? 'Best run · ' : ''}Supply ${format(row.supply)} · capacity ${format(row.reaction_capacity)} · ${batch?'recovered mass':'flux'} ${format(row.flux)}</title></circle>`;
         }).join('')}
       </svg>
     </section>`;
   });
   return `<figure class="production-search-curve">
     ${reason ? `<figcaption>${reason}</figcaption>` : ''}
-    <p>Each dot is one tested combination. Supply is on the horizontal axis and modeled flux is on the vertical axis. Every curve uses the same scale.</p>
+    <p>Each dot is one tested combination. ${batch?'Recoverable compound mass is on the horizontal axis and recovered batch mass is on the vertical axis. Both axes use mg per batch.':'Supply is on the horizontal axis and modeled flux is on the vertical axis.'} Every curve uses the same scale.</p>
     <div class="production-combo-grid">${panels.join('')}</div>
   </figure>`;
 }
 
 function productionSearchResult(search, model) {
   const format = value => productionNumber.format(value);
+  const batch=search.kind==='material_balance';
   const best = search.best;
   const [low, high] = search.assumptions.precursor_sensitivity_range;
   const baseline = search.candidates.find(row => row.scenario === 'Baseline' && row.supply === best.supply);
@@ -312,12 +315,12 @@ function productionSearchResult(search, model) {
     <div class="result-story-hero"><div>
       <p class="result-story-label">Production simulation · ${esc(model.name)}</p>
       <h4>${esc(action)}</h4><p>${takeaway}</p>
-    </div><div class="result-story-number"><strong>${format(best.flux)}</strong><span>Maximum modeled output</span></div></div>
+    </div><div class="result-story-number"><strong>${format(best.flux)}</strong><span>Maximum modeled output · ${esc(search.unit)}</span></div></div>
     <div class="result-story-body">
       ${stable ? `<div class="production-decision">
         <div><h5>Best at low supply</h5><p><strong>${esc(stable.scenario)}</strong> · worst tested output ${format(stable.worst)} · peak ${format(stable.peak)}.</p>
-          <p>The search compares each intervention’s lowest output across the tested settings. Ties favor the lower reaction capacity.</p></div>
-        <div><h5>What to measure next</h5><p><strong>Limit at the winning point:</strong> ${esc(bottleneckLabels[search.bottleneck])}.</p><p>${esc(search.measure_next)}</p></div>
+          <p>The search compares each intervention’s lowest output across the tested settings. Ties favor the lower ${batch?'processing':'reaction'} capacity.</p></div>
+        <div><h5>What to measure next</h5><p><strong>Limit at the winning point:</strong> ${esc(batch?{reaction_blocked:'Processing is blocked',both:'Available mass and processing capacity',precursor_supply:'Recoverable material mass',reaction_capacity:'Processing capacity'}[search.bottleneck]:bottleneckLabels[search.bottleneck])}.</p><p>${esc(search.measure_next)}</p></div>
       </div>` : '<p class="subtle">Run the search again to add stability and measurement guidance to this saved result.</p>'}
       <h5>How the combinations compare</h5>
       <p>Tested ${search.candidates.length} combinations across supply ${format(low)}–${format(high)}. The larger dot marks the selected run.</p>
@@ -325,10 +328,10 @@ function productionSearchResult(search, model) {
     ${search.precursor_grid ? productionPrecursorGrid(search.precursor_grid, best.scenario) : ''}
     <details><summary>See ranked combinations</summary>
       <ol>${search.candidates.map(row => `<li>${esc(row.scenario)} ·
-        supply ${format(row.supply)} · reaction capacity ${format(row.reaction_capacity)} ·
-        flux ${format(row.flux)}</li>`).join('')}</ol>
+        supply ${format(row.supply)} · ${batch?'processing':'reaction'} capacity ${format(row.reaction_capacity)} ·
+        ${batch?'recovered mass':'flux'} ${format(row.flux)}</li>`).join('')}</ol>
     </details>
-    <p class="result-story-note"><strong>Input provenance.</strong> Supply and reaction capacity are illustrative assumptions. The pathway citations support the choice of reactions. The formulation handoff retains these labels and marks physical availability as unverified.</p>
+    <p class="result-story-note"><strong>Input provenance.</strong> ${batch?'Batch quantities are conditional on the entered concentration, recovery bounds and processing capacity. Concentration basis: '+esc(search.planning_inputs?.concentration_basis)+'. Physical availability remains unverified.':'Supply and reaction capacity are illustrative assumptions. The pathway citations support the choice of reactions. The formulation handoff retains these labels and marks physical availability as unverified.'}</p>
     </div>
   </section>`;
 }
@@ -346,4 +349,43 @@ function productionPrecursorGrid(grid, preferred) {
         <td>${esc([...row.limiting_precursors, ...(row.reaction_limited ? ['Reaction capacity'] : [])].join(', ') || '—')}</td>
       </tr>`).join('')}</tbody></table></div></details>`).join('')}
   </details>`;
+}
+
+
+function renderBatchProduction(model,search,caseId){
+ const saved=search?.planning_inputs || {};
+ const f=value=>value==null?'':esc(value);
+ const note=model.target?.part_status==='reported_for_selected_part'?'Compound occurrence is documented for this part; concentration still needs an input.':'The Process 3 record does not verify this selected plant part. This plan does not establish that the compound is present.';
+ $('productionStatus').textContent=search?'C4 SAVED':model.available?'INPUTS NEEDED':'HELD';
+ $('productionModel').innerHTML=`<section class="notice green"><h4>Batch production planning</h4><p>${esc(model.species || 'Selected plant')} · ${esc(model.plant_part)} · ${esc(model.name)}</p><p>Calculate recoverable compound mass from dry biomass, concentration and recovery. This is a material balance, and does not assert a genetic pathway for this species.</p></section>
+ ${model.reason?`<p class="notice">${esc(model.reason)}</p>`:''}
+ ${model.available?`<p class="notice">${esc(note)}</p><form id="batchProductionForm"><div class="field-grid">
+ <label>Dry plant material (g)<input type="number" name="biomass_g" min="0.001" max="1000000" step="any" value="${f(saved.biomass_g??100)}" required></label>
+ <label>Compound concentration (mg per g dry material)<input type="number" name="concentration_mg_g" min="0.000001" max="1000" step="any" value="${f(saved.concentration_mg_g)}" placeholder="Enter a measured, cited or explicit assumed value" required></label>
+ <label>Low recovery (%)<input type="number" name="recovery_low" min="0" max="100" step="any" value="${f((saved.recovery_low??.4)*100)}" required></label>
+ <label>Nominal recovery (%)<input type="number" name="recovery_nominal" min="0.001" max="100" step="any" value="${f((saved.recovery_nominal??.6)*100)}" required></label>
+ <label>High recovery (%)<input type="number" name="recovery_high" min="0" max="100" step="any" value="${f((saved.recovery_high??.8)*100)}" required></label>
+ <label>Processing capacity (mg per batch, optional)<input type="number" name="processing_capacity_mg" min="0.000001" max="1000000000" step="any" value="${f(saved.processing_capacity_mg)}" placeholder="Blank uses nominal recovered mass as a reference limit"></label>
+ <label>Concentration basis<select name="concentration_basis">${[['assumed','Explicit assumption'],['literature','Published measurement'],['measured','Measured for this batch']].map(([value,label])=>`<option value="${value}" ${(saved.concentration_basis||'assumed')===value?'selected':''}>${label}</option>`).join('')}</select></label>
+ <label>Concentration source URL<input type="url" name="reference_url" value="${f(saved.reference_url)}" placeholder="Required for published or batch measurements"></label>
+ </div><p class="subtle">The initial recovery percentages and optional reference capacity are scenario assumptions. Input values determine the results; the system does not invent species-specific yields.</p>
+ <button class="button primary" type="submit">Find best production scenario automatically →</button></form>`:''}
+ ${search?productionSearchResult(search,model):''}
+ ${['C4','C5','C6'].includes(current.stage)?'<button class="button outline full" id="continueToMolecular">Continue to molecular prediction →</button>':''}`;
+ bind('continueToMolecular',async()=>{step=5;render();});
+ const form=$('batchProductionForm');if(!form)return;
+ form.onsubmit=event=>{event.preventDefault();return busy(async()=>{
+  if(current?.id!==caseId)throw Error('The selected case changed. Reopen the production plan.');
+  const values=Object.fromEntries(new FormData(form));const planning={};
+  for(const key of ['biomass_g','concentration_mg_g'])planning[key]=Number(values[key]);
+  for(const key of ['recovery_low','recovery_nominal','recovery_high'])planning[key]=Number(values[key])/100;
+  planning.processing_capacity_mg=values.processing_capacity_mg?Number(values.processing_capacity_mg):null;
+  planning.concentration_basis=values.concentration_basis;planning.reference_url=values.reference_url.trim();
+  const button=form.querySelector('button');button.disabled=true;button.textContent='Comparing production scenarios…';
+  try{
+   const response=await api(`/api/cases/${caseId}/production`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:current.revision,compound:model.compound,automatic:true,planning})});
+   if(current?.id!==caseId)return;
+   current=response;render();await refreshCases();toast('Production planning scenarios saved to C4.');
+  }finally{if(button.isConnected){button.disabled=false;button.textContent='Find best production scenario automatically →';}}
+ });};
 }

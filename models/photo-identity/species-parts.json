@@ -1,0 +1,452 @@
+{
+  "Abelmoschus esculentus": [
+    "fruit"
+  ],
+  "Abutilon indicum": [
+    "fruit"
+  ],
+  "Acacia aspera": [
+    "flower"
+  ],
+  "Acmispon decumbens": [
+    "flower"
+  ],
+  "Acmispon tomentosus": [
+    "flower"
+  ],
+  "Adelinia grandis": [
+    "flower"
+  ],
+  "Adenanthera pavonina": [
+    "seed"
+  ],
+  "Aloe vera": [
+    "leaves"
+  ],
+  "Anacardium occidentale": [
+    "seed"
+  ],
+  "Ananas comosus": [
+    "fruit"
+  ],
+  "Anarthrophyllum desideratum": [
+    "flower"
+  ],
+  "Andesanthus lepidotus": [
+    "flower"
+  ],
+  "Annona reticulata": [
+    "fruit"
+  ],
+  "Annona squamosa": [
+    "fruit"
+  ],
+  "Arachis hypogaea": [
+    "fruit"
+  ],
+  "Areca catechu": [
+    "leaves"
+  ],
+  "Averrhoa carambola": [
+    "fruit"
+  ],
+  "Azadirachta indica": [
+    "fruit",
+    "leaves"
+  ],
+  "Basella alba": [
+    "leaves"
+  ],
+  "Benincasa hispida": [
+    "fruit"
+  ],
+  "Brassica napus": [
+    "flower",
+    "fruit"
+  ],
+  "Brucea javanica": [
+    "fruit"
+  ],
+  "Bupleurum ranunculoides": [
+    "flower"
+  ],
+  "Canarium album": [
+    "fruit"
+  ],
+  "Cannabis sativa": [
+    "seed"
+  ],
+  "Capsicum annuum": [
+    "fruit"
+  ],
+  "Carica papaya": [
+    "leaves"
+  ],
+  "Carya cathayensis": [
+    "fruit"
+  ],
+  "Carya illinoinensis": [
+    "seed"
+  ],
+  "Castanea mollissima": [
+    "fruit"
+  ],
+  "Ceratonia siliqua": [
+    "fruit"
+  ],
+  "Cheniella corymbosa": [
+    "flower"
+  ],
+  "Cheniella glauca": [
+    "flower"
+  ],
+  "Cicer arietinum": [
+    "seed"
+  ],
+  "Citrullus lanatus": [
+    "fruit"
+  ],
+  "Citrus limon": [
+    "leaves"
+  ],
+  "Citrus sinensis": [
+    "fruit"
+  ],
+  "Citrus tangerina": [
+    "fruit"
+  ],
+  "Clausena lansium": [
+    "fruit"
+  ],
+  "Cocos nucifera": [
+    "fruit"
+  ],
+  "Coffea arabica": [
+    "seed"
+  ],
+  "Cordeauxia edulis": [
+    "seed"
+  ],
+  "Cordia sinensis": [
+    "fruit"
+  ],
+  "Corylus heterophylla": [
+    "fruit"
+  ],
+  "Crataegus pinnatifida": [
+    "flower",
+    "fruit"
+  ],
+  "Cucumis anguria": [
+    "fruit"
+  ],
+  "Cucumis melo": [
+    "fruit"
+  ],
+  "Cucumis sativus": [
+    "fruit"
+  ],
+  "Cucurbita maxima": [
+    "fruit"
+  ],
+  "Cucurbita pepo": [
+    "fruit"
+  ],
+  "Cyanothamnus coerulescens": [
+    "flower"
+  ],
+  "Cyanothamnus nanus": [
+    "flower"
+  ],
+  "Cyclamen hederifolium": [
+    "flower"
+  ],
+  "Daucus carota": [
+    "root"
+  ],
+  "Dianthus caryophyllus": [
+    "flower"
+  ],
+  "Diospyros kaki": [
+    "fruit"
+  ],
+  "Durio zibethinus": [
+    "fruit"
+  ],
+  "Eleocharis dulcis": [
+    "fruit"
+  ],
+  "Eryngium carlinae": [
+    "flower"
+  ],
+  "Ficus carica": [
+    "fruit"
+  ],
+  "Garcinia mangostana": [
+    "fruit"
+  ],
+  "Gelasia ensifolia": [
+    "flower"
+  ],
+  "Glycine max": [
+    "fruit"
+  ],
+  "Hibiscus rosa-sinensis": [
+    "leaves"
+  ],
+  "Hydrocotyle vulgaris": [
+    "leaves"
+  ],
+  "Ipomoea batatas": [
+    "root"
+  ],
+  "Juglans regia": [
+    "fruit"
+  ],
+  "Kalanchoe pinnata": [
+    "leaves"
+  ],
+  "Lablab purpureus": [
+    "fruit"
+  ],
+  "Lagenaria siceraria": [
+    "fruit"
+  ],
+  "Laserpitium gallicum": [
+    "flower"
+  ],
+  "Lawsonia inermis": [
+    "leaves"
+  ],
+  "Leptosiphon nuttallii": [
+    "flower"
+  ],
+  "Litchi chinensis": [
+    "fruit"
+  ],
+  "Luffa aegyptiaca": [
+    "fruit"
+  ],
+  "Lycium barbarum": [
+    "fruit"
+  ],
+  "Magnolia denudata": [
+    "flower"
+  ],
+  "Mangifera indica": [
+    "fruit",
+    "leaves"
+  ],
+  "Manihot esculenta": [
+    "fruit"
+  ],
+  "Manilkara zapota": [
+    "fruit",
+    "leaves"
+  ],
+  "Momordica charantia": [
+    "fruit"
+  ],
+  "Morinda citrifolia": [
+    "leaves"
+  ],
+  "Moringa oleifera": [
+    "fruit"
+  ],
+  "Morus alba": [
+    "fruit"
+  ],
+  "Murraya koenigii": [
+    "leaves"
+  ],
+  "Narcissus pseudonarcissus": [
+    "flower"
+  ],
+  "Nephelium lappaceum": [
+    "fruit"
+  ],
+  "Nubelaria arisanensis": [
+    "flower"
+  ],
+  "Ocimum tenuiflorum": [
+    "leaves"
+  ],
+  "Opuntia ficus-indica": [
+    "fruit"
+  ],
+  "Passiflora edulis": [
+    "fruit"
+  ],
+  "Pentanema conyzae": [
+    "flower"
+  ],
+  "Pentanema spiraeifolium": [
+    "flower"
+  ],
+  "Persea americana": [
+    "fruit",
+    "leaves"
+  ],
+  "Phaseolus vulgaris": [
+    "seed"
+  ],
+  "Phoenix dactylifera": [
+    "fruit"
+  ],
+  "Phyllanthus emblica": [
+    "leaves"
+  ],
+  "Pinus rigida": [
+    "bark"
+  ],
+  "Piper betle": [
+    "leaves"
+  ],
+  "Pongamia pinnata": [
+    "leaves"
+  ],
+  "Populus grandidentata": [
+    "bark"
+  ],
+  "Potentilla indica": [
+    "fruit"
+  ],
+  "Prunus armeniaca": [
+    "flower",
+    "fruit"
+  ],
+  "Prunus avium": [
+    "fruit"
+  ],
+  "Prunus davidiana": [
+    "fruit"
+  ],
+  "Prunus domestica": [
+    "fruit"
+  ],
+  "Prunus persica": [
+    "fruit"
+  ],
+  "Psidium guajava": [
+    "leaves"
+  ],
+  "Punica granatum": [
+    "fruit",
+    "leaves"
+  ],
+  "Pyrus communis": [
+    "fruit"
+  ],
+  "Rabelera holostea": [
+    "flower"
+  ],
+  "Raphanus raphanistrum": [
+    "fruit"
+  ],
+  "Raphanus sativus": [
+    "root"
+  ],
+  "Ricinus communis": [
+    "fruit",
+    "leaves"
+  ],
+  "Rosa rugosa": [
+    "flower"
+  ],
+  "Rubus idaeus": [
+    "flower",
+    "fruit"
+  ],
+  "Sandoricum koetjape": [
+    "fruit"
+  ],
+  "Sapindus saponaria": [
+    "fruit"
+  ],
+  "Schinus molle": [
+    "fruit"
+  ],
+  "Selenicereus undatus": [
+    "fruit"
+  ],
+  "Silene stellata": [
+    "flower"
+  ],
+  "Siraitia grosvenorii": [
+    "fruit"
+  ],
+  "Solanum lycopersicum": [
+    "fruit"
+  ],
+  "Solanum melongena": [
+    "fruit"
+  ],
+  "Sorghum bicolor": [
+    "flower"
+  ],
+  "Spondias dulcis": [
+    "fruit"
+  ],
+  "Stauntonia chinensis": [
+    "fruit"
+  ],
+  "Syzygium jambos": [
+    "fruit"
+  ],
+  "Syzygium samarangense": [
+    "fruit"
+  ],
+  "Tamarindus indica": [
+    "fruit"
+  ],
+  "Terminalia arjuna": [
+    "leaves"
+  ],
+  "Theobroma cacao": [
+    "fruit"
+  ],
+  "Tribulus terrestris": [
+    "fruit"
+  ],
+  "Trichosanthes cucumerina": [
+    "fruit"
+  ],
+  "Triticum aestivum": [
+    "flower"
+  ],
+  "Vaccinium corymbosum": [
+    "fruit"
+  ],
+  "Vaccinium myrtillus": [
+    "fruit"
+  ],
+  "Vaccinium vitis-idaea": [
+    "fruit"
+  ],
+  "Vatica mangachapoi": [
+    "fruit"
+  ],
+  "Vincetoxicum koi": [
+    "flower"
+  ],
+  "Vitis vinifera": [
+    "fruit"
+  ],
+  "Walsholaria muelleri": [
+    "flower"
+  ],
+  "Withania somnifera": [
+    "leaves"
+  ],
+  "Zea mays": [
+    "flower",
+    "fruit",
+    "seed"
+  ],
+  "Ziziphus jujuba": [
+    "fruit"
+  ],
+  "Ziziphus mauritiana": [
+    "fruit"
+  ]
+}

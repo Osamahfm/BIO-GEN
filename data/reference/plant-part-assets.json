@@ -1,0 +1,51 @@
+[
+  {
+    "group": "datasets",
+    "path": "data/training/plant-parts-v1/herbarium-pangaea.rar",
+    "url": "https://download.pangaea.de/dataset/920895/files/Dataset.rar",
+    "bytes": 1406087224,
+    "sha256": "13752e98e3033257afa328c105a7b3554e6166c6b1f160a9ec617b8268875d86"
+  },
+  {
+    "group": "datasets",
+    "path": "data/training/plant-parts-v1/turmeric-raw.parquet",
+    "url": "https://huggingface.co/datasets/Project-AgML/turmeric_disease_classification/resolve/main/raw/train-00000-of-00001.parquet",
+    "bytes": 261436288,
+    "sha256": "1a03e812b76e75871e3a0dd46cf62234ec865c93626896ef2b7c02444b3fc742"
+  },
+  {
+    "group": "datasets",
+    "path": "data/training/plant-parts-v1/bark-PID.zip",
+    "url": "https://zenodo.org/api/records/11508014/files/PID.zip/content",
+    "bytes": 86228387,
+    "sha256": "da224b261c468f6832681aab2679d74552a180697888151539484138735f6b32"
+  },
+  {
+    "group": "datasets",
+    "path": "data/training/plant-parts-v1/bark-ERB.zip",
+    "url": "https://zenodo.org/api/records/11508014/files/ERB.zip/content",
+    "bytes": 98087122,
+    "sha256": "e9e29dd9c8c7b55748bf3ffe4b6cf904cea44b66b659219b5439202ad1f40300"
+  },
+  {
+    "group": "datasets",
+    "path": "data/training/plant-parts-v1/bark-PEG.zip",
+    "url": "https://zenodo.org/api/records/11508014/files/PEG.zip/content",
+    "bytes": 99081957,
+    "sha256": "9d277338d04c299b9976f447fcc247860232b2664f94602ec611aa780317537a"
+  },
+  {
+    "group": "models",
+    "path": "models/plant-organs/model.safetensors",
+    "url": "https://huggingface.co/farmaieu/upernet-swin-small-finetuned-plantorgans/resolve/24ae109046ac3f7317a0296cef8ad811959f184e/model.safetensors",
+    "bytes": 325172928,
+    "sha256": "f55c3e20c7f51caf57597177a3d019ed5eaa3c4af34401c9a6666529e9b7dd9a"
+  },
+  {
+    "group": "models",
+    "path": "models/plant-organs/config.json",
+    "url": "https://huggingface.co/farmaieu/upernet-swin-small-finetuned-plantorgans/resolve/24ae109046ac3f7317a0296cef8ad811959f184e/config.json",
+    "bytes": 1509,
+    "sha256": "3c826e1c0bb3d4d95a8bc8602a009df8236b53824f644b7948cd246d3606aa41"
+  }
+]

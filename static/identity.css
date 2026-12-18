@@ -1,0 +1,5 @@
+.identity-review{margin:24px 0;border:1px solid #d9e3d7;border-radius:14px;padding:20px;background:#fcfdf9}
+.identity-review h4{margin:12px 0}.identity-review details{padding:14px 0;border-top:1px solid #e1e8dc}
+.identity-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.identity-evidence-card{border:1px solid #dbe5d6;border-radius:10px;background:white;padding:18px;overflow-wrap:anywhere}
+.identity-evidence-card small{display:block;margin-top:5px}.identity-evidence-card p{line-height:1.6}

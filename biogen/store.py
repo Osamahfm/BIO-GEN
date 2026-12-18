@@ -67,11 +67,12 @@ def delete(case_id, expected_revision):
         filenames = set()
         for _, body in rows:
             case = json.loads(body)
-            filenames.update(filter(None, [case['profile'].get('image'), (case.get('quality') or {}).get('overlay')]))
+            filenames.update(image_names(case))
         con.execute('DELETE FROM snapshots WHERE case_id=?', (case_id,))
-        return {name for name in filenames if not con.execute(
-            "SELECT 1 FROM snapshots WHERE json_extract(body, '$.profile.image')=? OR json_extract(body, '$.quality.overlay')=? LIMIT 1",
-            (name, name)).fetchone()}
+        referenced = set()
+        for row in con.execute('SELECT body FROM snapshots'):
+            referenced.update(image_names(json.loads(row[0])))
+        return filenames - referenced
 
 
 def list_cases():
@@ -84,3 +85,9 @@ def history(case_id):
     with connect() as con:
         rows = con.execute('SELECT body FROM snapshots WHERE case_id=? ORDER BY revision', (case_id,)).fetchall()
     return [json.loads(r[0]) for r in rows]
+
+
+def image_names(case):
+    from .vision import artifact_files
+    names = {case['profile'].get('image'), (case.get('quality') or {}).get('overlay')}
+    return (names - {None}) | artifact_files(case.get('vision'))

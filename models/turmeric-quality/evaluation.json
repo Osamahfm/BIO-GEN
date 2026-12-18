@@ -1,0 +1,124 @@
+{
+  "source": "https://huggingface.co/datasets/Project-AgML/turmeric_disease_classification",
+  "source_doi": "10.17632/g46dvrcvwn.2",
+  "license": "CC-BY-4.0",
+  "scope": "Turmeric only; image-level visual patterns, not chemical or microbiological quality",
+  "labels": [
+    "Dry Leaf",
+    "Healthy Leaf",
+    "Leaf Blotch",
+    "Rhizome Disease Root",
+    "Rhizome Healthy Root"
+  ],
+  "total_images": 1063,
+  "split_counts": {
+    "train": 745,
+    "validation": 171,
+    "test": 147
+  },
+  "groups": 897,
+  "split_method": "GroupShuffleSplit on connected perceptual-hash groups (Hamming distance <= 6); physical specimen IDs unavailable",
+  "group_overlap": 0,
+  "chosen_C": 0.1,
+  "validation_macro_f1": 0.9889562289562288,
+  "temperature": 0.5281066968246555,
+  "accept_threshold": 0.5,
+  "test_accuracy": 0.9931972789115646,
+  "test_macro_f1": 0.9931494920174165,
+  "test_confusion_matrix": [
+    [
+      31,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      27,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      32,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      26
+    ]
+  ],
+  "test_classification_report": {
+    "Dry Leaf": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 31.0
+    },
+    "Healthy Leaf": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Leaf Blotch": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 27.0
+    },
+    "Rhizome Disease Root": {
+      "precision": 1.0,
+      "recall": 0.9696969696969697,
+      "f1-score": 0.9846153846153847,
+      "support": 33.0
+    },
+    "Rhizome Healthy Root": {
+      "precision": 0.9629629629629629,
+      "recall": 1.0,
+      "f1-score": 0.9811320754716981,
+      "support": 26.0
+    },
+    "accuracy": 0.9931972789115646,
+    "macro avg": {
+      "precision": 0.9925925925925926,
+      "recall": 0.9939393939393939,
+      "f1-score": 0.9931494920174165,
+      "support": 147.0
+    },
+    "weighted avg": {
+      "precision": 0.9934492315444696,
+      "recall": 0.9931972789115646,
+      "f1-score": 0.9932091269018493,
+      "support": 147.0
+    }
+  },
+  "test_selective_count": 147,
+  "test_selective_accuracy": 0.9931972789115646,
+  "limitations": [
+    "Single-source internal grouped evaluation; not an independent BIO-GEN field evaluation.",
+    "Perceptual grouping reduces duplicate leakage but cannot establish physical plant separation.",
+    "Species must be confirmed as Curcuma longa; other species are unsupported.",
+    "Scores are temperature-scaled on validation, and unfamiliar photos may still receive confident predictions."
+  ],
+  "enabled": true,
+  "sha256": {
+    "head.npz": "5bc0f152d5dcb5e82a772b206a34681ecee37fc8307942761a8a3ff66488c045",
+    "backbone": "a6d3a19467090ed53345af84b92327593c63aa324e10a9ea1878c03e315881f1",
+    "dataset": "1a03e812b76e75871e3a0dd46cf62234ec865c93626896ef2b7c02444b3fc742"
+  }
+}

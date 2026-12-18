@@ -1,0 +1,121 @@
+{
+  "updated": "2026-12-08",
+  "parts": {
+    "leaves": {
+      "datasets": [
+        {
+          "name": "PANGAEA manual organ annotations",
+          "url": "https://doi.org/10.1594/PANGAEA.920895",
+          "license": "CC-BY-4.0",
+          "annotation": "3362 boxes on 201 source scans",
+          "local_manifest": "data/training/plant-parts-v1/herbarium-counts.json",
+          "role": "Advisory organ-check training; not specimen quality labels"
+        },
+        {
+          "name": "PlantOrgans mask audit subset",
+          "url": "https://huggingface.co/datasets/farmaieu/plantorgans",
+          "license": "CDLA-Permissive-2.0",
+          "annotation": "20 imported image/mask pairs; 18 positive images for leaves",
+          "local_manifest": "data/training/plant-parts-v1/farmai-audit/manifest.json",
+          "role": "Audit of pretrained organ model; not new training"
+        },
+        {
+          "name": "Raw turmeric image labels",
+          "url": "https://doi.org/10.17632/g46dvrcvwn.2",
+          "license": "CC-BY-4.0",
+          "annotation": "1063 raw images: 599 leaf and 464 rhizome images, five image-level classes",
+          "local_manifest": "data/training/plant-parts-v1/turmeric-splits.json",
+          "role": "Turmeric-specific visual-pattern training and advisory organ training"
+        }
+      ],
+      "model_scope": "Dedicated leaf model plus dataset-trained advisory organ check.",
+      "gap": null
+    },
+    "root": {
+      "datasets": [
+        {
+          "name": "PANGAEA manual organ annotations",
+          "url": "https://doi.org/10.1594/PANGAEA.920895",
+          "license": "CC-BY-4.0",
+          "annotation": "117 boxes on 53 source scans",
+          "local_manifest": "data/training/plant-parts-v1/herbarium-counts.json",
+          "role": "Advisory organ-check training; not specimen quality labels"
+        }
+      ],
+      "model_scope": "Experimental candidate localization and advisory organ resemblance. Confirm visible tissue or draw an outline.",
+      "gap": "Dried herbarium scans differ from fresh specimens; independent field evaluation is still needed."
+    },
+    "seed": {
+      "datasets": [
+        {
+          "name": "PANGAEA manual organ annotations",
+          "url": "https://doi.org/10.1594/PANGAEA.920895",
+          "license": "CC-BY-4.0",
+          "annotation": "47 boxes on 9 source scans",
+          "local_manifest": "data/training/plant-parts-v1/herbarium-counts.json",
+          "role": "Advisory organ-check training; not specimen quality labels"
+        }
+      ],
+      "model_scope": "Experimental candidate localization and advisory organ resemblance. Confirm visible tissue or draw an outline.",
+      "gap": "Only nine scans contain seeds. Reliable field seed detection is not established."
+    },
+    "flower": {
+      "datasets": [
+        {
+          "name": "PANGAEA manual organ annotations",
+          "url": "https://doi.org/10.1594/PANGAEA.920895",
+          "license": "CC-BY-4.0",
+          "annotation": "1921 boxes on 183 source scans",
+          "local_manifest": "data/training/plant-parts-v1/herbarium-counts.json",
+          "role": "Advisory organ-check training; not specimen quality labels"
+        },
+        {
+          "name": "PlantOrgans mask audit subset",
+          "url": "https://huggingface.co/datasets/farmaieu/plantorgans",
+          "license": "CDLA-Permissive-2.0",
+          "annotation": "20 imported image/mask pairs; 0 positive images for flower",
+          "local_manifest": "data/training/plant-parts-v1/farmai-audit/manifest.json",
+          "role": "Audit of pretrained organ model; not new training"
+        }
+      ],
+      "model_scope": "Supervised organ segmentation plus mandatory mask confirmation.",
+      "gap": "No positive flower masks in the 20-image field audit; local flower segmentation accuracy is unmeasured."
+    },
+    "fruit": {
+      "datasets": [
+        {
+          "name": "PANGAEA manual organ annotations",
+          "url": "https://doi.org/10.1594/PANGAEA.920895",
+          "license": "CC-BY-4.0",
+          "annotation": "183 boxes on 41 source scans",
+          "local_manifest": "data/training/plant-parts-v1/herbarium-counts.json",
+          "role": "Advisory organ-check training; not specimen quality labels"
+        },
+        {
+          "name": "PlantOrgans mask audit subset",
+          "url": "https://huggingface.co/datasets/farmaieu/plantorgans",
+          "license": "CDLA-Permissive-2.0",
+          "annotation": "20 imported image/mask pairs; 20 positive images for fruit",
+          "local_manifest": "data/training/plant-parts-v1/farmai-audit/manifest.json",
+          "role": "Audit of pretrained organ model; not new training"
+        }
+      ],
+      "model_scope": "Supervised organ segmentation plus mandatory mask confirmation.",
+      "gap": null
+    },
+    "bark": {
+      "datasets": [
+        {
+          "name": "BarkNet 1.0 PID, ERB and PEG",
+          "url": "https://zenodo.org/records/11508014",
+          "license": "MIT",
+          "annotation": "257 species/tree-labeled photos from 8 tree IDs",
+          "local_manifest": "data/training/plant-parts-v1/bark-counts.json",
+          "role": "Advisory organ check, not condition labels"
+        }
+      ],
+      "model_scope": "Advisory organ resemblance with disjoint bark tree IDs; region confirmation required.",
+      "gap": "Three tree-species subsets do not represent every medicinal bark or bark condition."
+    }
+  }
+}
