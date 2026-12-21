@@ -13,10 +13,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from typing import Annotated
 
-from . import condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
+from . import development, condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
 from .settings import DATA, ROOT
 
-app = FastAPI(title='BIO-GEN', description='Processes 1–6 research proof of concept', version='0.1.0')
+app = FastAPI(title='BIO-GEN', description='Processes 1–8 research proof of concept', version='0.2.0')
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 (DATA / 'images').mkdir(exist_ok=True)
 
@@ -187,7 +187,7 @@ def status():
     import importlib.metadata as md
     return {'application': 'BIO-GEN', 'plant_parts':list(part_profiles.PART_TERMS), 'photo_identity':photo_identity.status(), 'condition_screening':condition_screening.status(), 'vision': vision.status(), 'model': profiling.model_status(), 'species_models':part_species.status(), 'plants': len(profiling.knowledge().plants),
             'components': {x: md.version(x) for x in ['plantcv', 'rdkit', 'fastapi']},
-            'scope': 'Processes 1–6', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
+            'scope': 'Processes 1–8', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
 
 
 @app.get('/api/plants')
@@ -615,7 +615,7 @@ def predict_molecular(case_id: str, body: MolecularRequest):
     case = store.get(case_id)
     if case['revision'] != body.revision:
         raise HTTPException(409, 'This case changed in another window. Reload before saving.')
-    if case['stage'] not in {'C4', 'C5', 'C6'}:
+    if case['stage'] not in {'C4', 'C5', 'C6', 'C7', 'C8'}:
         raise HTTPException(422, 'Complete a Process 4 production run before starting Process 5.')
     compounds = (case.get('discovery') or {}).get('compounds', [])
     if body.compound_index >= len(compounds) or not compounds[body.compound_index].get('smiles'):
@@ -789,6 +789,40 @@ def save_formulation_input(case_id: str, body: ADMETRequest):
     handoff = safety.formulation_handoff(run)
     return store.update(case_id, body.revision, {'formulation_input': handoff},
                         f'Process 7 input saved for {run["compound"]["name"]}')
+
+
+class FormulationRequest(Revision):
+    inputs: development.FormulationInputs
+
+
+class NonclinicalRequest(Revision):
+    inputs: development.NonclinicalInputs
+
+
+@app.post('/api/cases/{case_id}/formulation')
+def simulate_formulation(case_id: str, body: FormulationRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before simulating.')
+    try:
+        result = development.formulation(case, body.inputs)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return store.update(case_id, body.revision, {'formulation': result, 'stage': 'C7'},
+                        'Process 7 batch and release scenarios saved')
+
+
+@app.post('/api/cases/{case_id}/nonclinical')
+def simulate_nonclinical(case_id: str, body: NonclinicalRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'This case changed. Reload before simulating.')
+    try:
+        result = development.nonclinical(case, body.inputs)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return store.update(case_id, body.revision, {'nonclinical': result, 'stage': 'C8'},
+                        'Process 8 normalized nonclinical scenarios saved; progression held')
 
 
 @app.get('/api/cases/{case_id}/candidate-comparison')
@@ -1068,11 +1102,27 @@ def report(case_id: str):
         for row in handoff['estimates']:
             value = f'{row["value"]} {row["units"] or ""}'.strip() if row['status'] == 'modeled' else 'Unavailable'
             parts.append(f'<p>{e(row["name"])} · {e(value)} · {source(row["dataset_url"])}</p>')
+    if result := c.get('formulation'):
+        parts.append('<h2>07 · Formulation &amp; manufacturing simulation</h2>')
+        parts.append(f'<p>{e(result["compound"]["name"])} · C6 source revision {e(result["input_revision"])} · {e(result["hold_reason"])}</p>')
+        parts.append(f'<p>Assumptions: {e(json.dumps(result["assumptions"]))}</p>')
+        for row in result['batches']:
+            parts.append(f'<p>{e(row["scenario"])}: recovered active {e(row["recovered_active_g"])} g; product {e(row["formulated_product_g"])} g; active loss {e(row["active_lost_g"])} g</p>')
+        parts.extend(f'<p>{e(note)}</p>' for note in result['uncertainty'])
+        parts.extend(f'<p>{source(url)}</p>' for url in result['references'])
+    if result := c.get('nonclinical'):
+        parts.append('<h2>08 · Nonclinical study simulation</h2>')
+        parts.append(f'<p>{e(result["model"])} · C7 source revision {e(result["input_revision"])} · {e(result["hold_reason"])}</p>')
+        parts.append(f'<p>Assumptions: {e(json.dumps(result["assumptions"]))}</p>')
+        for row in result['metrics']:
+            parts.append(f'<p>{e(row["scenario"])}: peak normalized amount {e(row["peak_fraction"])}; peak time {e(row["peak_time_h"])} h; AUC {e(row["auc_fraction_h"])} fraction·h</p>')
+        parts.extend(f'<p>{e(note)}</p>' for note in result['uncertainty'] + result['study_evidence_gaps'])
+        parts.extend(f'<p>{source(url)}</p>' for url in result['references'])
     if not c['reviews']:
         parts.append('<p>No review has been recorded. No expert validation is implied.</p>')
     parts.append('<h2>Case history</h2><ol>'+''.join('<li>'+e(ev['action'])+' · '+e(ev['at'])+'</li>' for ev in c['events'])+'</ol>')
     parts.insert(0, f'<p><a href="/api/cases/{c["id"]}/export.json">Download full case and history (JSON)</a> · <a href="/api/cases/{c["id"]}/compounds.csv">Download compound results (CSV)</a></p>')
-    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–6 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
+    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–8 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
 
 
 from .compound3d import conformer

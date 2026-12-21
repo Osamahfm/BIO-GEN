@@ -198,7 +198,7 @@ function bindSafetyEvidence(result) {
   bind('sendFormulationInput', async () => {
     await mutate('formulation-input', compound);
     $('formulationIntake')?.scrollIntoView({block:'nearest'});
-    toast('Formulation inputs saved.');
+    step=7;render();toast('Formulation inputs saved.');
   });
 }
 

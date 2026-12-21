@@ -22,7 +22,7 @@ def connect():
 def create(payload):
     case = {'id': uuid.uuid4().hex, 'revision': 0, 'stage': 'C0', 'created_at': now(),
             'updated_at': now(), 'profile': payload, 'quality': None, 'discovery': None,
-            'prediction': None, 'production': None, 'reviews': [], 'events': [{'action': 'Case created', 'at': now()}]}
+            'prediction': None, 'production': None, 'formulation': None, 'nonclinical': None, 'reviews': [], 'events': [{'action': 'Case created', 'at': now()}]}
     with connect() as con:
         con.execute('INSERT INTO snapshots VALUES (?, ?, ?)', (case['id'], 0, json.dumps(case)))
     return case
@@ -48,7 +48,24 @@ def update(case_id, expected_revision, changes, action):
         case = json.loads(row[0])
         if case['revision'] != expected_revision:
             raise ValueError('This case changed in another window. Reload before saving.')
-        case.update(copy.deepcopy(changes))
+        # A new upstream result invalidates active C7/C8 outputs, not historical snapshots.
+        changes = copy.deepcopy(changes)
+        upstream = {'profile', 'prediction', 'identity_review', 'vision', 'quality', 'discovery',
+                    'production', 'production_runs', 'production_branches', 'production_searches',
+                    'molecular_prediction', 'safety_shortlist', 'admet_runs', 'formulation_input',
+                    'candidate_comparison', 'candidate_selection'}
+        if upstream.intersection(changes) and (case.get('formulation') or case.get('nonclinical')):
+            # A case title change is not scientific evidence.
+            rename_only = set(changes) == {'profile'} and {
+                k: v for k, v in changes['profile'].items() if k != 'title'
+            } == {k: v for k, v in case['profile'].items() if k != 'title'}
+            if not rename_only:
+                changes.update(formulation=None, nonclinical=None)
+                if changes.get('stage', case['stage']) in {'C7', 'C8'}:
+                    changes['stage'] = 'C6'
+        if 'formulation' in changes and 'nonclinical' not in changes:
+            changes['nonclinical'] = None
+        case.update(changes)
         case['revision'] += 1
         case['updated_at'] = now()
         case['events'].append({'action': action, 'at': now(), 'revision': case['revision']})

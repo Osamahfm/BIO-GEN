@@ -2,7 +2,7 @@
 
 An implemented research proof of concept connecting the first six processes of the BIO-GEN overview:
 
-**C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET predictions and formulation intake. Milestone outputs retain evidence, uncertainty and case history.**
+**C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET predictions and formulation intake → C7 batch and release scenarios → C8 normalized nonclinical exposure scenarios. Milestone outputs retain evidence, uncertainty and case history.**
 
 ## Set up a fresh GitHub clone
 
@@ -35,7 +35,9 @@ The app runs on your computer. No account, hosted LLM, cloud database, or API ke
 4. In **Process 3**, choose **Retrieve all documented compounds**. The complete installed LOTUS release is queried for your species. Inspect every retrieved structure, its references and plant-part evidence. Property filters are optional and off by default; pagination only affects the display.
 5. Continue to **Process 4**, then choose **Run production scenarios**. For Tulsi leaves, the model links the eugenol structure and its leaf evidence from C3 to the EGS1 pathway. Run the automatic combination search to compare precursor-supply and reaction-capacity assumptions for the supported compounds. Inspect the tested combinations and selected output.
 6. In **Process 5**, select a compound from the saved discovery results, predict molecular targets, select a target, and save the compound to the Process 6 shortlist. Repeat for compounds you want to compare.
-7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. **Save formulation inputs** records a handoff for future Process 7 development.
+7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. **Save formulation inputs** records a handoff for Process 7.
+8. In **Process 7**, enter explicit batch mass, recovery bounds, target active fraction and release half-time. Save the mass-balance and idealized release scenario.
+9. In **Process 8**, enter separate normalized transfer bounds and elimination half-time; compare peak, time of peak and numerical AUC. Results remain research-only; progression is held.
 8. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
 
 Use the sourced example button to create a local demonstration case after cloning.
@@ -75,7 +77,7 @@ Details: [model report](models/identification.json), [split manifest](models/spl
 - Process 3 performs physicochemical filtering. Process 4 performs a bounded automatic scenario search. Process 5 ranks model-based target hypotheses. NSGA-II and MOBO remain future optimization components.
 - Reviews are recorded as supplied. Reviewer credentials are not authenticated. A review note does not silently clear measured image failures.
 - The implemented retrieval is Ayur-Ai's offline TF-IDF search, not a complete evidence-grounded LLM/RAG system.
-- Processes 1–6 are implemented as a research prototype. Process 7 currently has a saved intake interface. Full formulation simulation and Processes 8–10 remain future work.
+- Processes 1–8 are implemented as a research prototype. C7 and C8 use explicit scenario assumptions, not validated compound-specific predictions. Processes 9–10 remain future work. See [development model and limitations](docs/DEVELOPMENT_SIMULATION.md).
 
 ## Project layout
 
