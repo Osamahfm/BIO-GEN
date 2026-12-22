@@ -4,20 +4,53 @@ An implemented research proof of concept connecting all ten processes of the BIO
 
 **C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET and combination screening → C7 batch simulation → C8 nonclinical sensitivity → C9 synthetic trials → C10 readiness and monitoring. Milestone outputs retain evidence, uncertainty and case history.**
 
-## Set up a fresh GitHub clone
+## Set up or update on Windows x64
+
+Install Git for Windows and Python 3.12 x64 with the Python launcher. A current
+Windows installation with tar.exe is required to extract the herbarium archive.
+Use a short writable path such as C:\src and allow several GB of free space
+for Python, downloaded archives, extracted images and the compound index.
+
+- **First checkout** — clone the repository and double-click **Start BIO-GEN.cmd**.
+- **Subsequent updates** — close the server with **Stop BIO-GEN.cmd**, then double-click
+  **Update BIO-GEN.cmd**. It runs a fast-forward-only pull followed by setup and startup.
+  Local conflicts stop the update without resetting your work.
+- **Already pulled with Git or VS Code?** Open **Start BIO-GEN.cmd**. Plain Git pulls
+  transfer tracked files only. Dependencies and missing assets are restored at launch.
+- **Check the installation** — double-click **Verify BIO-GEN.cmd** to recheck
+  source hashes, rebuild derived data as needed and run the complete pytest suite.
+  Verification uses an isolated case directory. It leaves saved research cases alone.
+
+For the command line, run the following from a new checkout.
 
 ```powershell
 git clone --branch main https://github.com/Osamahfm/BIO-GEN.git
 cd BIO-GEN
-.\setup.ps1 -Python python
-.\.venv\Scripts\python.exe scripts\download_lotus.py
-.\.venv\Scripts\python.exe scripts\index_lotus.py
+.\setup.ps1 -Verify -RunTests
 .\start.ps1
 ```
 
-Use Python 3.12. The trained identification checkpoint is included in `models/plant_model.pt`, together with its evaluation and split records. Third-party source snapshots and licenses are bundled in `vendor/`; no submodule checkout is required.
+Setup creates a project-local virtual environment and installs the tested package lock.
+Use `setup.ps1 -Python <path-to-python.exe>` to select an interpreter when creating it.
+If an existing environment uses an incompatible Python version, move that environment
+aside before trying again. Your cases are stored separately in `data/cases/`.
 
-Each teammate creates their own Python environment and local case database. Downloaded training images, saved cases and uploads, logs, caches, and large LOTUS download/index files are excluded from Git. The commands above retrieve the pinned LOTUS release and rebuild its index before the first full compound lookup. See [compound retrieval](docs/COMPOUND_RETRIEVAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for provenance and dataset details.
+The first run downloads about 2.5 GB of public assets in addition to Python wheels.
+Keep the console open. It retrieves the segmentation checkpoint, raw turmeric images,
+PANGAEA herbarium scans, three BarkNet subsets, a pinned PlantOrgans sample and LOTUS.
+It builds the local compound index, extracts annotations and regenerates the two
+partition manifests without replacing the trained classifiers. Other required models
+are versioned in Git or supplied by installed packages. This prepares the runtime
+and tests, not every historical dataset used to train the original models.
+
+If a transfer fails, rerun Start. Verified local files are reused. Interrupted large
+transfers can resume if the source supports byte ranges. A local mirror with matching
+repository-relative asset paths can be selected with `BIOGEN_ASSET_CACHE`. Mirror
+files undergo the same digest checks. Keep the first run online for package downloads
+and any missing assets. Online evidence searches still depend on external services.
+
+See [compound retrieval](docs/COMPOUND_RETRIEVAL.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md) for provenance and licensing.
 
 ## Open the application
 
@@ -35,8 +68,9 @@ The app runs on your computer. No account, hosted LLM, cloud database, or API ke
 4. In **Process 3**, choose **Retrieve all documented compounds**. The complete installed LOTUS release is queried for your species. Inspect every retrieved structure, its references and plant-part evidence. Property filters are optional and off by default; pagination only affects the display.
 5. Continue to **Process 4**, then choose **Run production scenarios**. For Tulsi leaves, the model links the eugenol structure and its leaf evidence from C3 to the EGS1 pathway. Run the automatic combination search to compare precursor-supply and reaction-capacity assumptions for the supported compounds. Inspect the tested combinations and selected output.
 6. In **Process 5**, select a compound from the saved discovery results, predict molecular targets, select a target, and save the compound to the Process 6 shortlist. Repeat for compounds you want to compare.
-7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. **Save formulation inputs** records a handoff for future Process 7 development.
-8. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
+7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. Save the combination screen with at least two shortlisted predictions to continue to Process 7.
+8. In **Process 7**, choose a condition or enter manual shares. Save and run through **Process 10** for a scenario with default assumptions, or save only Step 7 to customize each study.
+9. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
 
 Use the sourced example button to create a local demonstration case after cloning.
 

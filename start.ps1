@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $pythonPath = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
-if (-not (Test-Path -LiteralPath $pythonPath)) { throw 'Run setup.ps1 first to create the BIO-GEN environment.' }
+& (Join-Path $PSScriptRoot 'setup.ps1')
 $taskUrl = 'http://127.0.0.1:8765'
 try {
     $taskExisting = Invoke-RestMethod ($taskUrl + '/api/status') -TimeoutSec 2

@@ -113,3 +113,16 @@ YOLOE-26s-seg is supplied by Ultralytics under AGPL-3.0 (https://github.com/ultr
 - Curcuma rhizome photographs: https://doi.org/10.6084/m9.figshare.19561213.v1 ; linked method https://doi.org/10.7717/peerj-cs.1168 . The retrieved dataset metadata does not specify a licence; source photographs remain local and are not redistributed with the project.
 - Raw medicinal leaves: https://doi.org/10.17632/fj93rrfv2y.2 ; mirror https://huggingface.co/datasets/Project-AgML/medicinal_leaf_species_classification . CC BY 4.0. Only raw originals are used; the ambiguous mint category is excluded. Five exact author-labelled species remain.
 These datasets train bounded species heads on frozen ResNet18 features, independently of the organ-localization and specimen-condition models. Per-head source attribution and split records accompany the trained artifacts. Latex remains untrained. Resin includes one supported resin species and an explicitly out-of-scope gum comparison, not general resin-species coverage.
+
+## Restored validation fixtures
+
+- `tests/fixtures/leaf-231.jpg` is an unchanged copy of Curry Leaf (10).jpg,
+  Md Mafiul Hasan Matin Mafi, Md. Sefatullah, Md Shariar Kabir and Haifa Binte Habib,
+  [Medicinal Plant Identification Dataset, version 2](https://doi.org/10.17632/fj93rrfv2y.2),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original photo
+  hash is recorded in `models/photo-identity/splits.json`.
+- [PlantOrgans](https://huggingface.co/datasets/farmaieu/plantorgans) by farmaieu,
+  [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/). Setup retrieves the
+  20 validation pairs listed in `data/reference/plantorgans-validation.json` and
+  resizes them locally to 512 by 512. This reconstructed subset is for regression
+  checks. The exact historical evaluation sample list was unavailable.

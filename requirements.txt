@@ -22,3 +22,5 @@ ultralytics==8.4.230
 transformers==4.57.6
 
 pymoo==0.6.1.6
+polars
+requests
