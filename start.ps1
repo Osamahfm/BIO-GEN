@@ -14,9 +14,9 @@ try {
 $env:MPLCONFIGDIR = Join-Path $PSScriptRoot 'data\matplotlib-cache'
 $taskServer = Start-Process -FilePath $pythonPath -ArgumentList @('-m','uvicorn','biogen.app:app','--host','127.0.0.1','--port','8765') -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $PSScriptRoot 'server.stdout.log') -RedirectStandardError (Join-Path $PSScriptRoot 'server.stderr.log') -PassThru
 $taskServer.Id | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'server.pid')
-for ($taskAttempt = 0; $taskAttempt -lt 30; $taskAttempt++) {
+for ($taskAttempt = 0; $taskAttempt -lt 60; $taskAttempt++) {
     try {
-        $taskReady = Invoke-RestMethod ($taskUrl + '/api/status') -TimeoutSec 2
+        $taskReady = Invoke-RestMethod ($taskUrl + '/api/status') -TimeoutSec 90
         if ($taskReady.application -eq 'BIO-GEN') {
             Start-Process $taskUrl
             Write-Host 'BIO-GEN is running. Use Stop BIO-GEN.cmd when finished.'

@@ -82,26 +82,10 @@ def target_disease(client, target, organism, indication):
     if len(exact) != 1:
         return {'status': 'disease_unmapped', 'suggestions': disease_hits[:3]}
     disease = exact[0]
-    accession = protein_accessions().get(target)
-    if not accession:
-        try:
-            components = chembl(client, f'target/{target}')['target_components']
-        except httpx.HTTPStatusError as exc:
-            if exc.response.status_code < 500:
-                raise
-            candidates = chembl(client, 'target', target_chembl_id__in=target, limit=5)['targets']
-            components = next((row['target_components'] for row in candidates if row['target_chembl_id'] == target), [])
-        accessions = {row['accession'] for row in components if row.get('accession')}
-        if len(accessions) != 1:
-            return {'status': 'protein_unmapped'}
-        accession = next(iter(accessions))
-    protein = response_json(client.get(f'{UNIPROT}/{accession}.json'))
-    gene_ids = {prop['value'].split('.')[0] for xref in protein.get('uniProtKBCrossReferences', [])
-                if xref['database'] == 'Ensembl' for prop in xref.get('properties', [])
-                if prop['key'] == 'GeneId' and prop['value'].startswith('ENSG')}
-    if len(gene_ids) != 1:
-        return {'status': 'protein_unmapped'}
-    gene = next(iter(gene_ids))
+    mapping = map_gene(client, target)
+    if 'gene' not in mapping:
+        return mapping
+    gene = mapping['gene']
     result = graphql(client, '''
         query($disease:String!, $genes:[String!]!) {
           disease(efoId:$disease) {
@@ -163,3 +147,53 @@ def lookup(prediction, target):
         similarity = pool.submit(fetch, reference_similarity, mol, key, target['id']) if mol else None
         return dict(activity=assays.result(), disease=disease.result(),
                     similarity=similarity.result() if similarity else {'status': 'structure_key_unavailable'})
+
+
+
+def map_gene(client, target):
+    accession = protein_accessions().get(target)
+    if not accession:
+        try:
+            components = chembl(client, f'target/{target}')['target_components']
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code < 500:
+                raise
+            candidates = chembl(client, 'target', target_chembl_id__in=target, limit=5)['targets']
+            components = next((row['target_components'] for row in candidates if row['target_chembl_id'] == target), [])
+        accessions = {row['accession'] for row in components if row.get('accession')}
+        if len(accessions) != 1:
+            return {'status': 'protein_unmapped'}
+        accession = next(iter(accessions))
+    protein = response_json(client.get(f'{UNIPROT}/{accession}.json'))
+    gene_ids = {prop['value'].split('.')[0] for xref in protein.get('uniProtKBCrossReferences', [])
+                if xref['database'] == 'Ensembl' for prop in xref.get('properties', [])
+                if prop['key'] == 'GeneId' and prop['value'].startswith('ENSG')}
+    if len(gene_ids) != 1:
+        return {'status': 'protein_unmapped'}
+    return {'gene': next(iter(gene_ids))}
+
+
+def associated_diseases(target):
+    try:
+        with httpx.Client(timeout=15, follow_redirects=True) as client:
+            gene = map_gene(client, target)['gene']
+            data = graphql(client, '''
+                query($gene:String!) {
+                  target(ensemblId:$gene) {
+                    associatedDiseases(enableIndirect:false,page:{index:0,size:100}) {
+                      rows { score disease { id name isTherapeuticArea resolvedAncestors { name } therapeuticAreas { name } directLocations { name } indirectLocations { name } } }
+                    }
+                  }
+                }
+            ''', gene=gene)
+            return gene, data['target']['associatedDiseases']['rows']
+    except (httpx.HTTPError, KeyError, TypeError, ValueError):
+        return None
+
+
+def checked_activity(key, target):
+    try:
+        with httpx.Client(timeout=15, follow_redirects=True) as client:
+            return exact_activity(client, key, target)
+    except (httpx.HTTPError, KeyError, TypeError, ValueError):
+        return {'status': 'lookup_failed'}

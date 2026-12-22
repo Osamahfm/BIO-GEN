@@ -3,3 +3,5 @@
 *.pt binary
 *.npz binary
 *.safetensors binary
+models/recognition-backbone/*config.json text eol=lf
+models/plant-organs/config.json text eol=lf

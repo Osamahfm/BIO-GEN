@@ -55,6 +55,19 @@ for name,indices in [('train',train),('validation',val),('test',test)]:
  print(name,len(indices),collections.Counter(labels[i] for i in y[indices]),flush=True)
  for i in indices:samples[i]['split']=name
 assert not set(groups[train])&set(groups[test]) and not set(groups[val])&set(groups[test])
+# Restore the original evaluation partitions without fitting or replacing the model.
+import sys
+if '--splits-only' in sys.argv:
+ report=json.loads((OUT/'evaluation.json').read_text())
+ counts=collections.Counter(row['split'] for row in samples)
+ if dict(counts)!=report['split_counts']:
+  raise ValueError(f"Partition sizes differ from the saved model: {counts}")
+ if dict(totals)!=report['counts']:
+  raise ValueError('Source class counts differ from the saved organ model.')
+ (DATA/'organ-crop-splits.json').write_text(json.dumps(samples,indent=2))
+ print('Verified split counts against the saved evaluation. Model unchanged.')
+ raise SystemExit(0)
+
 torch.set_num_threads(4);net=models.resnet18(weights=None);net.fc=torch.nn.Identity();state=torch.load(ROOT/'models/plant_model.pt',map_location='cpu',weights_only=False)['state_dict'];net.load_state_dict({k:v for k,v in state.items() if not k.startswith('fc.')});net.eval()
 process=transforms.Compose([transforms.Resize((224,224)),transforms.ToTensor(),transforms.Normalize([.485,.456,.406],[.229,.224,.225])]);features=[]
 with torch.inference_mode():

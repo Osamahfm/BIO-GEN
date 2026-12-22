@@ -30,7 +30,7 @@ function renderSafety() {
       <p class="subtle">ADMET-AI calculates predictions from the compound’s structure. Shortlisted protein targets travel with the case as research context.</p>
       <div class="admet-actions"><button type="submit" class="button primary">Run ADMET prediction</button>
         <button type="button" class="button outline" id="admetBatch">Run all shortlisted compounds (${shortlist.length})</button></div>
-    </form><div id="candidateEngine"></div><div id="admetOutput"></div>
+    </form><div id="blend"></div><div id="candidateEngine"></div><div id="admetOutput"></div>
     ${formulationIntake(current.formulation_input)}` : `<div class="notice"><strong>No shortlisted compounds yet.</strong> In Process 5, select a target and save the compound to the Process 6 shortlist.</div>
       <button type="button" class="button outline" id="backToMolecular">Go to Process 5 →</button>`}`;
   bind('backToMolecular', async () => { step = 5; render(); });
@@ -49,6 +49,7 @@ function renderSafety() {
     showResult();
   };
   showResult();
+  renderBlend([...runs.values()]);
   bindCandidateEngine();
   const buttons = [...form.querySelectorAll('button')];
   function run(action, data, button) {
