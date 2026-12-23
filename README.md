@@ -4,6 +4,8 @@ An implemented research proof of concept connecting all ten processes of the BIO
 
 **C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET and combination screening → C7 batch simulation → C8 nonclinical sensitivity → C9 synthetic trials → C10 readiness and monitoring. Milestone outputs retain evidence, uncertainty and case history.**
 
+The [original Processes 1–3 guide](README.processes-1-3.md) documents the earlier prototype.
+
 ## Set up or update on Windows x64
 
 Install Git for Windows and Python 3.12 x64 with the Python launcher. A current

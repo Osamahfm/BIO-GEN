@@ -44,6 +44,43 @@ function studyTable(headers,rows){
     <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
+function trialComparison(r){
+  const threshold=r.assumptions.threshold;
+  const rows=r.designs.map(design=>({design,phase:design.phases.find(p=>p.phase===3)}));
+  const valid=rows.filter(({phase})=>phase.valid>0);
+  const low=Math.floor(Math.min(0,...valid.map(({phase})=>phase.low)));
+  const high=Math.ceil(Math.max(threshold,...valid.map(({phase})=>phase.high)));
+  const position=value=>100*(value-low)/(high-low);
+  const chart=valid.length?`<div class="trial-ranges" aria-hidden="true">
+    <p>Bars show the central 95% of draws, dots mark medians, and the dashed line marks the ${threshold} pp threshold.</p>
+    ${rows.map(({design,phase})=>`<div class="trial-range-row"><strong>${esc(design.name)}</strong>
+      ${phase.valid?`<div class="trial-range-track">
+        <span class="trial-range-threshold" style="left:${position(threshold)}%"></span>
+        <span class="trial-range-band" style="left:${position(phase.low)}%;width:${position(phase.high)-position(phase.low)}%"></span>
+        <span class="trial-range-median" style="left:${position(phase.median)}%"></span>
+      </div>`:'<span>No valid draws</span>'}</div>`).join('')}
+    <div class="trial-range-row"><span></span><div class="trial-range-axis"><span>${low} pp</span><span>${high} pp</span></div></div>
+  </div>`:'';
+  return `<h4>Phase III designs compared</h4>`+chart+
+    studyTable(['Design','Total N','Recruitment months','Cost units','Median [central 95%] (pp)','Range width (pp)','At least '+threshold+' pp','Valid draws','Budget / trade-off'],
+      rows.map(({design,phase})=>[design.name+(design.name===r.assumptions.design?' · saved':''),design.total,
+        design.months,design.cost,phase.valid?`${phase.median} [${phase.low}, ${phase.high}]`:'No valid draws',
+        design.width??'—',phase.valid?phase.above+'%':'—',`${phase.valid}/${r.draws}`,
+        !design.feasible?'Over budget':design.pareto?'Pareto':'Within budget']))+
+    `<p class="subtle">Pareto designs are within budget and cannot be improved on enrollment, recruitment time, cost or Phase III range width without making another measure worse.</p>`;
+}
+
+function trialDesignDetails(r,d){
+  const allocation=r.formulation&&d.phases[0].allocation?
+    '<h4>Simulated blend allocation · '+esc(d.name)+'</h4><p>One abstract unit per virtual blend slot. Control groups excluded.</p>'+
+    studyTable(['Phase','Blend slots',...r.formulation.ingredients.map(i=>i.name+' ('+i.share+'%)')],d.phases.map(p=>[p.phase,p.blend_slots,...p.allocation])):'';
+  return `<h4>${esc(d.name)} · Phase I–III results</h4>`+
+    studyTable(['Phase','N','Median [central 95%]','Scenario frequency','Valid draws'],d.phases.map(p=>[
+      p.phase,p.enrolled,p.median==null?'No valid draws':`${p.median} [${p.low}, ${p.high}] ${p.phase===1?'events':'pp'}`,
+      p.phase===1?`Any event: ${p.any_event}%`:p.above==null?'—':`At least ${r.assumptions.threshold} pp: ${p.above}%`,
+      `${p.valid??r.draws}/${r.draws}`]))+allocation;
+}
+
 function studyResults(n,r){
   if(!r)return '';
   const range=p=>p.median==null?'No valid draws':`${p.median} [${p.low}, ${p.high}]`;
@@ -55,16 +92,13 @@ function studyResults(n,r){
     `<p class="subtle">A positive result means a higher simulated readout. Its biological meaning is unknown.</p>`;
   if(n===9){
     const d=r.designs.find(d=>d.name===r.assumptions.design);
-    const allocation=r.formulation&&d.phases[0].allocation?
-      '<h4>Simulated blend allocation · '+esc(d.name)+'</h4><p>One abstract unit per virtual blend slot. Control groups excluded.</p>'+
-      studyTable(['Phase','Blend slots',...r.formulation.ingredients.map(i=>i.name+' ('+i.share+'%)')],d.phases.map(p=>[p.phase,p.blend_slots,...p.allocation])):'';
-    const reference=r.reference?'<h4>Phase III · no-effect benchmark</h4><p>Both arms use the same placebo rate. Threshold crossings show sampling variation.</p>'+
+    const reference=r.reference?`<h4>Phase III · no-effect benchmark · ${esc(d.name)}</h4><p>Both arms use the same placebo rate. Threshold crossings show sampling variation.</p>`+
       studyTable(['Both arms','Central 95% range (pp)','Threshold met','Valid draws'],r.reference.scenarios.map(s=>[pct(s.rate),s.valid?s.low+' to '+s.high:'Unavailable',pct(s.above),s.valid])):'';
-    return title+reference+allocation+studyTable(['Design','Total N','Months','Cost units','Phase III span (pp)','Budget / trade-off'],r.designs.map(v=>[v.name+(v===d?' ✓':''),v.total,v.months,v.cost,v.width??'—',!v.feasible?'Over budget':v.pareto?'Pareto':'Within budget']))+
-      `<p class="subtle">Exact comparison of three designs. Pareto options have no other eligible design as good on all four measures and better on at least one. Smaller spans mean less simulated variation.</p>
-       <h4>${esc(d.name)} · ${r.draws} simulations per phase</h4>`+
-      studyTable(['Phase','N','Median [central 95%]','Scenario frequency','Valid draws'],d.phases.map(p=>[p.phase,p.enrolled,range(p)+(p.phase===1?' events':' pp'),p.phase===1?`Any event: ${pct(p.any_event)}`:`At least ${r.assumptions.threshold} pp: ${pct(p.above)}`,p.valid??r.draws]))+
-      `<p class="subtle">Phase I counts simulated event records after dropout. Phases II–III show blend minus control in percentage points (pp), excluding draws with empty arms. These frequencies are neither statistical power nor predictions of clinical success.</p>`;
+    return title+`<p><strong>${esc(d.name)}</strong> carried to C10 · ${r.draws} simulations per phase</p>`+
+      trialComparison(r)+`<label class="trial-design-picker">Inspect a design
+      <select id="trialDesignDetails">${r.designs.map(v=>`<option ${v===d?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
+      <div id="trialDesignResult" aria-live="polite">${trialDesignDetails(r,d)}</div>
+      <p class="subtle">Phase I counts simulated event records after dropout. Phases II–III show blend minus control in percentage points (pp), excluding draws with empty arms. These frequencies are neither statistical power nor predictions of clinical success.</p>`+reference;
   }
   return title+`${formulationSummary(current.batch)}
     <a class="button primary" target="_blank" rel="noopener" href="/api/cases/${current.id}/report">View final report ↗</a>
@@ -96,6 +130,10 @@ function renderStudy(){
   bind('studyBack',async()=>go(n-1));
   bind('studyNext',async()=>go(n+1));
   if(!ready)return;
+  if(n===9 && saved)$('trialDesignDetails').onchange=e=>{
+    const design=saved.designs.find(d=>d.name===e.target.value);
+    $('trialDesignResult').innerHTML=trialDesignDetails(saved,design);
+  };
   if(n===10 && saved)showPriorities($('savedRanking'));
   const f=$('studyForm');
   function values(){
