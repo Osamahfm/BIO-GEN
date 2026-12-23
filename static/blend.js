@@ -88,8 +88,8 @@ function renderBatch() {
   const initialDraft=JSON.stringify([...new FormData(form)]);
   if(b?.optimization)form.dataset.optimal=JSON.stringify(b.ingredients.map(i=>i.share));
   $('restoreBatch').onclick=()=>{renderBatch();$('pickDisease').focus()};
-  let previewTimer, generation=0;
-  function preview(){
+  let previewTimer, previewRequest;
+  function preview(updateRanking=true){
     const data=new FormData(form), weights=data.getAll('share').map(Number);
     const total=weights.reduce((a,b)=>a+b,0), units=Number(data.get('units')), loss=Number(data.get('loss'));
     const valid=Math.abs(total-100)<=1e-6 && form.checkValidity();
@@ -104,12 +104,17 @@ function renderBatch() {
     const selected=c.diseases.find(d=>d.id===data.get('disease_id'));
     $('anatomyHint').textContent=selected?'Disease context: '+(selected.site_label||selected.sites.join(', ')||'Unmapped')+' · '+(selected.site_basis||'')+'. Researcher hypothesis is separate.':'';
     const output=$('blendRanking');
-    const id=++generation;
     clearTimeout(previewTimer);
-    output.textContent=valid?'Updating research priorities…':'Enter positive shares totaling 100% to preview the ranking.';
-    if(valid)previewTimer=setTimeout(()=>{
-      if(output.isConnected && generation===id)showPriorities(output,weights,()=>generation===id);
-    },180);
+    previewRequest?.abort();
+    if(!valid){
+      output.textContent='Enter positive shares totaling 100% to preview the ranking.';
+    }else if(updateRanking){
+      output.textContent='Updating research priorities…';
+      const request=previewRequest=new AbortController();
+      previewTimer=setTimeout(()=>{
+        if(output.isConnected)showPriorities(output,weights,request.signal);
+      },180);
+    }
     const changed=!b ? JSON.stringify([...data])!==initialDraft : optimized!==Boolean(b.optimization)||weights.some((w,i)=>w!==b.ingredients[i].share)||units!==b.units||loss!==b.loss||
         data.get('form')!==b.form||data.get('site')!==b.site||data.get('disease_id')!==b.disease_id;
     form.dataset.dirty=changed?'yes':'no';
@@ -128,9 +133,10 @@ function renderBatch() {
   preview();
   form.onsubmit=e=>{
     e.preventDefault();
-    const batch=preview();
+    if(form.dataset.running)return;
+    const batch=preview(false);
     const full=e.submitter?.id==='throughReport';
-    if(form.dataset.running||$('saveOnly').disabled)return;
+    if($('saveOnly').disabled)return;
     busy(async()=>{
       form.dataset.running='yes';
       const progress=$('runState');
@@ -151,6 +157,7 @@ function renderBatch() {
         }
       }catch(err){
         progress.textContent=err.message;
+        if(form.isConnected)preview();
         throw err;
       }finally{
         delete form.dataset.running;
@@ -161,18 +168,18 @@ function renderBatch() {
   };
 }
 
-function loadAssociationRanks(weights=null){
+function loadAssociationRanks(weights=null,signal){
   const {id,revision}=current;
   return api(`/api/cases/${id}/ranking-preview`,{
-    method:'POST',headers:{'Content-Type':'application/json'},
+    method:'POST',signal,headers:{'Content-Type':'application/json'},
     body:JSON.stringify({revision,weights})
   });
 }
 
-async function showPriorities(output,weights=null,latest=()=>true){
+async function showPriorities(output,weights=null,signal){
   try{
-    const rows=await loadAssociationRanks(weights);
-    if(!output.isConnected||!latest())return;
+    const rows=await loadAssociationRanks(weights,signal);
+    if(!output.isConnected||signal?.aborted)return;
     if(!rows.length){
       output.textContent='No shared condition has scores for every ingredient. Check online discovery in Process 6.';
       return;
@@ -189,5 +196,5 @@ async function showPriorities(output,weights=null,latest=()=>true){
       ${rows.length>5?`<details><summary>View remaining ${rows.length-5} conditions</summary>${table(rows.slice(5))}</details>`:''}
       <p class="subtle">The geometric index combines ingredient averages across scored targets, weighted within each ingredient by relative prediction scores. Missing model scores trigger equal weighting. The target range compares weakest and strongest links. It does not measure statistical confidence. Shares change the calculation only. No dose response or clinical benefit is established. Ontology classes and body systems are indirect context, not confirmed sites of action.</p>
       <p class="subtle">¹ Ingredients with retrieved activity records / total ingredients. Unscored or partial matches are excluded.</p></section>`;
-  }catch(error){if(output.isConnected&&latest())output.textContent=error.message}
+  }catch(error){if(output.isConnected&&!signal?.aborted)output.textContent=error.message}
 }
