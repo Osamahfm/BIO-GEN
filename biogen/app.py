@@ -13,10 +13,11 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from typing import Annotated
 
-from . import condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
+from . import anatomy_context, disease_context, studies, combination, condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
 from .settings import DATA, ROOT
 
-app = FastAPI(title='BIO-GEN', description='Processes 1–6 research proof of concept', version='0.1.0')
+app = FastAPI(title='BIO-GEN', description='Processes 1–10 research proof of concept', version='0.1.0')
+app.include_router(studies.router)
 app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 (DATA / 'images').mkdir(exist_ok=True)
 
@@ -187,7 +188,7 @@ def status():
     import importlib.metadata as md
     return {'application': 'BIO-GEN', 'plant_parts':list(part_profiles.PART_TERMS), 'photo_identity':photo_identity.status(), 'condition_screening':condition_screening.status(), 'vision': vision.status(), 'model': profiling.model_status(), 'species_models':part_species.status(), 'plants': len(profiling.knowledge().plants),
             'components': {x: md.version(x) for x in ['plantcv', 'rdkit', 'fastapi']},
-            'scope': 'Processes 1–6', 'case_count': len(store.list_cases()), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
+            'scope': 'Processes 1–10', 'case_count': store.case_count(), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
 
 
 @app.get('/api/plants')
@@ -212,8 +213,7 @@ def plant_part_references(scientific_name: str = '', plant_part: str = 'leaves',
 
 @app.get('/api/cases')
 def cases():
-    return [{'id': c['id'], 'revision': c['revision'], 'stage': c['stage'], 'profile': c['profile'],
-             'updated_at': c['updated_at']} for c in store.list_cases()]
+    return store.case_summaries()
 
 
 @app.post('/api/cases')
@@ -223,7 +223,10 @@ def create_case(title: str = Form('New research case')):
 
 @app.get('/api/cases/{case_id}')
 def get_case(case_id: str):
-    return store.get(case_id)
+    case = store.get(case_id)
+    for row in (case.get('combination') or {}).get('diseases', []):
+        anatomy_context.enrich(row)
+    return case
 
 
 @app.patch('/api/cases/{case_id}')
@@ -615,7 +618,7 @@ def predict_molecular(case_id: str, body: MolecularRequest):
     case = store.get(case_id)
     if case['revision'] != body.revision:
         raise HTTPException(409, 'This case changed in another window. Reload before saving.')
-    if case['stage'] not in {'C4', 'C5', 'C6'}:
+    if case['stage'] not in {'C4', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'}:
         raise HTTPException(422, 'Complete a Process 4 production run before starting Process 5.')
     compounds = (case.get('discovery') or {}).get('compounds', [])
     if body.compound_index >= len(compounds) or not compounds[body.compound_index].get('smiles'):
@@ -881,7 +884,15 @@ def report(case_id: str):
     facts = ''.join(f'<tr><th>{e(label)}</th><td>{e(p.get(key))}</td></tr>' for label, key in [
         ('Scientific name', 'scientific_name'), ('Plant label', 'plant_label'), ('Identity resolution', 'identity_resolution'), ('Plant part', 'plant_part'), ('Target human disease / indication', 'target_disease'),
         ('Researcher', 'researcher'), ('Identity basis', 'identity_basis'), ('Collection notes', 'collection_notes')] if key != 'identity_basis' or p.get(key))
-    parts = [f'<h2>01 · Plant & disease profiling</h2><table>{facts}</table>']
+    parts = []
+    if c.get('batch'):
+        parts.append(studies.formulation_report(c['batch']))
+        if c.get('combination') and c.get('readiness'):
+            parts.append(studies.decision_summary(c))
+    if c.get('combination'):
+        parts.append(disease_context.ranking_report(c))
+        parts.append('<p><a href="#disease-evidence">Review ingredient paths, sources and missing evidence ↓</a></p>')
+    parts.append(f'<h2>01 · Plant & disease profiling</h2><table>{facts}</table>')
     if p.get('source_url'):
         parts.append(f'<p>Identity reference: {source(p["source_url"])}</p>')
     identity_result=c.get('prediction') or c.get('identity_review') or {}
@@ -1063,17 +1074,31 @@ def report(case_id: str):
         parts.extend(f'<p>{e(note)}</p>' for note in comparison['assumptions'])
         if fresh and (selection := c.get('candidate_selection')):
             parts.append(f'<p>Selected candidate: {e(selection["compound"]["name"])} · {e(selection["reason"])}</p>')
+    if combo := c.get('combination'):
+        parts.append('<h2>06 · Combination evidence</h2>')
+        parts.append('<p>' + e(' + '.join(c['admet_runs'][k]['compound']['name'] for k in combo['keys'])) + '</p>')
+        for key, stat in combo['stats'].items():
+            parts.append(f'<p>{e(key)} · {stat["flagged"]} flagged / {stat["available"]} available</p>')
+        parts.append('<section id="disease-evidence">'+disease_context.report(c)+'</section>')
+        parts.append('<p>Individual signals only. Mixture safety, synergy and efficacy unknown.</p>')
+    if batch := c.get('batch'):
+        parts.append(f'<h2>07 · {e(batch["form"])} scenario</h2><p>{e(batch["indication"] or "Exploratory")} · '
+                     f'Researcher site: {e(batch["site"] or "Unassigned")} · {batch["units"]} abstract units, '
+                     f'{batch["loss"]}% uniform loss, {batch["retained"]} retained</p>')
+        for item in batch['ingredients']:
+            parts.append(f'<p>{e(item["name"])} · {item["share"]}% · {item["retained"]} retained</p>')
     if handoff := c.get('formulation_input'):
-        parts.append(f'<h2>07 · Formulation intake</h2><p>{e(handoff["compound"]["name"])} · '
+        parts.append(f'<h2>Formulation intake · single compound</h2><p>{e(handoff["compound"]["name"])} · '
                      f'Process 6 input revision {e(handoff["input_revision"])}</p>')
         for row in handoff['estimates']:
             value = f'{row["value"]} {row["units"] or ""}'.strip() if row['status'] == 'modeled' else 'Unavailable'
             parts.append(f'<p>{e(row["name"])} · {e(value)} · {source(row["dataset_url"])}</p>')
+    parts.extend(studies.report(c))
     if not c['reviews']:
         parts.append('<p>No review has been recorded. No expert validation is implied.</p>')
     parts.append('<h2>Case history</h2><ol>'+''.join('<li>'+e(ev['action'])+' · '+e(ev['at'])+'</li>' for ev in c['events'])+'</ol>')
     parts.insert(0, f'<p><a href="/api/cases/{c["id"]}/export.json">Download full case and history (JSON)</a> · <a href="/api/cases/{c["id"]}/compounds.csv">Download compound results (CSV)</a></p>')
-    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–6 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
+    return '<!doctype html><html><head><meta charset="utf-8"><title>BIO-GEN research report</title><style>.decision{padding:10px 22px;background:#edf6f1;border-left:5px solid #1b735a;border-radius:8px}.decision h2{margin-top:10px}body{font:14px system-ui;max-width:950px;margin:45px auto;padding:0 20px;color:#143f36;line-height:1.6}h1{font:38px Georgia}h2{margin-top:35px;border-bottom:1px solid #dde7da;padding-bottom:10px}h3{margin-bottom:5px}table{border-collapse:collapse;width:100%}td,th{padding:10px;border-bottom:1px solid #e4eadf;text-align:left}th{color:#587351;background:#f5f8f1}a{color:#347252;overflow-wrap:anywhere;font-size:12px}.notice{padding:13px;background:#fcf6e8}button{padding:10px}@media print{button{display:none}body{margin:15px;max-width:none}tr{break-inside:avoid}h2{break-after:avoid}}</style></head><body><button onclick="print()">Print / save as PDF</button><h1>BIO-GEN research case</h1><p>'+e(p.get('title'))+' · '+e(c['stage'])+' · revision '+e(c['revision'])+'<br>Case '+e(c['id'])+'</p><p class="notice">Processes 1–10 research proof of concept. Literature-reported compounds are not confirmed in this specimen. Visual measurements do not establish disease, purity, efficacy, or safety.</p>'+''.join(parts)+'</body></html>'
 
 
 from .compound3d import conformer
@@ -1089,3 +1114,121 @@ def structure_3d(case_id: str, index: int, revision: int):
     if not block:
         raise HTTPException(422, 'No 3D model available for this structure. Use the 2D diagram.')
     return {'mol': block}
+
+
+class CombinationRequest(Revision):
+    keys: list[str]
+    search: bool = False
+
+
+@app.post('/api/cases/{case_id}/combination')
+def save_combination(case_id: str, body: CombinationRequest):
+    case, _ = molecular_case(case_id, body.revision)
+    try:
+        result = combination.summarize(case, body.keys, molecular_evidence.associated_diseases if body.search else None,
+                                       molecular_evidence.checked_activity if body.search else None)
+        if body.search and result['unavailable'] and not result['diseases']:
+            raise ValueError('No usable associations returned after lookup failures. Previous case preserved. Retry later.')
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return store.update(case_id, body.revision, dict(combination=result, batch=None, stage='C6'),
+                        'Combination screened · ' + str(len(body.keys)) + ' compounds')
+
+
+class BatchRequest(Revision):
+    optimized: bool = False
+    weights: list[float]
+    units: int
+    loss: float
+    form: str
+    disease_id: str = ''
+    site: str = Field(default='', max_length=120)
+
+
+@app.post('/api/cases/{case_id}/batch')
+def save_batch(case_id: str, body: BatchRequest):
+    case, _ = molecular_case(case_id, body.revision)
+    try:
+        result = combination.simulate(case, body.weights, body.loss, body.units, body.form, body.disease_id, body.site)
+        result['revision'] = body.revision + 1
+        if body.disease_id:
+            disease = next(d for d in case['combination']['diseases'] if d['id'] == body.disease_id)
+            result['anatomy'] = anatomy_context.resolve(disease)
+        if body.optimized:
+            from .blend_search import optimize
+            search = optimize(case, body.disease_id, body.weights)
+            if search['balanced']['weights'] != body.weights:
+                raise ValueError('The selected split changed. Reapply the balanced shares or save manual shares.')
+            result['optimization'] = dict(method='NSGA-II', seed=search['seed'],
+                                          generations=search['generations'], population=search['population'],
+                                          index=search['balanced']['score'], verification=search['verification'],
+                                          targets=search['targets'], scores=search['scores'],
+                                          harmonic=search['balanced'].get('harmonic'), version=2)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return store.update(case_id, body.revision, dict(batch=result, stage='C7'), 'C7 batch scenario saved')
+
+
+class RankingRequest(Revision):
+    weights: list[float] | None = None
+
+
+@app.post('/api/cases/{case_id}/ranking-preview')
+def ranking_preview(case_id: str, body: RankingRequest):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'Case changed. Reopen it before comparing shares.')
+    if not case.get('combination'):
+        raise HTTPException(422, 'Save a C6 combination before comparing shares.')
+    try:
+        return disease_context.preview(case, body.weights)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+class BlendSearchRequest(Revision):
+    disease_id: str = Field(min_length=1,max_length=160)
+    weights: list[float] = Field(min_length=2,max_length=100)
+
+
+@app.post('/api/cases/{case_id}/blend-search')
+def search_blend(case_id: str, body: BlendSearchRequest):
+    from .blend_search import optimize
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'Case changed. Reopen it before optimizing.')
+    try:
+        return optimize(case, body.disease_id, body.weights)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+class AssociationSearchRequest(RankingRequest):
+    disease_ids: list[str] = Field(min_length=1, max_length=5)
+
+
+@app.post('/api/cases/{case_id}/association-search')
+def compare_associations(case_id: str, body: AssociationSearchRequest):
+    from .blend_search import compare
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'Case changed. Reopen the case for updated scores.')
+    try:
+        return compare(case, body.disease_ids, body.weights)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post('/api/cases/{case_id}/batch-through-report')
+def run_batch_through_report(case_id: str, body: BatchRequest):
+    # Use the same validated transitions as the individual process forms.
+    with store.atomic_run():
+        batch = save_batch(case_id, body)
+        control = 30.8 if body.disease_id == studies.FIBROMYALGIA else 30
+        study = studies.nonclinical(case_id, studies.Study(
+            revision=batch['revision'], seed=42, signals=[0.] * len(batch['batch']['ingredients']),
+            noise=5, interaction=2, replicates=20))
+        trial = studies.trial(case_id, studies.Trial(
+            revision=study['revision'], seed=42, event=5, dropout=10, control=control, response=control,
+            threshold=5, n1=20, n2=60, n3=200, monthly=40, cost=100, budget=70000, design='Base'))
+        return studies.readiness(case_id, studies.Audit(
+            revision=trial['revision'], observed=0, events=0, trigger=5, note=''))

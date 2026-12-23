@@ -42,12 +42,18 @@ def endpoint_metadata():
         return {row['id']: row for row in csv.DictReader(data) if row['category'] != 'Physicochemical'}
 
 
+@lru_cache(maxsize=32)
+def _prediction_batch(engine, structures):
+    # Cache just the raw, structure-dependent model output, never case evidence.
+    return engine.predict(list(structures)).to_dict(orient='index')
+
+
 def assess_many(case, candidates):
     smiles = [candidate['compound']['smiles'] for candidate in candidates]
     if not smiles or any(not Chem.MolFromSmiles(item) for item in smiles):
         raise ValueError('Choose shortlisted compounds with valid molecular structures.')
     with INFERENCE_LOCK:
-        predictions = model().predict(smiles).to_dict(orient='index')
+        predictions = _prediction_batch(model(), tuple(sorted(set(smiles))))
     return {key: assessment(case, candidate, predictions[key])
             for key, candidate in zip(smiles, candidates, strict=True)}
 

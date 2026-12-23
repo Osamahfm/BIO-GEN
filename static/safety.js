@@ -73,6 +73,7 @@ function renderSafety() {
     </form><div id="screeningSummary"></div>${safetyNavigation()}
     <div data-safety-page="compare">${admetComparison(shortlist,runs)}
     <details class="advanced-comparison"><summary>Compare target activity, production and safety across Processes 4–6</summary><div id="candidateEngine"></div></details></div>
+    <div data-safety-page="compare" id="blend"></div>
     <div id="admetOutput"></div>
     <div data-safety-page="handoff">${formulationIntake(current.formulation_input)}</div>` : `<div class="notice"><strong>No shortlisted compounds yet.</strong> In Process 5, select a target and save the compound to the Process 6 shortlist.</div>
       <button type="button" class="button outline" id="backToMolecular">Go to Process 5 →</button>`}</div>`;
@@ -141,6 +142,7 @@ function renderSafety() {
   const advanced=panel.querySelector('.advanced-comparison');
   advanced.open=comparisonOpen;
   advanced.ontoggle=()=>{if(advanced.isConnected)comparisonOpen=advanced.open};
+  renderBlend([...runs.values()]);
   bindCandidateEngine();
   const buttons = [...form.querySelectorAll('button')];
   function run(action, data, button) {

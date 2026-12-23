@@ -32,6 +32,19 @@ for name,indices in [('train',train),('validation',val),('test',test)]:
  assert len(set(y[indices]))==5,(name,collections.Counter(y[indices]));print(name,len(indices),'groups',len(set(groups[indices])),flush=True)
  for i in indices:manifest[i].update(split=name,group=int(groups[i]))
 assert not set(groups[train])&set(groups[val]) and not set(groups[train])&set(groups[test]) and not set(groups[val])&set(groups[test])
+# Restore the original evaluation partitions without fitting or replacing the model.
+import sys
+if '--splits-only' in sys.argv:
+ report=json.loads((OUT/'evaluation.json').read_text())
+ counts=collections.Counter(row['split'] for row in manifest)
+ if dict(counts)!=report['split_counts']:
+  raise ValueError(f"Partition sizes differ from the saved model: {counts}")
+ if len(set(groups))!=report['groups'] or hashlib.sha256(source.read_bytes()).hexdigest()!=report['sha256']['dataset']:
+  raise ValueError('Turmeric dataset or perceptual groups differ from the saved model.')
+ (DATA/'turmeric-splits.json').write_text(json.dumps(manifest,indent=2))
+ print('Verified split counts against the saved evaluation. Model unchanged.')
+ raise SystemExit(0)
+
 backbone=models.resnet18(weights=None);state=torch.load(ROOT/'models/plant_model.pt',map_location='cpu',weights_only=False)['state_dict'];backbone.fc=torch.nn.Identity();backbone.load_state_dict({k:v for k,v in state.items() if not k.startswith('fc.')},strict=True);backbone.eval()
 preprocess=transforms.Compose([transforms.Resize(256),transforms.CenterCrop(224),transforms.ToTensor(),transforms.Normalize([.485,.456,.406],[.229,.224,.225])])
 features=[]

@@ -65,7 +65,8 @@
   .production-decision { grid-template-columns: minmax(0,1fr); }
 }
 
-@media (min-width: 1250px) { .steps { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media (min-width: 1250px) { .steps { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (min-width: 1840px) { .steps { grid-template-columns: repeat(7,minmax(0,1fr)); } }
 @media (min-width: 721px) and (max-width: 1249px) { .steps { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 .admet-signal-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .65rem; margin-block: 1rem; }
 .admet-signal { padding: .85rem; border: 1px solid #d7e4d9; border-radius: 9px; background: #f3f8f4; }

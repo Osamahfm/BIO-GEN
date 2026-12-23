@@ -1,0 +1,1409 @@
+{
+  "ancestors": {
+    "EFO_0000266": [
+      "Abnormality of the cardiovascular system",
+      "aortic disorder",
+      "aortic valve disorder",
+      "cardiac ventricle disorder",
+      "cardiovascular disorder",
+      "heart disorder",
+      "vascular disorder"
+    ],
+    "EFO_0000556": [
+      "Abnormality of the cardiovascular system"
+    ],
+    "EFO_0004149": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "EFO_0004888": [
+      "Abnormality of the digestive system"
+    ],
+    "EFO_0006834": [
+      "Abnormality of the cardiovascular system"
+    ],
+    "EFO_0006911": [
+      "Abnormality of the digestive system"
+    ],
+    "EFO_0008526": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "EFO_0008618": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "EFO_0009060": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "cerebellar disorder",
+      "nervous system disorder"
+    ],
+    "EFO_0009162": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "EFO_0009523": [
+      "Abnormality of the digestive system",
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "EFO_0009963": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "EFO_0010688": [
+      "gastrointestinal disease",
+      "mouth disorder"
+    ],
+    "EFO_0020000": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "EFO_0022495": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "EFO_0803361": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "EFO_1000643": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "EFO_1000869": [
+      "urinary bladder disorder",
+      "urinary system disorder"
+    ],
+    "EFO_1002005": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "musculoskeletal system disorder",
+      "skeletal system disorder",
+      "vertebral column disorder"
+    ],
+    "HP_0000020": [
+      "Abnormality of the bladder",
+      "Abnormality of the urinary system"
+    ],
+    "HP_0000103": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system"
+    ],
+    "HP_0000360": [
+      "Abnormality of the ear"
+    ],
+    "HP_0000708": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0000738": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0000989": [
+      "Abnormality of the integument",
+      "Abnormality of the skin"
+    ],
+    "HP_0001249": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0001250": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0001263": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0001298": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0001337": [
+      "Abnormality of the nervous system",
+      "nervous system disorder"
+    ],
+    "HP_0001395": [
+      "Abnormality of the abdominal organs",
+      "Abnormality of the digestive system",
+      "Abnormality of the liver"
+    ],
+    "HP_0001662": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "heart disorder"
+    ],
+    "HP_0002013": [
+      "Abnormality of the digestive system"
+    ],
+    "HP_0002017": [
+      "Abnormality of the digestive system"
+    ],
+    "HP_0002018": [
+      "Abnormality of the digestive system"
+    ],
+    "HP_0002035": [
+      "Abnormality of the digestive system",
+      "Abnormality of the gastrointestinal tract"
+    ],
+    "HP_0002039": [
+      "Abnormality of the digestive system"
+    ],
+    "HP_0002069": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002121": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002197": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002239": [
+      "Abnormality of the cardiovascular system",
+      "Abnormality of the digestive system",
+      "Abnormality of the gastrointestinal tract"
+    ],
+    "HP_0002307": [
+      "Abnormality of the face",
+      "Abnormality of the head",
+      "Abnormality of the mouth"
+    ],
+    "HP_0002315": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002321": [
+      "Abnormality of the ear"
+    ],
+    "HP_0002360": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002376": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002384": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0002590": [
+      "Abnormality of the digestive system",
+      "Abnormality of the gastrointestinal tract"
+    ],
+    "HP_0003419": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "Abnormality of the vertebral column"
+    ],
+    "HP_0007359": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0011105": [
+      "Abnormality of the cardiovascular system"
+    ],
+    "HP_0030955": [
+      "Abnormality of the nervous system"
+    ],
+    "HP_0100806": [
+      "Abnormality of the immune system"
+    ],
+    "MONDO_0000257": [
+      "Abnormality of the digestive system",
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0000494": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0000568": [
+      "Abnormality of the immune system",
+      "central nervous system disorder",
+      "immune system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0001056": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "stomach disorder"
+    ],
+    "MONDO_0001106": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0001134": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0001247": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0001330": [
+      "eye disorder"
+    ],
+    "MONDO_0001583": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0001627": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0001673": [
+      "Abnormality of the digestive system",
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0001798": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "musculoskeletal system disorder",
+      "skeletal system disorder"
+    ],
+    "MONDO_0001942": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0002009": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0002050": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0002268": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "stomach disorder"
+    ],
+    "MONDO_0002269": [
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0002492": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0002691": [
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "liver disorder"
+    ],
+    "MONDO_0002714": [
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0003394": [
+      "gastrointestinal disease",
+      "mouth disorder",
+      "musculoskeletal system disorder",
+      "skeletal system disorder",
+      "tooth disorder"
+    ],
+    "MONDO_0003582": [
+      "breast disorder",
+      "endocrine system disorder",
+      "female reproductive system disorder",
+      "ovarian disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0004114": [
+      "endocrine system disorder",
+      "urinary bladder disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0004565": [
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0004781": [
+      "cardiovascular disorder",
+      "heart disorder",
+      "myocardial disorder"
+    ],
+    "MONDO_0004958": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "mouth disorder"
+    ],
+    "MONDO_0004975": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0004979": [
+      "Abnormality of the immune system",
+      "Abnormality of the respiratory system",
+      "bronchial disorder",
+      "lower respiratory tract disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder"
+    ],
+    "MONDO_0004981": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "heart disorder"
+    ],
+    "MONDO_0004985": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0004989": [
+      "breast disorder"
+    ],
+    "MONDO_0005002": [
+      "lower respiratory tract disorder",
+      "lung disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder",
+      "upper respiratory tract disorder"
+    ],
+    "MONDO_0005003": [
+      "Abnormality of the abdominal organs",
+      "Abnormality of the digestive system",
+      "Abnormality of the immune system",
+      "Abnormality of the pancreas",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0005009": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "heart disorder"
+    ],
+    "MONDO_0005015": [
+      "Abnormality of the endocrine system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0005016": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0005023": [
+      "breast disorder"
+    ],
+    "MONDO_0005027": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005044": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005045": [
+      "cardiovascular disorder",
+      "heart disorder",
+      "muscle tissue disorder",
+      "musculoskeletal system disorder"
+    ],
+    "MONDO_0005052": [
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0005068": [
+      "cardiovascular disorder",
+      "heart disorder",
+      "myocardial disorder"
+    ],
+    "MONDO_0005075": [
+      "endocrine system disorder",
+      "thyroid gland disorder"
+    ],
+    "MONDO_0005086": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0005090": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005098": [
+      "Abnormality of the cardiovascular system",
+      "Abnormality of the nervous system",
+      "Abnormality of the vasculature",
+      "brain disorder",
+      "cardiovascular disorder",
+      "central nervous system disorder",
+      "nervous system disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005099": [
+      "Abnormality of the cardiovascular system",
+      "Abnormality of the nervous system",
+      "Abnormality of the vasculature",
+      "brain disorder",
+      "cardiovascular disorder",
+      "central nervous system disorder",
+      "nervous system disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005101": [
+      "colonic disorder",
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "immune system disorder"
+    ],
+    "MONDO_0005131": [
+      "cervix disorder",
+      "female reproductive system disorder",
+      "reproductive system disorder",
+      "uterine disorder"
+    ],
+    "MONDO_0005140": [
+      "endocrine system disorder",
+      "female reproductive system disorder",
+      "ovarian disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0005146": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005147": [
+      "Abnormality of the endocrine system",
+      "Abnormality of the immune system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "immune system disorder",
+      "pancreas disorder"
+    ],
+    "MONDO_0005148": [
+      "Abnormality of the endocrine system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0005149": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005154": [
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0005159": [
+      "male reproductive system disorder",
+      "prostate disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0005178": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "bone disorder",
+      "musculoskeletal system disorder",
+      "skeletal system disorder"
+    ],
+    "MONDO_0005180": [
+      "Abnormality of the nervous system",
+      "basal ganglia disorder",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005233": [
+      "Abnormality of the respiratory system",
+      "lower respiratory tract disorder",
+      "lung disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder"
+    ],
+    "MONDO_0005252": [
+      "cardiovascular disorder",
+      "heart disorder"
+    ],
+    "MONDO_0005260": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005267": [
+      "cardiovascular disorder"
+    ],
+    "MONDO_0005277": [
+      "brain disorder",
+      "cardiovascular disorder",
+      "central nervous system disorder",
+      "nervous system disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005280": [
+      "male reproductive system disorder",
+      "prostate disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0005300": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0005341": [
+      "skin disorder"
+    ],
+    "MONDO_0005342": [
+      "Abnormality of the immune system",
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0005362": [
+      "Abnormality of the genital system",
+      "male reproductive system disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0005371": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005383": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005384": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005386": [
+      "cardiovascular disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005391": [
+      "nervous system disorder"
+    ],
+    "MONDO_0005393": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "bone disorder",
+      "musculoskeletal system disorder",
+      "skeletal system disorder"
+    ],
+    "MONDO_0005395": [
+      "Abnormality of the nervous system",
+      "nervous system disorder"
+    ],
+    "MONDO_0005401": [
+      "colonic disorder",
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0005406": [
+      "Abnormality of the endocrine system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0005411": [
+      "digestive system disorder",
+      "gallbladder disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0005416": [
+      "Abnormality of the musculoskeletal system",
+      "Abnormality of the skeletal system",
+      "bone disorder",
+      "musculoskeletal system disorder",
+      "skeletal system disorder"
+    ],
+    "MONDO_0005451": [
+      "endocrine system disorder"
+    ],
+    "MONDO_0005453": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "heart disorder"
+    ],
+    "MONDO_0005468": [
+      "Abnormality of the cardiovascular system",
+      "cardiovascular disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005485": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005487": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005491": [
+      "cardiovascular disorder",
+      "heart disorder",
+      "muscle tissue disorder",
+      "musculoskeletal system disorder"
+    ],
+    "MONDO_0005546": [
+      "nervous system disorder"
+    ],
+    "MONDO_0005559": [
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005575": [
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0005579": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005580": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "upper digestive tract disorder"
+    ],
+    "MONDO_0005618": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0005648": [
+      "Abnormality of the cardiovascular system",
+      "aortic disorder",
+      "aortic valve disorder",
+      "cardiac ventricle disorder",
+      "cardiovascular disorder",
+      "heart disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0005728": [
+      "muscle tissue disorder",
+      "musculoskeletal system disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder",
+      "skeletal muscle disorder"
+    ],
+    "MONDO_0005836": [
+      "male reproductive system disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0005918": [
+      "female reproductive system disorder",
+      "placenta disorder",
+      "reproductive system disorder",
+      "uterine disorder"
+    ],
+    "MONDO_0006256": [
+      "breast disorder"
+    ],
+    "MONDO_0006373": [
+      "bone disorder",
+      "brain disorder",
+      "central nervous system disorder",
+      "endocrine system disorder",
+      "musculoskeletal system disorder",
+      "nervous system disorder",
+      "pituitary gland disorder",
+      "reproductive system disorder",
+      "skeletal system disorder",
+      "skull disorder",
+      "thalamic disorder"
+    ],
+    "MONDO_0006598": [
+      "Abnormality of the immune system",
+      "Abnormality of the integument",
+      "Abnormality of the skin",
+      "skin disorder"
+    ],
+    "MONDO_0006624": [
+      "Abnormality of the bladder",
+      "Abnormality of the urinary system",
+      "urinary bladder disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0006626": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0006687": [
+      "gastrointestinal disease",
+      "mouth disorder"
+    ],
+    "MONDO_0006769": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "stomach disorder"
+    ],
+    "MONDO_0006952": [
+      "Abnormality of the eye",
+      "cardiovascular disorder",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0007027": [
+      "Abnormality of the abdominal organs",
+      "Abnormality of the digestive system",
+      "Abnormality of the liver",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "liver disorder"
+    ],
+    "MONDO_0007028": [
+      "muscle tissue disorder",
+      "musculoskeletal system disorder",
+      "skeletal muscle disorder"
+    ],
+    "MONDO_0007119": [
+      "Abnormality of the eye",
+      "eye disorder"
+    ],
+    "MONDO_0007186": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "stomach disorder",
+      "upper digestive tract disorder"
+    ],
+    "MONDO_0007191": [
+      "cardiovascular disorder",
+      "skin disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0007254": [
+      "breast disorder"
+    ],
+    "MONDO_0007256": [
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "liver disorder"
+    ],
+    "MONDO_0007275": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0007295": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0007380": [
+      "eye disorder"
+    ],
+    "MONDO_0007471": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0007576": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "upper digestive tract disorder"
+    ],
+    "MONDO_0007640": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0007669": [
+      "Abnormality of the endocrine system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0007740": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0007743": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0007763": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0008114": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0008170": [
+      "endocrine system disorder",
+      "female reproductive system disorder",
+      "ovarian disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0008210": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0008315": [
+      "male reproductive system disorder",
+      "prostate disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0008433": [
+      "Abnormality of the respiratory system",
+      "endocrine system disorder",
+      "lower respiratory tract disorder",
+      "lung disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder"
+    ],
+    "MONDO_0008865": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0008903": [
+      "Abnormality of the respiratory system",
+      "lower respiratory tract disorder",
+      "lung disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder"
+    ],
+    "MONDO_0008982": [
+      "cardiovascular disorder",
+      "eye disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0009509": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0009549": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0009688": [
+      "Abnormality of the immune system",
+      "immune system disorder",
+      "nervous system disorder",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0009698": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0010225": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0010481": [
+      "Abnormality of the immune system",
+      "Abnormality of the integument",
+      "Abnormality of the skin",
+      "cardiovascular disorder",
+      "skin disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0010557": [
+      "Abnormality of the eye",
+      "cardiovascular disorder",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0010588": [
+      "Abnormality of the eye",
+      "cardiovascular disorder",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0010826": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0011122": [
+      "endocrine system disorder"
+    ],
+    "MONDO_0011456": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0011579": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0011599": [
+      "Abnormality of the eye",
+      "Abnormality of the immune system",
+      "eye disorder"
+    ],
+    "MONDO_0011786": [
+      "immune system disorder",
+      "nasal cavity disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder",
+      "upper respiratory tract disorder"
+    ],
+    "MONDO_0011838": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0011918": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0011987": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0012056": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0012345": [
+      "skin disorder"
+    ],
+    "MONDO_0012802": [
+      "eye disorder"
+    ],
+    "MONDO_0012819": [
+      "Abnormality of the endocrine system",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0013446": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0013600": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0013766": [
+      "Abnormality of the immune system",
+      "Abnormality of the integument",
+      "Abnormality of the skin",
+      "immune system disorder",
+      "skin disorder"
+    ],
+    "MONDO_0013928": [
+      "Abnormality of the nervous system",
+      "nervous system disorder"
+    ],
+    "MONDO_0014633": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0015193": [
+      "skin disorder"
+    ],
+    "MONDO_0015195": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0015346": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0015459": [
+      "digestive system disorder",
+      "gastrointestinal disease",
+      "respiratory or thoracic disease",
+      "respiratory system disorder",
+      "upper respiratory tract disorder"
+    ],
+    "MONDO_0015609": [
+      "nervous system disorder"
+    ],
+    "MONDO_0015612": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0015626": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0015643": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0015796": [
+      "lower respiratory tract disorder",
+      "lung disorder",
+      "respiratory or thoracic disease",
+      "respiratory system disorder"
+    ],
+    "MONDO_0015993": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0016529": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0016532": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0017258": [
+      "Abnormality of the eye",
+      "Abnormality of the immune system",
+      "eye disorder"
+    ],
+    "MONDO_0017276": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0017329": [
+      "kidney disorder",
+      "urinary bladder disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0017885": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0018177": [
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0018492": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0018614": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0018852": [
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0018876": [
+      "immune system disorder"
+    ],
+    "MONDO_0018877": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0018905": [
+      "immune system disorder"
+    ],
+    "MONDO_0018949": [
+      "Abnormality of the musculature",
+      "Abnormality of the musculoskeletal system",
+      "muscle tissue disorder",
+      "musculoskeletal system disorder",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "skeletal muscle disorder"
+    ],
+    "MONDO_0018993": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0018998": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0019005": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0019006": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0019068": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0019087": [
+      "bile duct disorder",
+      "biliary tract disorder",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "liver disorder"
+    ],
+    "MONDO_0019101": [
+      "Abnormality of the eye",
+      "cardiovascular disorder",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0019115": [
+      "endocrine system disorder"
+    ],
+    "MONDO_0019172": [
+      "Abnormality of the eye",
+      "eye disorder"
+    ],
+    "MONDO_0019200": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0019353": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0019448": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0019516": [
+      "Abnormality of the eye",
+      "cardiovascular disorder",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0019638": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0019640": [
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0019783": [
+      "eye disorder"
+    ],
+    "MONDO_0020367": [
+      "eye disorder"
+    ],
+    "MONDO_0021040": [
+      "Abnormality of the abdominal organs",
+      "Abnormality of the digestive system",
+      "Abnormality of the pancreas",
+      "digestive system disorder",
+      "endocrine system disorder",
+      "gastrointestinal disease",
+      "pancreas disorder"
+    ],
+    "MONDO_0021042": [
+      "nervous system disorder"
+    ],
+    "MONDO_0021063": [
+      "colonic disorder",
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0021068": [
+      "endocrine system disorder",
+      "female reproductive system disorder",
+      "ovarian disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0021163": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0021667": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0022103": [
+      "male reproductive system disorder",
+      "prostate disorder",
+      "reproductive system disorder"
+    ],
+    "MONDO_0024331": [
+      "digestive system disorder",
+      "gastrointestinal disease"
+    ],
+    "MONDO_0024644": [
+      "cardiovascular disorder",
+      "heart disorder",
+      "myocardial disorder",
+      "vascular disorder"
+    ],
+    "MONDO_0030440": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0030921": [
+      "nervous system disorder"
+    ],
+    "MONDO_0041052": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0043797": [
+      "central nervous system disorder",
+      "musculoskeletal system disorder",
+      "nervous system disorder",
+      "skeletal system disorder",
+      "spinal cord disorder",
+      "vertebral column disorder"
+    ],
+    "MONDO_0044657": [
+      "Abnormality of the nervous system",
+      "nervous system disorder",
+      "neuromuscular disease",
+      "peripheral nervous system disorder"
+    ],
+    "MONDO_0045057": [
+      "Abnormality of the nervous system",
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0100062": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "MONDO_0100081": [
+      "nervous system disorder"
+    ],
+    "MONDO_0100288": [
+      "Abnormality of the eye",
+      "eye disorder",
+      "nervous system disorder",
+      "retinal disorder"
+    ],
+    "MONDO_0100313": [
+      "Abnormality of the kidney",
+      "Abnormality of the urinary system",
+      "kidney disorder",
+      "urinary system disorder"
+    ],
+    "MONDO_0100516": [
+      "nervous system disorder"
+    ],
+    "MONDO_0800501": [
+      "brain disorder",
+      "central nervous system disorder",
+      "nervous system disorder"
+    ],
+    "Orphanet_1331": [
+      "male reproductive system disorder",
+      "prostate disorder",
+      "reproductive system disorder",
+      "urinary system disorder"
+    ],
+    "Orphanet_99001": [
+      "eye disorder"
+    ]
+  },
+  "field": "Disease.resolvedAncestors",
+  "retrieved": "2026-12-22",
+  "source": "https://api.platform.opentargets.org/api/v4/graphql"
+}

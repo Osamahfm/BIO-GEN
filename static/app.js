@@ -22,8 +22,9 @@ async function refreshCases() {
  }).join('');
  list.querySelectorAll('[data-case]').forEach(button => {
    button.onclick = () => busy(async () => {
+     if(pendingFormulation())return;
      current = await api('/api/cases/' + button.dataset.case);
-     step = Math.min(6, Number(current.stage.slice(1)) || 1);
+     step = Math.min(10, Number(current.stage.slice(1)) || 1);
      render();
      await refreshCases();
    });
@@ -105,14 +106,40 @@ function summary(){if(!current){$('caseSummary').innerHTML='<p class="subtle">Ev
  let flags=[];if(p.species_confirmed===false)flags.push('Training label saved. Exact species remains unconfirmed; image-quality testing is available and compound discovery is held.');if(!p.confirmed)flags.push('Plant identity needs researcher confirmation.');if(current.prediction?.plant_part==='leaves')flags.push('Verify tentative leaf matches against the specimen or a reliable source.');if(needsPartQualityUpdate(current.quality,p.plant_part))flags.push('Rerun Process 2 for the selected plant part.');else if(current.quality)flags.push(...current.quality.flags.map(f=>f.message));if(current.discovery){flags.push('Compounds are literature reported, not measured in this specimen.');flags.push(...current.discovery.evidence_gaps)}if(current.production || Object.keys(current.production_searches||{}).length)flags.push('Production scenarios use assumed pathway capacities. Experimental validation is needed before recommendations.');
  if(current.molecular_prediction)flags.push('Predicted target activity requires experimental confirmation and separate evidence for the selected indication.');
  if(Object.keys(current.admet_runs||{}).length)flags.push('ADMET predictions are model signals. Safety requires laboratory and clinical evidence.');
+ if(current.nonclinical)flags.push('C8–C10 scenarios are hypothetical. No experimental or clinical evidence is generated.');
+ if(current.readiness)flags.push(current.readiness.status+' · '+current.readiness.gaps.length+' gaps · '+current.readiness.alerts.length+' alerts');
  $('uncertainty').innerHTML=flags.map(f=>`<div class="flag">${esc(f)}</div>`).join('')+(current.reviews||[]).slice(-3).map(r=>`<div class="review-note"><b>${esc(r.reviewer)} · ${esc(r.role)}</b><span class="pill amber">${esc(r.outcome.replaceAll('_',' '))}</span><p>${esc(r.note)}</p>${r.source_url?`<a href="${esc(safeURL(r.source_url))}" target="_blank" rel="noopener">Review evidence ↗</a>`:''}</div>`).join('');
  $('timeline').innerHTML=[...current.events].reverse().slice(0,7).map(e=>`<div class="timeline-item">${esc(e.action)}<small>${date(e.at)}${e.revision!=null?' · revision '+e.revision:''}</small></div>`).join('');}
 function renderCaseHeader(){const p=current?.profile||{};$('caseCrumb').textContent=p.title||'Overview';$('revisionStat').textContent=current?.stage||'C0';$('revisionLabel').textContent=current?'Revision '+current.revision+' · saved locally':'Versioned case record';$('savedStatus').textContent=current?'Saved '+date(current.updated_at):'Create a case to begin';$('exportButton').disabled=!current;$('reviewButton').disabled=!current;}
 function render(){const p=current?.profile||{};renderCaseHeader();
- document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('active',+b.dataset.step===step));[1,2,3,4,5,6].forEach(i=>$('step'+i+'State').classList.toggle('done',i===1?!!p.confirmed:i===2?!!current?.quality:i===3?!!current?.discovery:i===4?Boolean(current?.production||Object.keys(current?.production_searches||{}).length):i===5?!!current?.molecular_prediction:Boolean(Object.keys(current?.admet_runs||{}).length)));summary();
+ const completed=[false,p.confirmed,current?.quality,current?.discovery,
+   current?.production||Object.keys(current?.production_searches||{}).length,
+   current?.molecular_prediction,current?.combination,current?.batch,current?.nonclinical,current?.trial,current?.readiness];
+ document.querySelectorAll('[data-step]').forEach(button=>{
+   const n=Number(button.dataset.step);
+   button.classList.toggle('active',n===step);
+   if(n===step)button.setAttribute('aria-current','step');
+   else button.removeAttribute('aria-current');
+   const badge=$('step'+n+'State');
+   badge.classList.toggle('done',Boolean(completed[n]));
+   badge.title=completed[n]?'Saved':n===6&&Object.keys(current?.admet_runs||{}).length?'Save a combination to continue':'Pending';
+ });
+ summary();
  if(!current){$('processPanel').innerHTML=`<div class="empty"><span class="empty-symbol">✳</span><div class="eyebrow">TURN AN IDEA INTO A RESEARCH CASE</div><h2>Give your discovery a starting point.</h2><p>Create a case, add a medicinal plant and follow the evidence through identity, visual quality and chemical exploration.</p><button class="button primary" id="welcomeNew">＋ Create your first case</button><p><button class="button outline" id="exampleCase">Explore a sourced Tulsi example →</button></p></div>`;bind('welcomeNew',async()=>$('newDialog').showModal());bind('exampleCase',example);return}
  if(step!==1 && p.plant_part && !supportedPlantParts.includes(p.plant_part)){$('processPanel').innerHTML='<div class="notice"><h3>Select a supported plant part</h3><p>This saved case uses a removed option. Update its plant part in Process 1 to continue. Previous results remain available in the case export.</p><button class="button primary" id="chooseSupportedPart">Edit Process 1 →</button></div>';bind('chooseSupportedPart',async()=>{step=1;render()});return;}
- if(step===1)renderProfile();else if(step===2)renderQuality();else if(step===3)renderDiscovery();else if(step===4)renderProduction();else if(step===5)renderMolecular();else renderSafety();}
+ const missing=completed.findIndex((done,n)=>n>0&&n<step&&!done);
+ if(missing>0){
+   const instructions=['','Confirm the plant and plant part.','Run the specimen quality check.',
+     'Retrieve the plant compounds.','Run a production scenario or search.',
+     'Predict molecular targets and shortlist compounds.',
+     'Screen at least two shortlisted compounds and save the combination.',
+     'Save a formulation.','Save the nonclinical simulation.','Save a trial scenario.'];
+   $('processPanel').innerHTML=`<section class="notice"><h3>Step ${step} needs Step ${missing}</h3>
+     <p>${instructions[missing]}</p><button class="button primary" id="resumeProcess">Go to Step ${missing} →</button></section>`;
+   bind('resumeProcess',async()=>{step=missing;render()});
+   return;
+ }
+ if(step===1)renderProfile();else if(step===2)renderQuality();else if(step===3)renderDiscovery();else if(step===4)renderProduction();else if(step===5)renderMolecular();else if(step===6)renderSafety();else if(step===7)renderBatch();else renderStudy();}
 function renderProfile(){const saved=current.profile;const p=current.prediction?.photo_first && !saved.confirmed?{...saved,scientific_name:current.prediction.primary_suggestion||'',display_label:current.prediction.primary_suggestion||'',plant_part:''}:saved;const retired=!!p.plant_part && !supportedPlantParts.includes(p.plant_part);$('processPanel').innerHTML=`<div class="profile-workspace"><div class="section-top"><div><div class="panel-kicker">PROCESS 01 · C0 → C1</div><h3>Plant &amp; disease profile</h3><p class="subtle">Confirm the species, plant part and research context. Process 2 checks specimen quality.</p></div><span class="pill">${p.confirmed?(p.species_confirmed===false?'LABEL SAVED':'CONFIRMED'):'DRAFT'}</span></div>
  <div class="profile-photo">${p.image?`<div class="specimen"><img src="${imageURL(p.image)}" alt="Uploaded specimen"><div><b>Specimen photo</b><p class="subtle">Replacing the image resets identity confirmation and later results.</p><button type="button" class="button outline" id="predictButton">Review plant identity →</button></div></div>`:''}
  <div class="upload-box"><span>↥</span><label>${p.image?'Replace specimen image':'Add a specimen image'}<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp"></label></div></div>
@@ -396,11 +423,21 @@ function renderDiscovery(){
  }
 }
 async function example(){await newCase('Tulsi leaf · exploratory phytochemical case');const image=await fetch('/static/demo-tulsi.jpg');if(!image.ok)throw Error('Example image is not ready yet. Upload your own leaf image.');const f=new FormData();f.set('revision',current.revision);f.set('file',await image.blob(),'tulsi-reference.jpg');current=await api(`/api/cases/${current.id}/image`,{method:'POST',body:f});current=await api(`/api/cases/${current.id}/profile`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revision:current.revision,scientific_name:'Ocimum tenuiflorum',plant_part:'leaves',target_disease:'Exploratory phytochemical screening',researcher:'Example case — dataset label',identity_basis:'Dataset folder label Tulasi; not an independent botanical authentication',source_url:'https://doi.org/10.17632/748f8jkphb.3',collection_notes:'Example image from the CC BY 4.0 medicinal-leaf dataset. Source label used for a reproducible demonstration.'})});render();await refreshCases();toast('Sourced example loaded. Run Process 2 to inspect the leaf.')}
-$('newCase').onclick=()=>$('newDialog').showModal();$('newForm').onsubmit=e=>{e.preventDefault();busy(async()=>{await newCase(new FormData(e.target).get('title'));$('newDialog').close();e.target.reset()})};
+$('newCase').onclick=()=>{if(!pendingFormulation())$('newDialog').showModal()};$('newForm').onsubmit=e=>{e.preventDefault();busy(async()=>{await newCase(new FormData(e.target).get('title'));$('newDialog').close();e.target.reset()})};
 $('reviewButton').onclick=()=>$('reviewDialog').showModal();$('reviewForm').onsubmit=e=>{e.preventDefault();busy(async()=>{await mutate('reviews',Object.fromEntries(new FormData(e.target)));$('reviewDialog').close();e.target.reset();toast('Review recorded with the current case stage.')})};
-$('exportButton').onclick=()=>{if(current)window.open(`/api/cases/${current.id}/report`,'_blank','noopener')};$('aboutButton').onclick=()=>$('aboutDialog').showModal();
-document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{step=+b.dataset.step;render()});
-(async()=>{try{[system,plantCatalog]=await Promise.all([api('/api/status'),api('/api/plant-options')]);$('plantCount').textContent=system.photo_identity?.species_count||plantCatalog.length;$('modelState').textContent=system.model.ready?'Ready':'Manual entry';const caseId=new URLSearchParams(location.search).get('case');if(caseId&&/^[a-f0-9]{32}$/.test(caseId)){current=await api('/api/cases/'+caseId);step=Math.max(1,Math.min(6,Number(current.stage.slice(1))))}render();await refreshCases()}catch(e){toast(e.message,true)}})();
+$('exportButton').onclick=()=>{if(current&&!pendingFormulation())window.open(`/api/cases/${current.id}/report`,'_blank','noopener')};$('aboutButton').onclick=()=>$('aboutDialog').showModal();
+function pendingFormulation(){
+ const form=$('batchForm');
+ if(step!==7||!form||form.dataset.dirty!=='yes')return false;
+ $('batchDraft').scrollIntoView({block:'center'});
+ toast('Save or reset the Step 7 draft before leaving or exporting.',true);
+ return true;
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+ if(+b.dataset.step!==step && pendingFormulation())return;
+ if(+b.dataset.step!==step){step=+b.dataset.step;render()}
+});
+(async()=>{try{[system,plantCatalog]=await Promise.all([api('/api/status'),api('/api/plant-options')]);$('plantCount').textContent=system.photo_identity?.species_count||plantCatalog.length;$('modelState').textContent=system.model.ready?'Ready':'Manual entry';const caseId=new URLSearchParams(location.search).get('case');if(caseId&&/^[a-f0-9]{32}$/.test(caseId)){current=await api('/api/cases/'+caseId);step=Math.max(1,Math.min(10,Number(current.stage.slice(1))))}render();await refreshCases()}catch(e){toast(e.message,true)}})();
 
 
 const specimenChecks = {

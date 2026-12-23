@@ -1,7 +1,7 @@
 function renderMolecular() {
  const panel = $('processPanel');
  const result = current.molecular_prediction;
- const ready = ['C4','C5','C6'].includes(current.stage);
+ const ready = ['C4','C5','C6','C7','C8','C9','C10'].includes(current.stage);
  const compounds = (current.discovery?.compounds || [])
    .map((compound,index) => ({...compound,index}))
    .filter(compound => compound.smiles);

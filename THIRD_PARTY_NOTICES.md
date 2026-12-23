@@ -118,3 +118,16 @@ These datasets train bounded species heads on frozen ResNet18 features, independ
 BodyParts3D, (c) The Database Center for Life Science licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).
 See [source IDs and modifications](static/atlas/LICENSE.txt) for the adapted meshes, distributed under the same license.
 Three.js r160 and OrbitControls (local import adjusted), [MIT](static/three-license.txt).
+
+## Restored validation fixtures
+
+- `tests/fixtures/leaf-231.jpg` is an unchanged copy of Curry Leaf (10).jpg,
+  Md Mafiul Hasan Matin Mafi, Md. Sefatullah, Md Shariar Kabir and Haifa Binte Habib,
+  [Medicinal Plant Identification Dataset, version 2](https://doi.org/10.17632/fj93rrfv2y.2),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original photo
+  hash is recorded in `models/photo-identity/splits.json`.
+- [PlantOrgans](https://huggingface.co/datasets/farmaieu/plantorgans) by farmaieu,
+  [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/). Setup retrieves the
+  20 validation pairs listed in `data/reference/plantorgans-validation.json` and
+  resizes them locally to 512 by 512. This reconstructed subset is for regression
+  checks. The exact historical evaluation sample list was unavailable.

@@ -1,23 +1,56 @@
 # BIO-GEN
 
-An implemented research proof of concept connecting the first six processes of the BIO-GEN overview:
+An implemented research proof of concept connecting all ten processes of the BIO-GEN overview:
 
-**C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET predictions and formulation intake. Milestone outputs retain evidence, uncertainty and case history.**
+**C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET and combination screening → C7 batch simulation → C8 nonclinical sensitivity → C9 synthetic trials → C10 readiness and monitoring. Milestone outputs retain evidence, uncertainty and case history.**
 
-## Set up a fresh GitHub clone
+## Set up or update on Windows x64
+
+Install Git for Windows and Python 3.12 x64 with the Python launcher. A current
+Windows installation with tar.exe is required to extract the herbarium archive.
+Use a short writable path such as C:\src and allow several GB of free space
+for Python, downloaded archives, extracted images and the compound index.
+
+- **First checkout** — clone the repository and double-click **Start BIO-GEN.cmd**.
+- **Subsequent updates** — close the server with **Stop BIO-GEN.cmd**, then double-click
+  **Update BIO-GEN.cmd**. It runs a fast-forward-only pull followed by setup and startup.
+  Local conflicts stop the update without resetting your work.
+- **Already pulled with Git or VS Code?** Open **Start BIO-GEN.cmd**. Plain Git pulls
+  transfer tracked files only. Dependencies and missing assets are restored at launch.
+- **Check the installation** — double-click **Verify BIO-GEN.cmd** to recheck
+  source hashes, rebuild derived data as needed and run the complete pytest suite.
+  Verification uses an isolated case directory. It leaves saved research cases alone.
+
+For the command line, run the following from a new checkout.
 
 ```powershell
 git clone --branch main https://github.com/Osamahfm/BIO-GEN.git
 cd BIO-GEN
-.\setup.ps1 -Python python
-.\.venv\Scripts\python.exe scripts\download_lotus.py
-.\.venv\Scripts\python.exe scripts\index_lotus.py
+.\setup.ps1 -Verify -RunTests
 .\start.ps1
 ```
 
-Use Python 3.12. The trained identification checkpoint is included in `models/plant_model.pt`, together with its evaluation and split records. Third-party source snapshots and licenses are bundled in `vendor/`; no submodule checkout is required.
+Setup creates a project-local virtual environment and installs the tested package lock.
+Use `setup.ps1 -Python <path-to-python.exe>` to select an interpreter when creating it.
+If an existing environment uses an incompatible Python version, move that environment
+aside before trying again. Your cases are stored separately in `data/cases/`.
 
-Each teammate creates their own Python environment and local case database. Downloaded training images, saved cases and uploads, logs, caches, and large LOTUS download/index files are excluded from Git. The commands above retrieve the pinned LOTUS release and rebuild its index before the first full compound lookup. See [compound retrieval](docs/COMPOUND_RETRIEVAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for provenance and dataset details.
+The first run downloads about 2.5 GB of public assets in addition to Python wheels.
+Keep the console open. It retrieves the segmentation checkpoint, raw turmeric images,
+PANGAEA herbarium scans, three BarkNet subsets, a pinned PlantOrgans sample and LOTUS.
+It builds the local compound index, extracts annotations and regenerates the two
+partition manifests without replacing the trained classifiers. Other required models
+are versioned in Git or supplied by installed packages. This prepares the runtime
+and tests, not every historical dataset used to train the original models.
+
+If a transfer fails, rerun Start. Verified local files are reused. Interrupted large
+transfers can resume if the source supports byte ranges. A local mirror with matching
+repository-relative asset paths can be selected with `BIOGEN_ASSET_CACHE`. Mirror
+files undergo the same digest checks. Keep the first run online for package downloads
+and any missing assets. Online evidence searches still depend on external services.
+
+See [compound retrieval](docs/COMPOUND_RETRIEVAL.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md) for provenance and licensing.
 
 ## Open the application
 
@@ -35,8 +68,9 @@ The app runs on your computer. No account, hosted LLM, cloud database, or API ke
 4. In **Process 3**, choose **Retrieve all documented compounds**. The complete installed LOTUS release is queried for your species. Inspect every retrieved structure, its references and plant-part evidence. Property filters are optional and off by default; pagination only affects the display.
 5. Continue to **Process 4**, then choose **Run production scenarios**. For Tulsi leaves, the model links the eugenol structure and its leaf evidence from C3 to the EGS1 pathway. Run the automatic combination search to compare precursor-supply and reaction-capacity assumptions for the supported compounds. Inspect the tested combinations and selected output.
 6. In **Process 5**, select a compound from the saved discovery results, predict molecular targets, select a target, and save the compound to the Process 6 shortlist. Repeat for compounds you want to compare.
-7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. **Save formulation inputs** records a handoff for future Process 7 development.
-8. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
+7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. Save the combination screen with at least two shortlisted predictions to continue to Process 7.
+8. In **Process 7**, choose a condition or enter manual shares. Save and run through **Process 10** for a scenario with default assumptions, or save only Step 7 to customize each study.
+9. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
 
 Use the sourced example button to create a local demonstration case after cloning.
 
@@ -75,7 +109,7 @@ Details: [model report](models/identification.json), [split manifest](models/spl
 - Process 3 performs physicochemical filtering. Process 4 performs a bounded automatic scenario search. Process 5 ranks model-based target hypotheses. NSGA-II and MOBO remain future optimization components.
 - Reviews are recorded as supplied. Reviewer credentials are not authenticated. A review note does not silently clear measured image failures.
 - The implemented retrieval is Ayur-Ai's offline TF-IDF search, not a complete evidence-grounded LLM/RAG system.
-- Processes 1–6 are implemented as a research prototype. Process 7 currently has a saved intake interface. Full formulation simulation and Processes 8–10 remain future work.
+- Processes 7–10 use illustrative scenarios. The application cannot establish clinical safety, efficacy or regulatory compliance.
 
 ## Project layout
 
@@ -199,3 +233,86 @@ Process 1 routes non-leaf photos to their own trained head and shows its limited
 
 
 Active plant-part options are limited to leaves, root, bark, seed, flower and fruit. Removed options are rejected by the API and cannot start new processing runs. Existing cases and historical model/dataset provenance are retained; update an old case in Process 1 before continuing it.
+
+
+## Combination workflow
+
+Save targets for two or more distinct structures from the same case in Process 5.
+Retrieve exact activity evidence there before shortlisting to include it in the counts.
+Run ADMET for those structures in Process 6, select ingredients and save the screen.
+Optional expansion sends public compound and target identifiers to external databases and returns
+up to 100 direct Open Targets associations per mapped human target. Location fields may
+be empty. Counts describe coverage of individual ingredients, including potentially
+weak activity records. They cannot establish a direction of effect or mixture benefit.
+
+Process 7 stores a hypothetical form, optional disease association, researcher site
+and abstract mass balance. Each retained amount equals input × share × (1 − loss)
+using fractional shares and uniform fractional loss. No dosage or compatibility
+is inferred. Saving another screen resets the current batch. Changes to saved
+ADMET inputs invalidate the screen and batch. Previous snapshots remain in history.
+
+
+## From a saved blend to the final report
+
+Open the C7 case and choose **Continue to nonclinical simulation**. Each run records
+the input revision and assumptions. Changing an earlier stage archives dependent
+outputs in case history. Export JSON to inspect previous scenarios.
+
+- **C8** uses the C7 ingredient shares to weight hypothetical signal inputs in
+  arbitrary units. Two independent normal group means give a contrast standard
+  deviation of SD × sqrt(2 / replicates). A common set of 5,000 draws compares three
+  additive shifts. The intervals are central simulated ranges. No pharmacokinetic
+  translation or inference of synergy is performed.
+- **C9** compares 75%, 100% and 125% enrollment with upward rounding. Each phase
+  uses 5,000 independent virtual cohorts per design and random independent dropout.
+  Phase I counts event records. Phases II and III compare binary response rates in
+  two arms. Frequencies exclude empty-arm draws. Human assumptions are entered
+  separately from C8. The exact Pareto comparison minimizes enrollment, cost,
+  sequential recruitment time and the central Phase III range width under budget.
+  This small finite comparison does not implement evolutionary NSGA-II search.
+- **C10** combines the selected design, C6 ingredient flags, review records,
+  evidence gaps and optional synthetic monitoring counts. The alert rule is
+  inclusive. Zero observations mean missing data. A new review reopens C10.
+  Hold status is retained regardless of the counts. Open the report for print
+  or download the case history. This is a research checklist with no jurisdictional
+  certification or patient surveillance.
+
+Run the connected scenario tests with `.venv/Scripts/python.exe -m pytest tests/test_studies.py`.
+
+## Anatomy and share sensitivity
+
+C6 online searches retain the relevant Open Targets disease ancestor labels.
+For older data, data/reference/anatomy-ancestors.json contains a partial public
+ontology snapshot keyed by disease ID. Source and retrieval date are recorded
+in the file. Explicit locations and referenced sites take precedence over
+indirect locations, exact matches to anatomical ontology categories and broad
+system labels. A broad category does not establish organ exposure.
+
+C7 offers a read-only preview. C10 and the report use saved shares. Among
+conditions linked to all ingredients with complete numeric scores, each
+ingredient contributes its best recorded target association. The research
+index is the geometric mean weighted by normalized mass shares, compared with
+equal weighting. Zero remains zero. Missing scores do not count as zeros.
+Ties use the minimum score, name and ID. Rankings include unmapped conditions.
+The index describes sensitivity to a modeling choice and cannot estimate
+therapeutic efficacy, potency, organ delivery or synergy.
+
+## Step 7 • disease-specific NSGA-II search
+
+Select a fully scored condition under All ingredients. The preview runs
+pymoo NSGA-II (seed 42, 60 generations, population at least 64) with
+one whole percent reserved per ingredient and largest-remainder rounding.
+It maximizes the existing association index while minimizing the largest
+share. The displayed trade-offs are nondominated among evaluated splits.
+The balanced scenario minimizes the maximum of the normalized losses
+relative to both objective extremes. Ties favor a smaller largest share.
+Two-ingredient searches are checked against all 99 allocations. Searches
+with more ingredients are approximate. If links or numeric scores are
+missing or there is no informative contrast, the search abstains.
+No dose, synergy, mixture safety, exposure or clinical response is modeled.
+Selecting a condition in Step 7 applies its available NSGA-II shares to a draft.
+Manual edits override the split. Reset draft restores the saved formulation or initial defaults.
+Save C7 only to customize Steps 8-10. Save & run through Step 10 commits four revisions
+together or rolls back all four on failure. This simulation assumes zero ingredient signals,
+30% response in both arms, the Base design and no monitoring records. Previous results
+remain in case history. The report identifies the selected condition and formulation.
