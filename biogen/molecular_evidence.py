@@ -52,7 +52,7 @@ def exact_activity(client, key, target):
                 and row.get('standard_value') is not None and not row.get('data_validity_comment')
                 and not row.get('potential_duplicate')):
             rows.append({field: row.get(field) for field in fields})
-    return dict(status='found' if rows else 'no_activity', rows=rows[:8], eligible_in_sample=len(rows),
+    return dict(status='found' if rows else 'no_activity', rows=rows[:8], molecule_id=molecule_id, eligible_in_sample=len(rows),
                 searched=len(data['activities']), total=data.get('page_meta', {}).get('total_count', len(rows)))
 
 

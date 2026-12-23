@@ -7,7 +7,9 @@ function renderMolecular() {
    .filter(compound => compound.smiles);
  const latestSearch = Object.values(current.production_searches || {})
    .sort((a,b) => b.input_revision - a.input_revision)[0];
- const preferred = result?.compound.smiles || latestSearch?.compound_smiles || current.production?.target?.smiles;
+ const linked=productionSelection?.id===current.id?productionSelection.smiles:null;
+ productionSelection=null;
+ const preferred = linked || result?.compound.smiles || latestSearch?.compound_smiles || current.production?.target?.smiles;
  const selected = compounds.find(c => c.smiles === preferred) || compounds.find(c => c.selected) || compounds[0];
  panel.innerHTML = `<div class="section-top"><div><div class="panel-kicker">PROCESS 05 · C4 → C5</div>
    <h3>Molecular &amp; therapeutic prediction</h3>
@@ -21,6 +23,7 @@ function renderMolecular() {
      <p class="subtle">The model uses the compound’s structure to rank proteins for further study.</p>
      <button type="submit" class="button primary">Predict protein targets</button>
    </form>` : '<div class="notice">Save a Process 4 production search to unlock prediction using the case’s documented compound structures.</div>'}
+   ${result && selected?.smiles!==result.compound.smiles?`<p class="notice">Saved prediction for ${esc(result.compound.name)}. Run prediction to update results for the selected structure.</p>`:''}
    ${result ? molecularResults(result, compounds.find(c => c.smiles === result.compound.smiles)?.svg,
     Object.values(current.safety_shortlist || {}).find(item => item.compound.smiles === result.compound.smiles)) : ''}
    ${Object.keys(current.safety_shortlist || {}).length ? `<details class="notice green"><summary>Saved Process 6 shortlist · ${Object.keys(current.safety_shortlist).length} compound(s)</summary>

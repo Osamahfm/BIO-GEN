@@ -88,7 +88,7 @@ function productionResults(result) {
       <span>${esc(result.method)}</span>
     </div>
     <div class="flux-body">
-      ${productionInsights(result)}
+      <details class="p4-more"><summary>Supply sensitivity and limits</summary>${productionInsights(result)}</details>
       <details class="notice${result.downstream_handoff ? ' green' : ''}">
         <summary>What C4 passes to later processes</summary>
         ${result.downstream_handoff ? `<p><strong>Molecular prediction</strong> can use the linked compound structure. Production scenarios describe potential supply under this model.</p>
@@ -140,22 +140,70 @@ async function renderProduction() {
   const runs = current.production_runs || (current.production ? { eugenol: current.production } : {});
   const searches = current.production_searches || {};
   const latestSearch = Object.values(searches).find(search => search.input_revision + 1 === current.revision);
-  const selected = latestSearch?.compound || current.production?.compound
+  const preferred = latestSearch?.compound || current.production?.compound
     || (runs.eugenol ? 'eugenol' : Object.values(models).find(model => model.available)?.compound)
     || 'eugenol';
-  panel.innerHTML = `<div class="section-top"><div>
+  const choices=Object.values(models);
+  const selected=models[preferred]?preferred:choices.find(m=>m.available)?.compound||choices[0]?.compound;
+  if(!choices.length){
+    panel.innerHTML='<h3>Production simulation</h3><p>Retrieve compounds in Process 3 to begin.</p><button class="button primary" id="backDiscovery">Open discovery</button>';
+    bind('backDiscovery',async()=>{step=3;render()});return;
+  }
+  panel.innerHTML = `<div class="p4"><div class="section-top"><div>
     <div class="panel-kicker">PROCESS 04 · C3 → C4</div>
-    <h3>Genetic & production simulation</h3>
+    <h3>Genetic &amp; production simulation</h3>
     <p class="subtle">Compare curated pathway scenarios or plan batch recovery for any Process 3 compound using declared material inputs.</p>
     </div><span class="pill" id="productionStatus"></span></div>
-    <label>Compound to simulate<select id="productionCompound">
-      ${Object.values(models).map(model => `<option value="${esc(model.compound)}" ${model.compound === selected ? 'selected' : ''}>
-        ${esc(model.name)}${runs[model.compound] ? ' · saved' : model.available ? '' : ' · unavailable'}</option>`).join('')}
-    </select></label>
-    <div id="productionModel"></div>`;
-
-  const picker = $('productionCompound');
-  function showModel() {
+    <div class="p4-picker">
+      <div class="p4-context"><strong>${esc(current.profile.scientific_name)} · ${esc(current.profile.plant_part)}</strong><span>Process 3 → 4</span></div>
+      <div class="p4-fields"><label>Find a compound<input type="search" id="p4Find" placeholder="Search by name"></label>
+      <label>Show<select id="p4Scope"><option value="all">All options</option><option value="available">Available</option><option value="saved">Saved runs</option><option value="path">Pathway models</option><option value="batch">Batch plans</option></select></label></div>
+      <label>Compound to simulate<select id="productionCompound"></select></label>
+      <div class="p4-context"><small id="p4Count" role="status"></small><button type="button" class="button outline" id="p4View">View 3D</button></div>
+    </div><div id="productionModel"></div></div>`;
+  const picker=$('productionCompound');
+  const saved=m=>!!(runs[m.compound]||searches[m.compound]);
+  const fill=()=>{
+    const q=$('p4Find').value.trim().toLowerCase(),scope=$('p4Scope').value;
+    const matches=choices.filter(m=>m.name.toLowerCase().includes(q)&&
+      ({all:true,available:m.available,saved:saved(m),path:m.kind!=='material_balance',batch:m.kind==='material_balance'})[scope]);
+    const active=picker.value||displayed||selected;
+    picker.replaceChildren();
+    if(!matches.some(m=>m.compound===active)){const prompt=new Option(matches.length?'Choose a match':'No matches','');prompt.disabled=true;picker.add(prompt);}
+    for(const m of matches)picker.add(new Option(m.name+(saved(m)?' · saved':m.available?'':' · unavailable'),m.compound));
+    picker.value=matches.some(m=>m.compound===active)?active:'';
+    $('p4Count').textContent=matches.length+' of '+choices.length+' options · '+choices.filter(saved).length+' saved';
+    $('p4View').hidden=!picker.value||!models[picker.value]?.target?.smiles;
+    $('productionModel').hidden=!picker.value;
+    if(!picker.value)$('productionStatus').textContent=matches.length?'SELECT':'NO MATCH';
+    else if(picker.value!==displayed)showModel();
+    else $('productionStatus').textContent=lastStatus;
+  };
+  let displayed='',lastStatus='';
+  $('p4Find').oninput=fill;
+  $('p4Scope').onchange=fill;
+  function showModel(){
+    if(!picker.value)return;
+    displayed=picker.value;
+    $('productionModel').hidden=false;
+    const m=models[displayed],smiles=m.target?.smiles;
+    const index=(current.discovery?.compounds||[]).findIndex(c=>smiles&&c.smiles===smiles);
+    $('p4View').hidden=index<0;
+    $('p4View').onclick=()=>openCompoundModel(current,index);
+    renderSelected();
+    lastStatus=$('productionStatus').textContent;
+    const next=$('continueToMolecular');
+    if(next){
+      const note=document.createElement('p');
+      note.className='p4-next';
+      note.textContent=index<0?'No linked structure. Choose a documented compound in Process 5.':'Process 5 uses the structure of '+m.name+'. Simulated output does not change its molecular properties.';
+      next.before(note);
+      next.onclick=()=>{productionSelection={id:caseId,smiles:index<0?null:smiles};step=5;render()};
+    }
+    const search=searches[displayed];
+    if(search)bindProductionReader(search);
+  }
+  function renderSelected() {
     const model = models[picker.value];
     const result = runs[model.compound];
     const search = searches[model.compound];
@@ -191,7 +239,7 @@ async function renderProduction() {
       const branch = branchPicker?.value ? branches[Number(branchPicker.value)] : null;
       const output = $('productionOutput');
       if (!branch) {
-        output.innerHTML = result ? productionResults(result) : '';
+        output.innerHTML = result ? (search ? `<details class="p4-more"><summary>Standard scenario breakdown</summary>${productionResults(result)}</details>` : productionResults(result)) : '';
         return;
       }
       const format = value => productionNumber.format(value);
@@ -233,7 +281,7 @@ async function renderProduction() {
     });
   }
   picker.onchange = showModel;
-  showModel();
+  fill();
 }
 
 function productionSearchCurve(search) {
@@ -274,7 +322,7 @@ function productionSearchCurve(search) {
         ${sorted.map(row => {
           const winner = winningCurve && row.supply === best.supply && row.reaction_capacity === best.reaction_capacity;
           const tied = !winner && row.flux === best.flux;
-          return `<circle cx="${x(row.supply)}" cy="${y(row.flux)}" r="${winner ? 7 : 4}"
+          return `<circle data-run="${search.candidates.indexOf(row)}" cx="${x(row.supply)}" cy="${y(row.flux)}" r="${winner ? 7 : 4}"
             fill="${tied ? '#fff' : color}" stroke="${winner ? '#fff' : color}" stroke-width="${winner || tied ? 2 : 1}">
             <title>${winner ? 'Best run · ' : ''}Supply ${format(row.supply)} · capacity ${format(row.reaction_capacity)} · ${batch?'recovered mass':'flux'} ${format(row.flux)}</title></circle>`;
         }).join('')}
@@ -284,6 +332,7 @@ function productionSearchCurve(search) {
   return `<figure class="production-search-curve">
     ${reason ? `<figcaption>${reason}</figcaption>` : ''}
     <p>Each dot is one tested combination. ${batch?'Recoverable compound mass is on the horizontal axis and recovered batch mass is on the vertical axis. Both axes use mg per batch.':'Supply is on the horizontal axis and modeled flux is on the vertical axis.'} Every curve uses the same scale.</p>
+    <div class="p4-reader"><label>Inspect a tested run<select id="p4Run">${search.candidates.map((r,i)=>`<option value="${i}">${esc(r.scenario)} · ${format(r.supply)} supply</option>`).join('')}</select></label><output id="p4Reading" aria-live="polite"></output></div>
     <div class="production-combo-grid">${panels.join('')}</div>
   </figure>`;
 }
@@ -295,15 +344,6 @@ function productionSearchResult(search, model) {
   const [low, high] = search.assumptions.precursor_sensitivity_range;
   const baseline = search.candidates.find(row => row.scenario === 'Baseline' && row.supply === best.supply);
   const gain = baseline ? best.flux - baseline.flux : null;
-  const action = {
-    'EGS1 overexpression proxy':'Increase reaction capacity',
-    'EGS1 knockdown':'Reduce reaction capacity',
-    'EGS1 knockout':'Block the reaction',
-    'Increased reaction capacity':'Increase reaction capacity',
-    'Reduced reaction capacity':'Reduce reaction capacity',
-    'Reaction blocked':'Block the reaction',
-    Baseline:'Use the original reaction capacity',
-  }[best.scenario] || best.scenario;
   const takeaway = gain > 0
     ? `At the winning supply level, this change raised modeled output from ${format(baseline.flux)} to ${format(best.flux)}.`
     : baseline ? 'At the winning supply level, the baseline already reaches the same modeled output.'
@@ -314,7 +354,7 @@ function productionSearchResult(search, model) {
   return `<section class="result-story" aria-label="Automatic production search result">
     <div class="result-story-hero"><div>
       <p class="result-story-label">Production simulation · ${esc(model.name)}</p>
-      <h4>${esc(action)}</h4><p>${takeaway}</p>
+      <h4>${esc(best.scenario)}</h4><p>${takeaway}</p>
     </div><div class="result-story-number"><strong>${format(best.flux)}</strong><span>Maximum modeled output · ${esc(search.unit)}</span></div></div>
     <div class="result-story-body">
       ${stable ? `<div class="production-decision">
@@ -388,4 +428,24 @@ function renderBatchProduction(model,search,caseId){
    current=response;render();await refreshCases();toast('Production planning scenarios saved to C4.');
   }finally{if(button.isConnected){button.disabled=false;button.textContent='Find best production scenario automatically →';}}
  });};
+}
+
+let productionSelection=null;
+function bindProductionReader(search){
+  const select=$('p4Run');
+  if(!select)return;
+  const points=$('productionModel').querySelectorAll('circle[data-run]');
+  const fmt=value=>productionNumber.format(value);
+  function inspect(i){
+    const row=search.candidates[i];
+    if(!row)return;
+    select.value=String(i);
+    const gap=search.best.flux-row.flux;
+    $('p4Reading').textContent=fmt(row.flux)+' '+search.unit+' · '+(Math.abs(gap)<1e-8?'Highest tested output':fmt(gap)+' below peak')+' · Capacity '+fmt(row.reaction_capacity);
+    points.forEach(dot=>dot.classList.toggle('inspected',Number(dot.dataset.run)===i));
+  }
+  select.onchange=()=>inspect(Number(select.value));
+  points.forEach(dot=>dot.onclick=()=>inspect(Number(dot.dataset.run)));
+  const best=search.best;
+  inspect(Math.max(0,search.candidates.findIndex(r=>r.scenario===best.scenario&&r.supply===best.supply&&r.reaction_capacity===best.reaction_capacity)));
 }

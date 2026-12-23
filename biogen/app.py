@@ -753,8 +753,9 @@ def edit_endpoint_evidence(case, run, endpoint, update, action):
 
 def evidence_endpoint(case_id, body):
     case, run = admet_run(case_id, body)
-    if body.endpoint not in safety_evidence.SEARCH_TERMS or not any(
-            row['id'] == body.endpoint for row in run['endpoints']):
+    modeled_endpoint = any(row['id'] == body.endpoint for row in run['endpoints'])
+    organ_topic = body.endpoint in safety_evidence.ORGAN_SEARCH_TERMS
+    if body.endpoint not in safety_evidence.SEARCH_TERMS or not (modeled_endpoint or organ_topic):
         raise HTTPException(422, 'Choose a supported Process 6 evidence endpoint.')
     return case, run
 

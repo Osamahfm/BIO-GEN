@@ -58,3 +58,54 @@
 @media(max-width:850px) { .anatomy-layout { grid-template-columns:minmax(0,1fr); } .anatomy-visual { max-width:26rem; width:100%; justify-self:center; } }
 @media(max-width:500px) { .anatomy-heading { flex-wrap:wrap; } .anatomy-detail { padding:.85rem; } .anatomy-pin { width:1.75rem;height:1.75rem; } }
 @media(prefers-reduced-motion:reduce) { .anatomy-pin { transition:none; } }
+
+.atlas-shell [hidden]{display:none!important}
+.atlas-shell{min-width:0}
+.atlas-bar{display:flex;justify-content:center;align-items:center;gap:6px;padding:7px;flex-wrap:wrap}
+.atlas-bar button{border:1px solid #cde3da;padding:9px 12px;border-radius:9px;font:600 13px system-ui;background:white;color:#17483e;cursor:pointer}
+.atlas-bar button[aria-pressed=true]{background:#15493e;color:white}
+.atlas-bar button:disabled{opacity:.56;cursor:default}
+.atlas{border-radius:14px;background:#fff;color:var(--ink);overflow:hidden}
+.atlas-stage{height:clamp(410px,59vh,640px);position:relative}
+.atlas-stage canvas{display:block;max-width:100%;cursor:grab;touch-action:none}
+.atlas-stage canvas:active{cursor:grabbing}
+.atlas-label{position:absolute;top:4px;left:4px;pointer-events:none;background:var(--sage);border:1px solid var(--line);padding:5px 10px;color:var(--ink);border-radius:10px;font:600 12px system-ui}
+.atlas p,.atlas small{display:block;text-align:center;font-size:12px;line-height:1.5;color:#496458;margin:5px}
+.atlas small a{color:var(--green)}
+.atlas-bar button:not(:disabled):hover{box-shadow:inset 0 0 0 2px #4baf91}
+#safetyStudio .atlas-wide .anatomy-layout{grid-template-columns:minmax(0,1fr)}
+.atlas-wide .atlas-stage{height:70vh}
+
+#safetyStudio .anatomy-explorer [hidden]{display:none!important}
+#safetyStudio .anatomy-explorer{margin-top:20px}
+[data-organ-compare]{margin-top:9px}
+
+.atlas-key{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 13px;list-style:none;padding:4px 0;margin:8px 0;color:var(--ink);font-size:12px}
+.atlas-key li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--organ-color);border:1px solid #163f3340;margin-right:5px}
+.atlas-key .review,.organ-color-note.review{--organ-color:#ffad56}
+.atlas-key .modeled,.organ-color-note.modeled{--organ-color:#3dddd1}
+.atlas-key .context,.organ-color-note.context{--organ-color:#7daaff}
+.atlas-key .gap,.organ-color-note.gap{--organ-color:#8898ad}
+.organ-color-note{border-left:4px solid var(--organ-color);padding:10px 12px;margin-top:12px;background:var(--paper);border-radius:0 8px 8px 0}
+.organ-color-note p{margin:4px 0 0}
+.anatomy-pin.context,.anatomy-legend i.context{background:#4267a9}
+.anatomy-status.context{background:#e5edff;color:#294981}
+
+.anatomy-meter.with-cutoff{position:relative;overflow:visible}
+.anatomy-meter.with-cutoff::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #294759}
+.anatomy-meter.with-cutoff.review span{background:#b46a26}
+.atlas-key li{display:inline-flex;align-items:center;white-space:nowrap}
+
+#bodyAtlas{border:1px solid var(--line)}
+.atlas-stage{
+  background:radial-gradient(ellipse at 50% 42%,#fff,var(--paper) 74%,var(--sage));
+  border-bottom:1px solid var(--line);
+}
+.atlas-label{left:12px;top:12px;z-index:1}
+.atlas .atlas-toolbar{background:var(--paper);justify-content:flex-start;padding:10px 12px;border-bottom:1px solid var(--line)}
+.atlas .atlas-toolbar :is(button,select){min-height:38px;color:var(--ink);background:#fff;border:1px solid #d5dfd4;border-radius:7px}
+.atlas .atlas-toolbar select{width:auto;margin:0;padding:6px 10px;font-weight:600}
+.atlas .atlas-toolbar button[data-atlas=in],.atlas .atlas-toolbar button[data-atlas=out]{min-width:38px}
+.atlas .atlas-toolbar button[data-atlas=reset]{margin-left:auto}
+.atlas .atlas-key{justify-content:flex-start;padding:2px 12px 8px;margin:4px 0}
+.atlas>p,.atlas>small{text-align:left;margin:9px 12px}
