@@ -1,0 +1,188 @@
+{
+  "labels": [
+    "leaves",
+    "root",
+    "bark",
+    "seed",
+    "flower",
+    "fruit",
+    "stem",
+    "rhizome"
+  ],
+  "counts": {
+    "leaves": 400,
+    "stem": 400,
+    "flower": 400,
+    "root": 110,
+    "fruit": 133,
+    "seed": 29,
+    "bark": 257,
+    "rhizome": 464
+  },
+  "total_crops": 2193,
+  "chosen_C": 1,
+  "split_counts": {
+    "train": 1296,
+    "validation": 444,
+    "test": 453
+  },
+  "split_method": "Disjoint source scans, bark tree IDs, turmeric perceptual-hash groups",
+  "group_overlap": 0,
+  "test_macro_f1": 0.7114510634203217,
+  "report": {
+    "leaves": {
+      "precision": 0.7951807228915663,
+      "recall": 0.7674418604651163,
+      "f1-score": 0.7810650887573964,
+      "support": 86.0
+    },
+    "root": {
+      "precision": 0.4074074074074074,
+      "recall": 0.55,
+      "f1-score": 0.46808510638297873,
+      "support": 20.0
+    },
+    "bark": {
+      "precision": 0.9259259259259259,
+      "recall": 1.0,
+      "f1-score": 0.9615384615384616,
+      "support": 25.0
+    },
+    "seed": {
+      "precision": 0.6666666666666666,
+      "recall": 0.3076923076923077,
+      "f1-score": 0.42105263157894735,
+      "support": 13.0
+    },
+    "flower": {
+      "precision": 0.6203703703703703,
+      "recall": 0.7790697674418605,
+      "f1-score": 0.6907216494845361,
+      "support": 86.0
+    },
+    "fruit": {
+      "precision": 0.6774193548387096,
+      "recall": 0.4375,
+      "f1-score": 0.5316455696202531,
+      "support": 48.0
+    },
+    "stem": {
+      "precision": 0.8589743589743589,
+      "recall": 0.8170731707317073,
+      "f1-score": 0.8375,
+      "support": 82.0
+    },
+    "rhizome": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 93.0
+    },
+    "accuracy": 0.7814569536423841,
+    "macro avg": {
+      "precision": 0.7439931008843756,
+      "recall": 0.707347138291374,
+      "f1-score": 0.7114510634203217,
+      "support": 453.0
+    },
+    "weighted avg": {
+      "precision": 0.7895196102685321,
+      "recall": 0.7814569536423841,
+      "f1-score": 0.7784580457113152,
+      "support": 453.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      66,
+      5,
+      0,
+      0,
+      12,
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      11,
+      0,
+      0,
+      3,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      4,
+      4,
+      4,
+      0,
+      0
+    ],
+    [
+      6,
+      3,
+      0,
+      1,
+      67,
+      5,
+      4,
+      0
+    ],
+    [
+      3,
+      0,
+      2,
+      1,
+      21,
+      21,
+      0,
+      0
+    ],
+    [
+      6,
+      8,
+      0,
+      0,
+      1,
+      0,
+      67,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      93
+    ]
+  ],
+  "scope": "Advisory organ resemblance only. Roots/seeds/flowers/fruit/stems are primarily dried herbarium crops; bark is limited to three tree-species subsets; rhizomes are turmeric only.",
+  "limitations": [
+    "Not validated on arbitrary internet photos or all medicinal species.",
+    "Box crops can include neighboring organs.",
+    "Only nine source scans contain seed annotations.",
+    "Source-specific appearance can simplify classification; external field evaluation is still needed."
+  ],
+  "sha256": {
+    "head.npz": "dfb06e52e248f32ffe53226347c1c7df78576092cfe995e2ee6b0c1db7d15754",
+    "backbone": "a6d3a19467090ed53345af84b92327593c63aa324e10a9ea1878c03e315881f1"
+  }
+}

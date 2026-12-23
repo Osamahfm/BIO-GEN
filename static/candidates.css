@@ -1,0 +1,46 @@
+.candidate-engine { margin:1.5rem 0; border:1px solid #cddfd1; border-radius:14px; background:white; overflow:hidden; }
+.candidate-engine > header { display:flex; justify-content:space-between; gap:1rem; background:linear-gradient(120deg,#143f35,#2c604b); color:#f3f9ef; padding:1.5rem; }
+.candidate-eyebrow { display:block; font-size:.64rem; letter-spacing:.13em; font-weight:700; color:#638272; }
+.candidate-engine > header .candidate-eyebrow { color:#c2d9bd; }
+.candidate-engine > header h4 { margin:.45rem 0; font-size:clamp(1.4rem,2.4vw,2rem); }
+.candidate-engine > header p { margin:0; font-size:.82rem; line-height:1.6; max-width:35rem; }
+.candidate-engine > header > strong { font-size:2.6rem; text-align:right; align-self:center; }
+.candidate-engine > header small { display:block; font-weight:400; font-size:.7rem; }
+.candidate-body { padding:1.25rem; }
+.candidate-checkbox { display:flex; align-items:center; gap:.55rem; font-size:.8rem; margin:.8rem 0; }
+.candidate-checkbox input { width:auto; }
+.candidate-empty { margin-top:1rem; padding:1rem; border:1px dashed #cfddcd; border-radius:8px; background:#f6f9f3; }
+.candidate-empty p { margin:.4rem 0 0; font-size:.85rem; }
+.candidate-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin:1.25rem 0 .6rem; }
+.candidate-summary > div { background:#f0f6ed; border:1px solid #dfe9da; padding:.9rem; border-radius:8px; }
+.candidate-summary strong { display:block; font-size:1.8rem; color:#225743; }
+.candidate-summary span { font-size:.72rem; color:#5c7563; }
+.candidate-chart-header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7rem; margin-top:1.4rem; }
+.candidate-chart-header h5 { margin:0; font-size:1rem; }
+.candidate-chart-header label { margin:0; font-size:.68rem; }
+.candidate-chart-header select { padding:.4rem; font-size:.75rem; }
+.candidate-chart { position:relative; padding:1.4rem 2rem 2.8rem 3.1rem; }
+.candidate-chart-area { position:relative; height:230px; border-left:1px solid #a9c0af; border-bottom:1px solid #a9c0af; background:linear-gradient(#e9f0e8 1px,transparent 1px),linear-gradient(90deg,#e9f0e8 1px,transparent 1px); background-size:50% 50%; }
+.candidate-y-label { position:absolute; left:0; top:50%; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg); font-size:.68rem; color:#60786a; }
+.candidate-x-label { display:block; text-align:center; position:relative; top:1.7rem; font-size:.7rem; color:#60786a; }
+.candidate-tick { position:absolute; left:-1.8rem; font-size:.62rem; color:#63796b; }
+.candidate-tick.top { top:0;transform:translateY(-50%); }.candidate-tick.middle { top:50%;transform:translateY(-50%); }.candidate-tick.bottom { bottom:0;transform:translateY(50%); }
+.candidate-x-tick { position:absolute; bottom:-1.3rem; font-size:.62rem; color:#63796b; }.candidate-x-tick.left { left:0; }.candidate-x-tick.center { left:50%;transform:translateX(-50%); }.candidate-x-tick.right { right:0; }
+.candidate-point { position:absolute; padding:0; width:14px; height:14px; border:2px solid white; border-radius:50%; background:#8c9e96; transform:translate(-50%,-50%); box-shadow:0 1px 4px #173f3533; cursor:pointer; z-index:1; }
+.candidate-point.frontier { background:#21674c; width:17px; height:17px; }.candidate-point.incomplete { background:#b3ab96; }
+.candidate-point[aria-pressed=true] { outline:2px solid #b78235; outline-offset:3px; z-index:3; }
+.candidate-point-label { display:none; position:absolute; left:50%; bottom:1.2rem; transform:translateX(-50%); white-space:nowrap; padding:.3rem .5rem; border-radius:4px; background:#153d32; color:white; font-size:.65rem; pointer-events:none; }
+.candidate-point:hover .candidate-point-label,.candidate-point:focus-visible .candidate-point-label { display:block; }
+.candidate-chart-legend { display:flex; gap:.5rem; align-items:center; font-size:.65rem; color:#5d7465; }.candidate-chart-legend i { width:.5rem;height:.5rem;border-radius:50%;background:#21674c; }.candidate-chart-legend i.other { background:#8c9e96; }
+.candidate-table { font-size:.74rem; min-width:660px; }.candidate-table caption { text-align:left; font-size:.85rem; font-weight:650; padding:.8rem 0; }.candidate-table th { vertical-align:top; }.candidate-table td { font-variant-numeric:tabular-nums; }.candidate-table small { color:#718575; }
+.candidate-name { font-family:inherit; font-size:inherit; border:0; padding:0; background:transparent; color:#215c45; text-decoration:underline; cursor:pointer; text-align:left; }.candidate-name[aria-pressed=true] { font-weight:750; }
+.candidate-context-note { padding:.8rem; background:#faf5e8; border-radius:6px; font-size:.75rem; color:#796334; line-height:1.6; }
+.candidate-detail { padding:1rem; border:1px solid #d6e5d5; border-radius:10px; margin-top:1rem; }.candidate-detail-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; }.candidate-detail-heading h5 { margin:.3rem 0; font-size:1.4rem; }.candidate-detail > p { font-size:.82rem; }
+.candidate-process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin:.8rem 0; }.candidate-process-grid section { border:1px solid #e2e9dd; border-radius:7px; padding:.8rem; background:#f7faf4; }.candidate-process-grid h6 { margin:0 0 .5rem; font-size:.78rem; }.candidate-process-grid strong { font-size:.85rem; }.candidate-process-grid p,.candidate-process-grid a { font-size:.72rem; overflow-wrap:anywhere; }.candidate-process-grid p { margin:.5rem 0; line-height:1.6; }
+.candidate-saved { padding:.9rem; background:#eaf4e7; border:1px solid #cdddca; border-radius:7px; color:#29543e; }
+@media(max-width:1000px) { .candidate-process-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:500px) { .candidate-body { padding:.8rem; }.candidate-summary { gap:.4rem; }.candidate-summary > div { padding:.6rem; }.candidate-summary span { font-size:.62rem; }.candidate-engine > header { padding:1rem; }.candidate-chart { padding-right:1rem; } }
+
+/* Allow wide comparison tables to scroll inside the research panel. */
+#processPanel { min-width:0; }
+.candidate-engine, .candidate-body, #candidateEngine { min-width:0; max-width:100%; }

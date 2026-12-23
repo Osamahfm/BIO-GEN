@@ -31,13 +31,26 @@ def options():
                    'reference_profile':False,'requires_scientific_confirmation':True}
             entries['training:'+label]=match
         match['training_labels'].append(label)
+    # Newly trained part-specific labels are scientific names, separate from leaf folder aliases.
+    from . import part_species
+    for part,info in part_species.status().items():
+        if not info['ready']:continue
+        for species in info.get('supported_labels',info['labels']):
+            entry=entries.setdefault(species,{'id':normalize(species).replace(' ','_'),'botanical_name':species,
+                'common_names':[species],'training_labels':[],'reference_profile':False,'requires_scientific_confirmation':False})
+            entry.setdefault('species_training_parts',[]).append(part)
+    from . import photo_identity
+    for species,parts in photo_identity.coverage().items():
+        entry=entries.setdefault(species,{'id':normalize(species).replace(' ','_'),'botanical_name':species,'common_names':[species],'training_labels':[],'reference_profile':False,'requires_scientific_confirmation':False})
+        entry['supported_parts']=parts
+        entry['photo_identification_trained']=True
     result=[]
     for entry in entries.values():
         name=entry['botanical_name'];common=entry['common_names'][0]
-        entry['display_name']=name+' ('+common+')' if name else common+' (scientific species needs confirmation)'
+        entry['display_name']=(name if name==common else name+' ('+common+')') if name else common+' (scientific species needs confirmation)'
         if name and entry['requires_scientific_confirmation']:
             entry['display_name']=name+' ('+common+' — confirm exact species)'
-        entry['trained']=bool(entry['training_labels'])
+        entry['trained']=bool(entry['training_labels'] or entry.get('species_training_parts'))
         result.append(entry)
     return sorted(result,key=lambda p:p['display_name'].casefold())
 

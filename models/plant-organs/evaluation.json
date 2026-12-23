@@ -1,0 +1,91 @@
+{
+  "dataset": "https://huggingface.co/datasets/farmaieu/plantorgans",
+  "license": "CDLA-Permissive-2.0",
+  "images": 20,
+  "split": "Upstream validation subset; not independent BIO-GEN field test",
+  "selection": "Deterministic sample plus available class coverage; sample manifest retained",
+  "scores": {
+    "supervised": {
+      "fruit": {
+        "tp": 341186,
+        "fp": 17753,
+        "fn": 23721,
+        "positive_images": 20,
+        "iou": 0.8916165786860398,
+        "pixel_precision": 0.9505403425094515,
+        "pixel_recall": 0.9349943958323628
+      },
+      "leaves": {
+        "tp": 395080,
+        "fp": 142799,
+        "fn": 153600,
+        "positive_images": 18,
+        "iou": 0.5713550230737303,
+        "pixel_precision": 0.7345146399097194,
+        "pixel_recall": 0.720055405700955
+      },
+      "flower": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "positive_images": 0,
+        "iou": null,
+        "pixel_precision": null,
+        "pixel_recall": null
+      },
+      "stem": {
+        "tp": 112122,
+        "fp": 26722,
+        "fn": 75557,
+        "positive_images": 16,
+        "iou": 0.5229546503980859,
+        "pixel_precision": 0.8075393967330241,
+        "pixel_recall": 0.5974136690839146
+      }
+    },
+    "prompt_baseline": {
+      "fruit": {
+        "tp": 180941,
+        "fp": 1648,
+        "fn": 183966,
+        "positive_images": 20,
+        "iou": 0.49362578603483787,
+        "pixel_precision": 0.9909742646052062,
+        "pixel_recall": 0.4958551082878651
+      },
+      "leaves": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "positive_images": 0,
+        "iou": null,
+        "pixel_precision": null,
+        "pixel_recall": null
+      },
+      "flower": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "positive_images": 0,
+        "iou": null,
+        "pixel_precision": null,
+        "pixel_recall": null
+      },
+      "stem": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 187679,
+        "positive_images": 16,
+        "iou": 0.0,
+        "pixel_precision": null,
+        "pixel_recall": 0.0
+      }
+    }
+  },
+  "seconds": 67,
+  "limitations": [
+    "The model author used this dataset during model development; results are an audit, not an independent accuracy estimate.",
+    "Flower performance is unmeasured when there are no positive flower masks.",
+    "Natural medicinal specimens outside the dataset need new labeled evaluation."
+  ]
+}

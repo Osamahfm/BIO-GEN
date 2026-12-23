@@ -1,0 +1,878 @@
+{
+  "Abelmoschus esculentus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3152707,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Abelmoschus+esculentus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:01.860215+00:00"
+  },
+  "Abutilon indicum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3152634,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Abutilon+indicum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:01.857209+00:00"
+  },
+  "Acacia aspera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2980957,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Acacia+aspera&strict=true",
+    "retrieved_at": "2026-12-09T03:46:01.833537+00:00"
+  },
+  "Acmispon decumbens": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10721565,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Acmispon+decumbens&strict=true",
+    "retrieved_at": "2026-12-09T03:46:01.863733+00:00"
+  },
+  "Acmispon tomentosus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10732853,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Acmispon+tomentosus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:01.855704+00:00"
+  },
+  "Adelinia grandis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7830017,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Adelinia+grandis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.099924+00:00"
+  },
+  "Adenanthera pavonina": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2951846,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Adenanthera+pavonina&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.129472+00:00"
+  },
+  "Aloe vera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2777724,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Aloe+vera&strict=true",
+    "retrieved_at": "2026-12-09T02:43:16.687799+00:00"
+  },
+  "Anacardium occidentale": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5421368,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Anacardium+occidentale&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.110442+00:00"
+  },
+  "Ananas comosus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5288819,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ananas+comosus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.368552+00:00"
+  },
+  "Anarthrophyllum desideratum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10706498,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Anarthrophyllum+desideratum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.365551+00:00"
+  },
+  "Andesanthus lepidotus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10767444,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Andesanthus+lepidotus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.376912+00:00"
+  },
+  "Annona reticulata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5407123,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Annona+reticulata&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.395957+00:00"
+  },
+  "Annona squamosa": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5407099,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Annona+squamosa&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.391952+00:00"
+  },
+  "Arachis hypogaea": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5353770,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Arachis+hypogaea&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.618609+00:00"
+  },
+  "Areca catechu": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2736531,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Areca+catechu&strict=true",
+    "retrieved_at": "2026-12-09T02:43:16.685768+00:00"
+  },
+  "Averrhoa carambola": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2891641,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Averrhoa+carambola&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.622123+00:00"
+  },
+  "Azadirachta indica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190474,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Azadirachta+indica&strict=true",
+    "retrieved_at": "2026-12-09T02:43:16.923467+00:00"
+  },
+  "Basella alba": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3083504,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Basella+alba&strict=true",
+    "retrieved_at": "2026-12-09T02:43:16.949376+00:00"
+  },
+  "Benincasa hispida": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874524,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Benincasa+hispida&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.651927+00:00"
+  },
+  "Brassica napus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3042636,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Brassica+napus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.869012+00:00"
+  },
+  "Brucea javanica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5555210,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Brucea+javanica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.900066+00:00"
+  },
+  "Bupleurum ranunculoides": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 6026947,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Bupleurum+ranunculoides&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.922886+00:00"
+  },
+  "Canarium album": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 8269930,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Canarium+album&strict=true",
+    "retrieved_at": "2026-12-09T03:46:02.922886+00:00"
+  },
+  "Cannabis sativa": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5361880,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cannabis+sativa&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.108705+00:00"
+  },
+  "Capsicum annuum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2932944,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Capsicum+annuum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.138149+00:00"
+  },
+  "Carica papaya": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874484,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Carica+papaya&strict=true",
+    "retrieved_at": "2026-12-09T02:43:16.957141+00:00"
+  },
+  "Carya cathayensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 4205744,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Carya+cathayensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.149934+00:00"
+  },
+  "Carya illinoinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3054289,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Carya+illinoinensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.160106+00:00"
+  },
+  "Castanea mollissima": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5333237,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Castanea+mollissima&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.180007+00:00"
+  },
+  "Ceratonia siliqua": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5356354,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ceratonia+siliqua&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.376586+00:00"
+  },
+  "Cheniella corymbosa": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10805020,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cheniella+corymbosa&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.393222+00:00"
+  },
+  "Cheniella glauca": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10856210,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cheniella+glauca&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.384686+00:00"
+  },
+  "Cicer arietinum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2947311,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cicer+arietinum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.431946+00:00"
+  },
+  "Citrullus lanatus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874621,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Citrullus+lanatus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.422720+00:00"
+  },
+  "Citrus limon": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7647136,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Citrus+limon&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.186038+00:00"
+  },
+  "Citrus sinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 8077391,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Citrus+sinensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.634394+00:00"
+  },
+  "Citrus tangerina": {
+    "exact_species_name_match": false,
+    "accepted_taxon_key": null,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Citrus+tangerina&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.646946+00:00"
+  },
+  "Clausena lansium": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190413,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Clausena+lansium&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.646946+00:00"
+  },
+  "Cocos nucifera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2735117,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cocos+nucifera&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.704878+00:00"
+  },
+  "Coffea arabica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2895345,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Coffea+arabica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.692496+00:00"
+  },
+  "Cordeauxia edulis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2981417,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cordeauxia+edulis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.890602+00:00"
+  },
+  "Cordia sinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5660676,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cordia+sinensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.901629+00:00"
+  },
+  "Corylus heterophylla": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2876072,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Corylus+heterophylla&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.887602+00:00"
+  },
+  "Crataegus pinnatifida": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3014527,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Crataegus+pinnatifida&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.935940+00:00"
+  },
+  "Cucumis anguria": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874573,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cucumis+anguria&strict=true",
+    "retrieved_at": "2026-12-09T03:46:03.969802+00:00"
+  },
+  "Cucumis melo": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874570,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cucumis+melo&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.139655+00:00"
+  },
+  "Cucumis sativus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874569,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cucumis+sativus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.157237+00:00"
+  },
+  "Cucurbita maxima": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874515,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cucurbita+maxima&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.183506+00:00"
+  },
+  "Cucurbita pepo": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874508,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cucurbita+pepo&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.197088+00:00"
+  },
+  "Cyanothamnus coerulescens": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10781307,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cyanothamnus+coerulescens&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.396700+00:00"
+  },
+  "Cyanothamnus nanus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10727713,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cyanothamnus+nanus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.435304+00:00"
+  },
+  "Cyclamen hederifolium": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7127810,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Cyclamen+hederifolium&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.469039+00:00"
+  },
+  "Daucus carota": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3034742,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Daucus+carota&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.514973+00:00"
+  },
+  "Dianthus caryophyllus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3085420,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Dianthus+caryophyllus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.651458+00:00"
+  },
+  "Diospyros kaki": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3032984,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Diospyros+kaki&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.675905+00:00"
+  },
+  "Durio zibethinus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3152230,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Durio+zibethinus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.694572+00:00"
+  },
+  "Eleocharis dulcis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2717712,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Eleocharis+dulcis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.713689+00:00"
+  },
+  "Eryngium carlinae": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 6026636,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Eryngium+carlinae&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.762904+00:00"
+  },
+  "Ficus carica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5361909,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ficus+carica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.900536+00:00"
+  },
+  "Garcinia mangostana": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3189571,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Garcinia+mangostana&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.913076+00:00"
+  },
+  "Gelasia ensifolia": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10876550,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Gelasia+ensifolia&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.967888+00:00"
+  },
+  "Glycine max": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5359660,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Glycine+max&strict=true",
+    "retrieved_at": "2026-12-09T03:46:04.959153+00:00"
+  },
+  "Hibiscus rosa-sinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3152559,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Hibiscus+rosa-sinensis&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.213587+00:00"
+  },
+  "Hydrocotyle vulgaris": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3034606,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Hydrocotyle+vulgaris&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.152164+00:00"
+  },
+  "Ipomoea batatas": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2928551,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ipomoea+batatas&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.174905+00:00"
+  },
+  "Juglans regia": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3054368,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Juglans+regia&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.233556+00:00"
+  },
+  "Kalanchoe pinnata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2985930,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Kalanchoe+pinnata&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.234567+00:00"
+  },
+  "Lablab purpureus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2952236,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Lablab+purpureus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.286635+00:00"
+  },
+  "Lagenaria siceraria": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874672,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Lagenaria+siceraria&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.428309+00:00"
+  },
+  "Laserpitium gallicum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 6026416,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Laserpitium+gallicum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.496500+00:00"
+  },
+  "Lawsonia inermis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5420912,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Lawsonia+inermis&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.206830+00:00"
+  },
+  "Leptosiphon nuttallii": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7131310,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Leptosiphon+nuttallii&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.482569+00:00"
+  },
+  "Litchi chinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190002,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Litchi+chinensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.532753+00:00"
+  },
+  "Luffa aegyptiaca": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874599,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Luffa+aegyptiaca&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.671647+00:00"
+  },
+  "Lycium barbarum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2928835,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Lycium+barbarum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.701450+00:00"
+  },
+  "Magnolia denudata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3153582,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Magnolia+denudata&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.738973+00:00"
+  },
+  "Mangifera indica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190638,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Mangifera+indica&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.436965+00:00"
+  },
+  "Manihot esculenta": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3060998,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Manihot+esculenta&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.741511+00:00"
+  },
+  "Manilkara zapota": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2885158,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Manilkara+zapota&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.473869+00:00"
+  },
+  "Momordica charantia": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874581,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Momordica+charantia&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.792836+00:00"
+  },
+  "Morinda citrifolia": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5339879,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Morinda+citrifolia&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.473869+00:00"
+  },
+  "Moringa oleifera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3054181,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Moringa+oleifera&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.473869+00:00"
+  },
+  "Morus alba": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5361889,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Morus+alba&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.922734+00:00"
+  },
+  "Murraya koenigii": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5421333,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Murraya+koenigii&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.701685+00:00"
+  },
+  "Narcissus pseudonarcissus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2858244,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Narcissus+pseudonarcissus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.959589+00:00"
+  },
+  "Nephelium lappaceum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5421126,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Nephelium+lappaceum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:05.983470+00:00"
+  },
+  "Nubelaria arisanensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10855596,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Nubelaria+arisanensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.066558+00:00"
+  },
+  "Ocimum tenuiflorum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2927100,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ocimum+tenuiflorum&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.727080+00:00"
+  },
+  "Opuntia ficus-indica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5384064,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Opuntia+ficus-indica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.199234+00:00"
+  },
+  "Passiflora edulis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874190,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Passiflora+edulis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.242728+00:00"
+  },
+  "Pentanema conyzae": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10998833,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Pentanema+conyzae&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.248874+00:00"
+  },
+  "Pentanema spiraeifolium": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10108775,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Pentanema+spiraeifolium&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.325483+00:00"
+  },
+  "Persea americana": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3034046,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Persea+americana&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.739223+00:00"
+  },
+  "Phaseolus vulgaris": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5350452,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Phaseolus+vulgaris&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.452851+00:00"
+  },
+  "Phoenix dactylifera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 6109699,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Phoenix+dactylifera&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.442772+00:00"
+  },
+  "Phyllanthus emblica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5381660,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Phyllanthus+emblica&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.957879+00:00"
+  },
+  "Pinus rigida": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5285635,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Pinus+rigida&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.501905+00:00"
+  },
+  "Piper betle": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 4187904,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Piper+betle&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.986579+00:00"
+  },
+  "Pongamia pinnata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2965911,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Pongamia+pinnata&strict=true",
+    "retrieved_at": "2026-12-09T02:43:17.991723+00:00"
+  },
+  "Populus grandidentata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3040210,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Populus+grandidentata&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.518579+00:00"
+  },
+  "Potentilla indica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5365717,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Potentilla+indica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.603999+00:00"
+  },
+  "Prunus armeniaca": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7818643,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Prunus+armeniaca&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.715092+00:00"
+  },
+  "Prunus avium": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3020791,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Prunus+avium&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.694835+00:00"
+  },
+  "Prunus davidiana": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 8324181,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Prunus+davidiana&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.754554+00:00"
+  },
+  "Prunus domestica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7931731,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Prunus+domestica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.769990+00:00"
+  },
+  "Prunus persica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 8149923,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Prunus+persica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.865100+00:00"
+  },
+  "Psidium guajava": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5420380,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Psidium+guajava&strict=true",
+    "retrieved_at": "2026-12-09T02:43:18.005297+00:00"
+  },
+  "Punica granatum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5420901,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Punica+granatum&strict=true",
+    "retrieved_at": "2026-12-09T02:43:18.235991+00:00"
+  },
+  "Pyrus communis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5362573,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Pyrus+communis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.946165+00:00"
+  },
+  "Rabelera holostea": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 11071158,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Rabelera+holostea&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.964187+00:00"
+  },
+  "Raphanus raphanistrum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3040983,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Raphanus+raphanistrum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:06.999157+00:00"
+  },
+  "Raphanus sativus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7678610,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Raphanus+sativus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.016901+00:00"
+  },
+  "Ricinus communis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5380041,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ricinus+communis&strict=true",
+    "retrieved_at": "2026-12-09T02:43:18.255301+00:00"
+  },
+  "Rosa rugosa": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3003979,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Rosa+rugosa&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.114728+00:00"
+  },
+  "Rubus idaeus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2993094,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Rubus+idaeus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.222452+00:00"
+  },
+  "Sandoricum koetjape": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3850843,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Sandoricum+koetjape&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.205411+00:00"
+  },
+  "Sapindus saponaria": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 8017915,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Sapindus+saponaria&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.258067+00:00"
+  },
+  "Schinus molle": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190642,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Schinus+molle&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.274297+00:00"
+  },
+  "Selenicereus undatus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10334868,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Selenicereus+undatus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.381743+00:00"
+  },
+  "Silene stellata": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10889111,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Silene+stellata&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.469886+00:00"
+  },
+  "Siraitia grosvenorii": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3623059,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Siraitia+grosvenorii&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.522778+00:00"
+  },
+  "Solanum lycopersicum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2930137,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Solanum+lycopersicum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.552868+00:00"
+  },
+  "Solanum melongena": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2930617,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Solanum+melongena&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.632734+00:00"
+  },
+  "Sorghum bicolor": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2705181,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Sorghum+bicolor&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.725445+00:00"
+  },
+  "Spondias dulcis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3190595,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Spondias+dulcis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.780038+00:00"
+  },
+  "Stauntonia chinensis": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 4191606,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Stauntonia+chinensis&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.825354+00:00"
+  },
+  "Syzygium jambos": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3183534,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Syzygium+jambos&strict=true",
+    "retrieved_at": "2026-12-09T02:43:18.267015+00:00"
+  },
+  "Syzygium samarangense": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3183180,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Syzygium+samarangense&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.896678+00:00"
+  },
+  "Tamarindus indica": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2975768,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Tamarindus+indica&strict=true",
+    "retrieved_at": "2026-12-09T03:46:07.989785+00:00"
+  },
+  "Terminalia arjuna": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3699548,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Terminalia+arjuna&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.007843+00:00"
+  },
+  "Theobroma cacao": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3152205,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Theobroma+cacao&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.045042+00:00"
+  },
+  "Tribulus terrestris": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5421116,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Tribulus+terrestris&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.090801+00:00"
+  },
+  "Trichosanthes cucumerina": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2874605,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Trichosanthes+cucumerina&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.142063+00:00"
+  },
+  "Triticum aestivum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7795888,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Triticum+aestivum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.254525+00:00"
+  },
+  "Vaccinium corymbosum": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2882849,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vaccinium+corymbosum&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.257037+00:00"
+  },
+  "Vaccinium myrtillus": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2882833,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vaccinium+myrtillus&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.309673+00:00"
+  },
+  "Vaccinium vitis-idaea": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2882835,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vaccinium+vitis-idaea&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.372192+00:00"
+  },
+  "Vatica mangachapoi": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 7299081,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vatica+mangachapoi&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.400189+00:00"
+  },
+  "Vincetoxicum koi": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10947397,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vincetoxicum+koi&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.494062+00:00"
+  },
+  "Vitis vinifera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5372392,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Vitis+vinifera&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.522852+00:00"
+  },
+  "Walsholaria muelleri": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 10844030,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Walsholaria+muelleri&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.586836+00:00"
+  },
+  "Withania somnifera": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 2928840,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Withania+somnifera&strict=true",
+    "retrieved_at": "2026-12-09T02:43:18.515188+00:00"
+  },
+  "Zea mays": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 5290052,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Zea+mays&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.662498+00:00"
+  },
+  "Ziziphus jujuba": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3039423,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ziziphus+jujuba&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.651857+00:00"
+  },
+  "Ziziphus mauritiana": {
+    "exact_species_name_match": true,
+    "accepted_taxon_key": 3039424,
+    "source_url": "https://api.gbif.org/v1/species/match?name=Ziziphus+mauritiana&strict=true",
+    "retrieved_at": "2026-12-09T03:46:08.734545+00:00"
+  }
+}

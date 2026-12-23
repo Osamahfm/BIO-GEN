@@ -1,0 +1,21 @@
+{
+  "complete_prefix_bytes": 5502926848,
+  "source_images_used": 5263,
+  "counts": {
+    "flower": 1075,
+    "fruit": 2978,
+    "resin": 143,
+    "root": 55,
+    "seed": 567,
+    "stem": 178,
+    "whole plant": 267
+  },
+  "skipped": [],
+  "limits": [
+    "Maximum 100 original images per species/organ.",
+    "Whole dataset counting split is class-disjoint and not used as a species-classification benchmark.",
+    "Physical specimen IDs are unavailable; perceptual groups are not physical-plant groups.",
+    "Drynaria roosii author-root images excluded pending tissue verification.",
+    "Senegalia senegal is a gum comparison class, not botanical resin."
+  ]
+}

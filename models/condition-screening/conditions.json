@@ -1,0 +1,62 @@
+{
+  "Kalanchoe_Healthy": {
+    "species": "Kalanchoe pinnata",
+    "condition": "Healthy",
+    "display_name": "Healthy-looking leaf"
+  },
+  "Kalanchoe_Web_Blight": {
+    "species": "Kalanchoe pinnata",
+    "condition": "Web Blight",
+    "display_name": "web blight"
+  },
+  "Kalanchoe_Yellow": {
+    "species": "Kalanchoe pinnata",
+    "condition": "Yellow",
+    "display_name": "Leaf yellowing (symptom)"
+  },
+  "Kalanchoe_Yellow_Blight": {
+    "species": "Kalanchoe pinnata",
+    "condition": "Yellow Blight",
+    "display_name": "yellow blight"
+  },
+  "Neem_Healthy": {
+    "species": "Azadirachta indica",
+    "condition": "Healthy",
+    "display_name": "Healthy-looking leaf"
+  },
+  "Neem_Spot": {
+    "species": "Azadirachta indica",
+    "condition": "Spot",
+    "display_name": "Leaf spot pattern"
+  },
+  "Neem_Web_Blight": {
+    "species": "Azadirachta indica",
+    "condition": "Web Blight",
+    "display_name": "web blight"
+  },
+  "Neem_Yellow": {
+    "species": "Azadirachta indica",
+    "condition": "Yellow",
+    "display_name": "Leaf yellowing (symptom)"
+  },
+  "Tulsi_Downy_Mildew": {
+    "species": "Ocimum tenuiflorum",
+    "condition": "Downy Mildew",
+    "display_name": "downy mildew"
+  },
+  "Tulsi_Healthy": {
+    "species": "Ocimum tenuiflorum",
+    "condition": "Healthy",
+    "display_name": "Healthy-looking leaf"
+  },
+  "Tulsi_Web_Blight": {
+    "species": "Ocimum tenuiflorum",
+    "condition": "Web Blight",
+    "display_name": "web blight"
+  },
+  "Tulsi_Yellow_Spot": {
+    "species": "Ocimum tenuiflorum",
+    "condition": "Yellow Spot",
+    "display_name": "yellow spot"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "BarkNet": {
+    "url": "https://zenodo.org/records/11508014",
+    "role": "Species classification from bark",
+    "species_codes": {
+      "PID": "Pinus rigida",
+      "PEG": "Populus grandidentata"
+    },
+    "excluded": "ERB/Acer platanoides was excluded because only one physical tree was available."
+  },
+  "TPC-268": {
+    "url": "https://huggingface.co/datasets/jinyu-xu/TPC-268",
+    "role": "Species-and-organ labels with manual taxonomy consistency checks",
+    "license": "Upstream LICENSE CC BY-NC 4.0; retain HF card CC BY-NC-SA 4.0 notice as well; noncommercial graduation research only",
+    "curation": [
+      "Use only Plantae and exact agreement between folder binomial and author taxonomy mapping.",
+      "Maximum 100 originals per species/part; no generated or augmented images added.",
+      "Perceptual-hash groups stay within one split; cross-label duplicate groups excluded.",
+      "Drynaria roosii root-labelled photos excluded because rhizome/root interpretation needs checking.",
+      "Senegalia senegal is a gum comparison class; do not describe it as botanical resin."
+    ]
+  },
+  "Curcuma": {
+    "url": "https://doi.org/10.6084/m9.figshare.19561213.v1",
+    "paper": "https://doi.org/10.7717/peerj-cs.1168",
+    "role": "Rhizome species classification",
+    "selection": "Fixed random sample of 100 original photographs per author-labelled species; near-duplicate grouping before split.",
+    "license": "Data licence unspecified in Figshare metadata. Keep source data local and retain authorship."
+  },
+  "Medicinal leaves": {
+    "url": "https://doi.org/10.17632/fj93rrfv2y.2",
+    "mirror": "https://huggingface.co/datasets/Project-AgML/medicinal_leaf_species_classification",
+    "role": "Leaf species classification",
+    "license": "CC BY 4.0",
+    "selection": "Original raw config only. Mint/Mentha spp. excluded because its label does not resolve one exact species."
+  }
+}

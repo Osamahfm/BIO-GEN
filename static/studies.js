@@ -1,0 +1,128 @@
+function formulationSummary(b){
+  const mix=b.ingredients.map(i=>esc(i.name)+' '+i.share+'%').join(' + ');
+  return `<div class="study-context"><div class="panel-kicker">C7 · ${b.optimization?'NSGA-II BALANCED':'SAVED FORMULATION'}</div>
+    <h3>${esc(b.indication||'Exploratory case')}</h3><strong>${mix}</strong>
+    <p>${esc(b.form)} · ${esc(b.anatomy?.label||'Body context unassigned')}${b.anatomy?' ('+esc(b.anatomy.basis)+')':''}
+    ${b.optimization?' · Association index '+b.optimization.index.toFixed(4):''}</p>
+    ${b.site?'<p>Researcher hypothesis · '+esc(b.site)+'</p>':''}
+    <small>Simulation only · Clinical outcomes are independent assumptions.</small></div>`;
+}
+
+const studyKeys={7:'batch',8:'nonclinical',9:'trial',10:'readiness'};
+const studyTitles={7:'Formulation',8:'Nonclinical study simulation',9:'Clinical trial simulation',10:'Regulatory readiness & safety monitoring'};
+
+function studyFields(n,a){
+  const num=(key,label,value,min=0,max=100,integer=false)=>`<label>${esc(label)}
+    <input type="number" required name="${key}" value="${esc(a[key]??value)}" min="${min}" max="${max}" step="${integer?1:'any'}"></label>`;
+  const seed=num('seed','Random seed',42,0,4294967295,true);
+  if(n===8)return `<p>Assign a hypothetical change from control to each ingredient in arbitrary units. Zero is a neutral starting point. The model weights each change by its C7 share, then tests negative, zero and positive interaction shifts.</p>
+    <div class="study-grid">${current.batch.ingredients.map((r,i)=>num('signal'+i,`${r.name} · ${r.share}%`,a.signals?.[i]??0,-100)).join('')}
+    ${num('interaction','Interaction shift ±',2)}${num('noise','Within-group standard deviation',5,.0001)}
+    ${num('replicates','Virtual replicates per group',20,2,1000,true)}${seed}</div>
+    <p class="subtle">Two synthetic groups with independent normal noise. The scenarios share the same random draws. Inputs are assumptions, with no measured exposure or biological calibration.</p>`;
+  const referenceRate=current.batch?.disease_id==='MONDO_0005546'?30.8:30;
+  if(n===9)return `${current.batch.disease_id==='MONDO_0005546'?'<div class="study-context"><b>Fibromyalgia · published placebo benchmark</b><p>30.8% reached at least 30% pain reduction (95% CI 29.4–32.3%). The separate reference simulation assumes equal responses in both groups. Edit the main assumptions below. <a href="https://pubmed.ncbi.nlm.nih.gov/22120916/" target="_blank" rel="noopener">View meta-analysis ↗</a></p></div>':''}<p>C8 baseline contrast: <b>${current.nonclinical.center} arbitrary units</b>. Human response assumptions are independent. The app never converts this contrast into a clinical effect.</p>
+    <h4>Hypothetical outcomes</h4><div class="study-grid">
+    ${num('event','Phase I event rate (%)',5)}${num('dropout','Dropout per arm (%)',10,0,90)}
+    ${num('control','Control response (%)',referenceRate)}${num('response','Blend response (%)',referenceRate)}
+    ${num('threshold','Difference threshold (percentage points)',5,.0001)}${seed}</div>
+    <h4>Enrollment and resources</h4><div class="study-grid">
+    ${num('n1','Phase I · single group',20,2,10000,true)}${num('n2','Phase II · per arm',60,2,10000,true)}
+    ${num('n3','Phase III · per arm',200,2,10000,true)}${num('monthly','Enrollment per month',40,1,10000,true)}
+    ${num('cost','Cost units per participant',100,0.01,1000000)}${num('budget','Budget in cost units',70000,.01,1e12)}
+    <label>Design carried to C10<select name="design">${['Compact','Base','Expanded'].map((v,i)=>`<option value="${v}" ${(a.design??'Base')===v?'selected':''}>${v} · ${[75,100,125][i]}%</option>`).join('')}</select></label></div>
+    <p class="subtle">All defaults are illustrative. Each phase runs independently. Dropout and binary outcomes use binomial draws. Recruitment months assume sequential phases with no follow-up time. Cost covers enrollment only.</p>
+    <div id="studyBudget" class="notice"></div>`;
+  return `<p>Review <b>${esc(current.trial.assumptions.design)}</b> and test a monitoring rule with synthetic counts only. Leave both counts at zero for no data. This checklist does not grant approval.</p>
+    <div class="study-grid">${num('observed','Synthetic records',0,0,1000000,true)}${num('events','Records with an event',0,0,1000000,true)}
+    ${num('trigger','Alert threshold (%)',5)}</div>
+    <label>Follow-up note · no personal data<textarea name="note" maxlength="1000">${esc(a.note??'')}</textarea></label>`;
+}
+
+function studyTable(headers,rows){
+  return `<div class="study-table"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function studyResults(n,r){
+  if(!r)return '';
+  const range=p=>p.median==null?'No valid draws':`${p.median} [${p.low}, ${p.high}]`;
+  const pct=x=>x==null?'No data':x+'%';
+  const title=`<h3>Saved C${n} · input revision ${r.input_revision}</h3>`;
+  if(n===8)return title+`<p>${r.draws.toLocaleString()} simulations per scenario · weighted contrast ${r.center}</p>`+
+    (r.formulation?studyTable(['Ingredient','Share','Weighted contribution'],r.formulation.ingredients.map((item,i)=>[item.name,item.share+'%',r.contributions[i].toFixed(4)])):'')+
+    studyTable(['Scenario','Shift','Median [central 95%]','Above zero'],r.scenarios.map((s,i)=>[['Lower','Additive','Upper'][i],s.shift,range(s),pct(s.positive)]))+
+    `<p class="subtle">A positive result means a higher simulated readout. Its biological meaning is unknown.</p>`;
+  if(n===9){
+    const d=r.designs.find(d=>d.name===r.assumptions.design);
+    const allocation=r.formulation&&d.phases[0].allocation?
+      '<h4>Simulated blend allocation · '+esc(d.name)+'</h4><p>One abstract unit per virtual blend slot. Control groups excluded.</p>'+
+      studyTable(['Phase','Blend slots',...r.formulation.ingredients.map(i=>i.name+' ('+i.share+'%)')],d.phases.map(p=>[p.phase,p.blend_slots,...p.allocation])):'';
+    const reference=r.reference?'<h4>Phase III · no-effect benchmark</h4><p>Both arms use the same placebo rate. Threshold crossings show sampling variation.</p>'+
+      studyTable(['Both arms','Central 95% range (pp)','Threshold met','Valid draws'],r.reference.scenarios.map(s=>[pct(s.rate),s.valid?s.low+' to '+s.high:'Unavailable',pct(s.above),s.valid])):'';
+    return title+reference+allocation+studyTable(['Design','Total N','Months','Cost units','Phase III span (pp)','Budget / trade-off'],r.designs.map(v=>[v.name+(v===d?' ✓':''),v.total,v.months,v.cost,v.width??'—',!v.feasible?'Over budget':v.pareto?'Pareto':'Within budget']))+
+      `<p class="subtle">Exact comparison of three designs. Pareto options have no other eligible design as good on all four measures and better on at least one. Smaller spans mean less simulated variation.</p>
+       <h4>${esc(d.name)} · ${r.draws} simulations per phase</h4>`+
+      studyTable(['Phase','N','Median [central 95%]','Scenario frequency','Valid draws'],d.phases.map(p=>[p.phase,p.enrolled,range(p)+(p.phase===1?' events':' pp'),p.phase===1?`Any event: ${pct(p.any_event)}`:`At least ${r.assumptions.threshold} pp: ${pct(p.above)}`,p.valid??r.draws]))+
+      `<p class="subtle">Phase I counts simulated event records after dropout. Phases II–III show blend minus control in percentage points (pp), excluding draws with empty arms. These frequencies are neither statistical power nor predictions of clinical success.</p>`;
+  }
+  return title+`${formulationSummary(current.batch)}
+    <a class="button primary" target="_blank" rel="noopener" href="/api/cases/${current.id}/report">View final report ↗</a>
+    ${r.flagged_ingredients?.length?'<h4>Ingredient signals · mixture risk unknown</h4>'+studyTable(['Ingredient','Share','Flag','Individual score'],r.flagged_ingredients.map(f=>[f.name,f.share+'%',f.endpoint,f.score.toFixed(4)])):''}
+    <details><summary>Compare other conditions at these shares</summary><div id="savedRanking"></div></details>
+    <div class="notice"><b>${esc(r.status)}</b> · ${r.gaps.length} gaps · ${r.alerts.length} alerts</div>
+    <p>Monitoring rate: ${pct(r.rate)} · ${r.sources} source-linked reviews · ${r.unresolved} unresolved reviews</p>
+    <h4>Signals to investigate</h4><ul>${r.alerts.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>No threshold flags in available inputs. Safety remains unknown.</li>'}</ul>
+    <h4>Evidence gaps</h4><ul>${r.gaps.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p>${esc(r.assumptions.note)}</p><p>Recording another review reopens this assessment.</p>
+    <a class="button primary" target="_blank" rel="noopener" href="/api/cases/${current.id}/report">Open full report / print</a>
+    <a class="button outline" href="/api/cases/${current.id}/export.json">Download case history</a>`;
+}
+
+function renderStudy(){
+  const n=step, key=studyKeys[n], saved=current[key], batch=current.batch;
+  const ready=!!current[studyKeys[n-1]];
+  $('processPanel').innerHTML=`<section class="study"><div class="panel-kicker">PROCESS ${String(n).padStart(2,'0')} · C${n-1} → C${n}</div>
+    <h3>${studyTitles[n]}</h3><button class="button outline" id="studyBack">← ${n-1} · ${studyTitles[n-1]}</button>
+    ${!ready?`<p class="notice">Save Process ${n-1} first. Your earlier work stays in this case.</p>`:`
+    ${formulationSummary(batch)}
+    <form id="studyForm">${studyFields(n,saved?.assumptions||{})}
+    ${current[studyKeys[n+1]]?'<p class="notice">Running again archives later results in case history.</p>':''}
+    <button class="button primary">${n===10?'Save readiness review':'Run simulation'} · C${n}</button>
+    <p id="studyError" role="alert"></p></form>
+    <div id="studyResult">${studyResults(n,saved)}
+    ${saved&&n<10?`<button id="studyNext" class="button primary">Continue to ${studyTitles[n+1]} →</button>`:''}</div>`}</section>`;
+  const go=i=>{step=i;render();$('processPanel').scrollIntoView({block:'start'})};
+  bind('studyBack',async()=>go(n-1));
+  bind('studyNext',async()=>go(n+1));
+  if(!ready)return;
+  if(n===10 && saved)showPriorities($('savedRanking'));
+  const f=$('studyForm');
+  function values(){
+    const data=Object.fromEntries(new FormData(f));
+    for(const k in data)if(!['note','design'].includes(k))data[k]=Number(data[k]);
+    if(n===8)data.signals=batch.ingredients.map((_,i)=>{const x=data['signal'+i];delete data['signal'+i];return x});
+    return data;
+  }
+  function preview(){
+    if(n!==9)return;
+    const v=values();
+    $('studyBudget').textContent=['Compact','Base','Expanded'].map((name,i)=>{
+      const size=x=>Math.ceil(x*[.75,1,1.25][i]);
+      const cost=(size(v.n1)+2*size(v.n2)+2*size(v.n3))*v.cost;
+      return `${name}: ${cost.toFixed(2)} ${cost>v.budget?'(over budget)':''}`;
+    }).join(' · ');
+  }
+  preview();
+  f.oninput=()=>{preview();if(saved)$('studyResult').hidden=true};
+  f.onsubmit=e=>{
+    e.preventDefault();
+    const button=f.querySelector('button');
+    button.disabled=true;
+    busy(async()=>{
+      try{await mutate(key,values());$('studyResult')?.scrollIntoView({block:'nearest'})}
+      catch(error){if($('studyError'))$('studyError').textContent=error.message;throw error}
+      finally{button.disabled=false}
+    });
+  };
+}

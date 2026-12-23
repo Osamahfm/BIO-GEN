@@ -1,0 +1,3146 @@
+{
+  "CHEMBL1075094": {
+    "name": "Nuclear factor erythroid 2-related factor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075104": {
+    "name": "Leucine-rich repeat serine/threonine-protein kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075110": {
+    "name": "Sterol 14-alpha demethylase",
+    "organism": "Trypanosoma cruzi (strain CL Brener)"
+  },
+  "CHEMBL1075126": {
+    "name": "Pyruvate kinase PKLR",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075138": {
+    "name": "Tyrosyl-DNA phosphodiesterase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075145": {
+    "name": "Transitional endoplasmic reticulum ATPase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075189": {
+    "name": "Pyruvate kinase PKM",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075232": {
+    "name": "Orexin/Hypocretin receptor type 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL1075317": {
+    "name": "WD repeat-containing protein 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1075323": {
+    "name": "Endoplasmin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1163101": {
+    "name": "Serine/threonine-protein kinase/endoribonuclease IRE1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1163125": {
+    "name": "Bromodomain-containing protein 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1169598": {
+    "name": "Polymerase acidic protein",
+    "organism": "Influenza A virus (A/Puerto Rico/8/1934(H1N1))"
+  },
+  "CHEMBL1250348": {
+    "name": "Myc proto-oncogene protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1255126": {
+    "name": "Protein Mdm4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1255129": {
+    "name": "Proto-oncogene Wnt-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1255150": {
+    "name": "G-protein coupled bile acid receptor 1",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL1275212": {
+    "name": "Ketohexokinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1287622": {
+    "name": "Lethal(3)malignant brain tumor-like protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293224": {
+    "name": "Microtubule-associated protein tau",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293226": {
+    "name": "Lysine-specific demethylase 4E",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293227": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293231": {
+    "name": "Nuclear receptor ROR-gamma",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL1293232": {
+    "name": "Survival motor neuron protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293235": {
+    "name": "Prelamin-A/C",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293236": {
+    "name": "ATP-dependent DNA helicase Q1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293237": {
+    "name": "RecQ-like DNA helicase BLM",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293244": {
+    "name": "Beta-lactamase",
+    "organism": "Pseudomonas aeruginosa"
+  },
+  "CHEMBL1293255": {
+    "name": "15-hydroxyprostaglandin dehydrogenase [NAD(+)]",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293266": {
+    "name": "Nucleotide-binding oligomerization domain-containing protein 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293269": {
+    "name": "NS3",
+    "organism": "Hepatitis C virus"
+  },
+  "CHEMBL1293277": {
+    "name": "NPC intracellular cholesterol transporter 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293289": {
+    "name": "Bromodomain-containing protein 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1293299": {
+    "name": "Histone-lysine N-methyltransferase 2A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1615381": {
+    "name": "Menin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1628481": {
+    "name": "Apelin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1741186": {
+    "name": "Nuclear receptor ROR-gamma",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1741208": {
+    "name": "NACHT, LRR and PYD domains-containing protein 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1744522": {
+    "name": "Endothelial PAS domain-containing protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1744525": {
+    "name": "Nicotinamide phosphoribosyltransferase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1772932": {
+    "name": "Mitotic checkpoint serine/threonine-protein kinase BUB1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1781": {
+    "name": "DNA topoisomerase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1782": {
+    "name": "Farnesyl pyrophosphate synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1784": {
+    "name": "Glucagon-like peptide 1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1785": {
+    "name": "Endothelin receptor type B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1790": {
+    "name": "Vasopressin V2 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1792": {
+    "name": "Somatostatin receptor type 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1795086": {
+    "name": "HSP90",
+    "organism": "Plasmodium falciparum 3D7"
+  },
+  "CHEMBL1795116": {
+    "name": "Protein arginine N-methyltransferase 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1795143": {
+    "name": "Poly(ADP-ribose) glycohydrolase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1795186": {
+    "name": "Bromodomain-containing protein 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1800": {
+    "name": "Corticotropin-releasing factor receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1801": {
+    "name": "Plasminogen",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1804": {
+    "name": "Somatostatin receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1808": {
+    "name": "Angiotensin-converting enzyme",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1809": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Escherichia coli"
+  },
+  "CHEMBL1811": {
+    "name": "Prostaglandin E2 receptor EP1 subtype",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1821": {
+    "name": "Muscarinic acetylcholine receptor M4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1824": {
+    "name": "Receptor tyrosine-protein kinase erbB-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1825": {
+    "name": "Tumor necrosis factor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1827": {
+    "name": "cGMP-specific 3',5'-cyclic phosphodiesterase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1829": {
+    "name": "Histone deacetylase 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1833": {
+    "name": "5-hydroxytryptamine receptor 2B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1835": {
+    "name": "Thromboxane-A synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1836": {
+    "name": "Prostaglandin E2 receptor EP4 subtype",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1844": {
+    "name": "Macrophage colony-stimulating factor 1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1845": {
+    "name": "Sodium channel protein type 1 subunit alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1849": {
+    "name": "Enoyl-[acyl-carrier-protein] reductase [NADH]",
+    "organism": "Mycobacterium tuberculosis"
+  },
+  "CHEMBL1850": {
+    "name": "D(1B) dopamine receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1853": {
+    "name": "Somatostatin receptor type 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1855": {
+    "name": "Gonadotropin-releasing hormone receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1860": {
+    "name": "Thyroid hormone receptor alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1862": {
+    "name": "Tyrosine-protein kinase ABL1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1865": {
+    "name": "Protein deacetylase HDAC6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1867": {
+    "name": "Alpha-2A adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1868": {
+    "name": "Vascular endothelial growth factor receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1871": {
+    "name": "Androgen receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1873": {
+    "name": "Tissue-type plasminogen activator",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1875": {
+    "name": "5-hydroxytryptamine receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1878": {
+    "name": "Extracellular calcium-sensing receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1881": {
+    "name": "Prostaglandin E2 receptor EP2 subtype",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1889": {
+    "name": "Vasopressin V1a receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1898": {
+    "name": "5-hydroxytryptamine receptor 1B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1899": {
+    "name": "5-hydroxytryptamine receptor 3A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1900": {
+    "name": "Aldo-keto reductase family 1 member B1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1901": {
+    "name": "Cholecystokinin receptor type A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1902": {
+    "name": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1906": {
+    "name": "RAF proto-oncogene serine/threonine-protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1907": {
+    "name": "Aminopeptidase N",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1908": {
+    "name": "Cytochrome P450 11B1, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1908389": {
+    "name": "Mitogen-activated protein kinase kinase kinase 12",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1913": {
+    "name": "Platelet-derived growth factor receptor beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1914": {
+    "name": "Cholinesterase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1916": {
+    "name": "Alpha-2C adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1917": {
+    "name": "Somatostatin receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1919": {
+    "name": "Voltage-dependent calcium channel subunit alpha-2/delta-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1921": {
+    "name": "Vasopressin V1b receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1921666": {
+    "name": "DNA gyrase subunit B",
+    "organism": "Staphylococcus aureus"
+  },
+  "CHEMBL1926": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Pneumocystis carinii"
+  },
+  "CHEMBL1929": {
+    "name": "Xanthine dehydrogenase/oxidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1936": {
+    "name": "Mast/stem cell growth factor receptor Kit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1937": {
+    "name": "Histone deacetylase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1941": {
+    "name": "Histamine H2 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1942": {
+    "name": "Alpha-2B adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1944": {
+    "name": "Neprilysin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1945": {
+    "name": "Melatonin receptor type 1A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1946": {
+    "name": "Melatonin receptor type 1B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1947": {
+    "name": "Thyroid hormone receptor beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1951": {
+    "name": "Amine oxidase [flavin-containing] A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1952": {
+    "name": "Thymidylate synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1955": {
+    "name": "Vascular endothelial growth factor receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1957": {
+    "name": "Insulin-like growth factor 1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1963": {
+    "name": "Thyrotropin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1966": {
+    "name": "Dihydroorotate dehydrogenase (quinone), mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1968": {
+    "name": "Epoxide hydrolase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1974": {
+    "name": "Receptor-type tyrosine-protein kinase FLT3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1977": {
+    "name": "Vitamin D3 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1978": {
+    "name": "Aromatase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1980": {
+    "name": "Sodium channel protein type 5 subunit alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1981": {
+    "name": "Insulin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1983": {
+    "name": "5-hydroxytryptamine receptor 1D",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1985": {
+    "name": "Glucagon receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1987": {
+    "name": "Prostaglandin F2-alpha receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1991": {
+    "name": "Inhibitor of nuclear factor kappa-B kinase subunit beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1993": {
+    "name": "DNA (cytosine-5)-methyltransferase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1994": {
+    "name": "Mineralocorticoid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1995": {
+    "name": "Prostacyclin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL1997": {
+    "name": "Equilibrative nucleoside transporter 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2000": {
+    "name": "Plasma kallikrein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2001": {
+    "name": "P2Y purinoceptor 12",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2002": {
+    "name": "Inosine-5'-monophosphate dehydrogenase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2003": {
+    "name": "Retinoic acid receptor gamma",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2007": {
+    "name": "Platelet-derived growth factor receptor alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2007625": {
+    "name": "Isocitrate dehydrogenase [NADP] cytoplasmic",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2008": {
+    "name": "Retinoic acid receptor beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2010631": {
+    "name": "Atypical chemokine receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2014": {
+    "name": "Nociceptin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2016": {
+    "name": "Coagulation factor IX",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL202": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2026": {
+    "name": "Beta-lactamase",
+    "organism": "Escherichia coli K-12"
+  },
+  "CHEMBL2028": {
+    "name": "Somatostatin receptor type 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL203": {
+    "name": "Epidermal growth factor receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2034": {
+    "name": "Glucocorticoid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2035": {
+    "name": "Muscarinic acetylcholine receptor M5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2039": {
+    "name": "Amine oxidase [flavin-containing] B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL204": {
+    "name": "Prothrombin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2041": {
+    "name": "Proto-oncogene tyrosine-protein kinase receptor Ret",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2047": {
+    "name": "Bile acid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2049": {
+    "name": "Oxytocin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL205": {
+    "name": "Carbonic anhydrase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2051": {
+    "name": "Neuraminidase",
+    "organism": "Influenza A virus (A/Puerto Rico/8/1934(H1N1))"
+  },
+  "CHEMBL2052031": {
+    "name": "Peptidyl-prolyl cis-trans isomerase FKBP5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2055": {
+    "name": "Retinoic acid receptor alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2056": {
+    "name": "D(1A) dopamine receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL206": {
+    "name": "Estrogen receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2061": {
+    "name": "Retinoic acid receptor RXR-alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2069": {
+    "name": "Thromboxane A2 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2069156": {
+    "name": "Kelch-like ECH-associated protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2079845": {
+    "name": "GTPase NRas",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2079846": {
+    "name": "Son of sevenless homolog 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL208": {
+    "name": "Progesterone receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2083": {
+    "name": "Fatty acid-binding protein, adipocyte",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL209": {
+    "name": "Serine protease 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL210": {
+    "name": "Beta-2 adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2107": {
+    "name": "C-X-C chemokine receptor type 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL211": {
+    "name": "Muscarinic acetylcholine receptor M2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL213": {
+    "name": "Beta-1 adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL214": {
+    "name": "5-hydroxytryptamine receptor 1A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2140": {
+    "name": "Tryptophan 2,3-dioxygenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2146302": {
+    "name": "Glutaminase kidney isoform, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2147": {
+    "name": "Serine/threonine-protein kinase pim-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2148": {
+    "name": "Tyrosine-protein kinase JAK3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL215": {
+    "name": "Polyunsaturated fatty acid 5-lipoxygenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2157850": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase 7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL216": {
+    "name": "Muscarinic acetylcholine receptor M1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2169736": {
+    "name": "Tyrosyl-DNA phosphodiesterase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL217": {
+    "name": "D(2) dopamine receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2176771": {
+    "name": "Complement factor D",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2176777": {
+    "name": "Protein mono-ADP-ribosyltransferase PARP14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2179": {
+    "name": "Lysosomal acid glucosylceramidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL218": {
+    "name": "Cannabinoid receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2185": {
+    "name": "Aurora kinase B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2189110": {
+    "name": "Histone-lysine N-methyltransferase EZH2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2189121": {
+    "name": "GTPase KRas",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL219": {
+    "name": "D(4) dopamine receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL220": {
+    "name": "Acetylcholinesterase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2203": {
+    "name": "Motilin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2207": {
+    "name": "Mitogen-activated protein kinase 1",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL2208": {
+    "name": "MAP kinase-activated protein kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL221": {
+    "name": "Prostaglandin G/H synthase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL222": {
+    "name": "Sodium-dependent noradrenaline transporter",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL223": {
+    "name": "Alpha-1D adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2231": {
+    "name": "Cytochrome P450 1A1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL224": {
+    "name": "5-hydroxytryptamine receptor 2A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2243": {
+    "name": "Fatty-acid amide hydrolase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL225": {
+    "name": "5-hydroxytryptamine receptor 2C",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2250": {
+    "name": "Tyrosine-protein kinase Blk",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL226": {
+    "name": "Adenosine receptor A1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2265": {
+    "name": "Liver carboxylesterase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL227": {
+    "name": "Type-1 angiotensin II receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2274": {
+    "name": "Sphingosine 1-phosphate receptor 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2276": {
+    "name": "Mitogen-activated protein kinase 8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL228": {
+    "name": "Sodium-dependent serotonin transporter",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2285": {
+    "name": "A disintegrin and metalloproteinase with thrombospondin motifs 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2288": {
+    "name": "Peptidyl-prolyl cis-trans isomerase NIMA-interacting 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL229": {
+    "name": "Alpha-1A adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2292": {
+    "name": "Dual specificity tyrosine-phosphorylation-regulated kinase 1A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL230": {
+    "name": "Prostaglandin G/H synthase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL231": {
+    "name": "Histamine H1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2311243": {
+    "name": "D-3-phosphoglycerate dehydrogenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2318": {
+    "name": "A disintegrin and metalloproteinase with thrombospondin motifs 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2319": {
+    "name": "Kallikrein-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL232": {
+    "name": "Alpha-1B adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2321643": {
+    "name": "Histone-lysine N-methyltransferase SMYD3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2326": {
+    "name": "Carbonic anhydrase 7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2327": {
+    "name": "Substance-K receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL233": {
+    "name": "Mu-type opioid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2334": {
+    "name": "Caspase-3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2336": {
+    "name": "Mitogen-activated protein kinase 14",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL2337": {
+    "name": "Sodium- and chloride-dependent glycine transporter 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL234": {
+    "name": "D(3) dopamine receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2343": {
+    "name": "Serine/threonine-protein kinase Sgk1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2345": {
+    "name": "Ribosomal protein S6 kinase alpha-3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL235": {
+    "name": "Peroxisome proliferator-activated receptor gamma",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL236": {
+    "name": "Delta-type opioid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2363": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2366517": {
+    "name": "Protease",
+    "organism": "Human immunodeficiency virus 1"
+  },
+  "CHEMBL237": {
+    "name": "Kappa-type opioid receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2373": {
+    "name": "C5a anaphylatoxin chemotactic receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2375207": {
+    "name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL238": {
+    "name": "Sodium-dependent dopamine transporter",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL239": {
+    "name": "Peroxisome proliferator-activated receptor alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2392": {
+    "name": "DNA polymerase beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL240": {
+    "name": "Voltage-gated inwardly rectifying potassium channel KCNH2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2409": {
+    "name": "Bifunctional epoxide hydrolase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL241": {
+    "name": "cGMP-inhibited 3',5'-cyclic phosphodiesterase 3A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2413": {
+    "name": "C-C chemokine receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2414": {
+    "name": "C-C chemokine receptor type 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL242": {
+    "name": "Estrogen receptor beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2425": {
+    "name": "Bifunctional dihydrofolate reductase-thymidylate synthase",
+    "organism": "Toxoplasma gondii"
+  },
+  "CHEMBL243": {
+    "name": "Human immunodeficiency virus type 1 protease",
+    "organism": "Human immunodeficiency virus 1"
+  },
+  "CHEMBL2431": {
+    "name": "RAC-beta serine/threonine-protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2434": {
+    "name": "C-X-C chemokine receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2439": {
+    "name": "Myeloperoxidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL244": {
+    "name": "Coagulation factor X",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2443": {
+    "name": "Kallikrein-7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL245": {
+    "name": "Muscarinic acetylcholine receptor M3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL246": {
+    "name": "Beta-3 adrenergic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL247": {
+    "name": "Human immunodeficiency virus type 1 reverse transcriptase",
+    "organism": "Human immunodeficiency virus 1"
+  },
+  "CHEMBL248": {
+    "name": "Neutrophil elastase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2487": {
+    "name": "Amyloid-beta precursor protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL249": {
+    "name": "Substance-P receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2492": {
+    "name": "Neuronal acetylcholine receptor subunit alpha-7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL250": {
+    "name": "Platelet-activating factor receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2508": {
+    "name": "Cyclin-dependent kinase 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL251": {
+    "name": "Adenosine receptor A2a",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL252": {
+    "name": "Endothelin-1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2525": {
+    "name": "Beta-secretase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2527": {
+    "name": "Serine/threonine-protein kinase Chk2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL253": {
+    "name": "Cannabinoid receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2534": {
+    "name": "3-phosphoinositide-dependent protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2535": {
+    "name": "Solute carrier family 2, facilitated glucose transporter member 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL254": {
+    "name": "3',5'-cyclic-AMP phosphodiesterase 4A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL255": {
+    "name": "Adenosine receptor A2b",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL256": {
+    "name": "Adenosine receptor A3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2563": {
+    "name": "Histone deacetylase 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2564": {
+    "name": "Metabotropic glutamate receptor 5",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2568": {
+    "name": "Glycogen phosphorylase, liver form",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL257": {
+    "name": "Type-2 angiotensin II receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2575": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Gallus gallus"
+  },
+  "CHEMBL258": {
+    "name": "Tyrosine-protein kinase Lck",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2581": {
+    "name": "Cathepsin D",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL259": {
+    "name": "Melanocortin receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2590": {
+    "name": "Aminopeptidase N",
+    "organism": "Sus scrofa"
+  },
+  "CHEMBL2593": {
+    "name": "Glycylpeptide N-tetradecanoyltransferase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2599": {
+    "name": "Tyrosine-protein kinase SYK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL260": {
+    "name": "Mitogen-activated protein kinase 14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2608": {
+    "name": "Lysosomal alpha-glucosidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL261": {
+    "name": "Carbonic anhydrase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL262": {
+    "name": "Glycogen synthase kinase-3 beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2622": {
+    "name": "Aldo-keto reductase family 1 member B1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL263": {
+    "name": "Type-1 angiotensin II receptor B",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2637": {
+    "name": "Mitogen-activated protein kinase 10",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL264": {
+    "name": "Histamine H3 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL265": {
+    "name": "D(1A) dopamine receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2652": {
+    "name": "cGMP-dependent 3',5'-cyclic phosphodiesterase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL267": {
+    "name": "Proto-oncogene tyrosine-protein kinase Src",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL268": {
+    "name": "Cathepsin K",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL269": {
+    "name": "Delta-type opioid receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2693": {
+    "name": "Leucyl-cystinyl aminopeptidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2695": {
+    "name": "Focal adhesion kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL270": {
+    "name": "Mu-type opioid receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2716": {
+    "name": "Histone deacetylase 7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2722": {
+    "name": "Cytochrome P450 11B2, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2728": {
+    "name": "Beta-glucuronidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL273": {
+    "name": "5-hydroxytryptamine receptor 1A",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2730": {
+    "name": "Protein-glutamine gamma-glutamyltransferase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2736": {
+    "name": "Metabotropic glutamate receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL274": {
+    "name": "C-C chemokine receptor type 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2742": {
+    "name": "Fibroblast growth factor receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL275": {
+    "name": "3',5'-cyclic-AMP phosphodiesterase 4B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2756": {
+    "name": "Amine oxidase [flavin-containing] B",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL276": {
+    "name": "Muscarinic acetylcholine receptor M1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2781": {
+    "name": "Sodium/hydrogen exchanger 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2782": {
+    "name": "Sterol O-acyltransferase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2789": {
+    "name": "17-beta-hydroxysteroid dehydrogenase type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL279": {
+    "name": "Vascular endothelial growth factor receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL280": {
+    "name": "Collagenase 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2808": {
+    "name": "Oxysterols receptor LXR-alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2815": {
+    "name": "High affinity nerve growth factor receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2820": {
+    "name": "Coagulation factor XI",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2821": {
+    "name": "Coagulation factor XII",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2828": {
+    "name": "Casein kinase I isoform delta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL283": {
+    "name": "Stromelysin-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2835": {
+    "name": "Tyrosine-protein kinase JAK1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL284": {
+    "name": "Dipeptidyl peptidase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2842": {
+    "name": "Serine/threonine-protein kinase mTOR",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL285": {
+    "name": "Sterol O-acyltransferase 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2850": {
+    "name": "Glycogen synthase kinase-3 alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2851": {
+    "name": "Metabotropic glutamate receptor 2",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2854": {
+    "name": "Gastrin/cholecystokinin type B receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL2857": {
+    "name": "Human rhinovirus A protease",
+    "organism": "Human rhinovirus sp."
+  },
+  "CHEMBL2858": {
+    "name": "Mu-type opioid receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL286": {
+    "name": "Renin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2868": {
+    "name": "Vasopressin V1a receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL287": {
+    "name": "Sigma non-opioid intracellular receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2871": {
+    "name": "Cholecystokinin receptor type A",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL288": {
+    "name": "3',5'-cyclic-AMP phosphodiesterase 4D",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2882": {
+    "name": "Histamine H2 receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL289": {
+    "name": "Cytochrome P450 2D6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2902": {
+    "name": "Dihydrofolate reductase",
+    "organism": "Lactobacillus casei"
+  },
+  "CHEMBL2903": {
+    "name": "Polyunsaturated fatty acid lipoxygenase ALOX15",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2916": {
+    "name": "Telomerase reverse transcriptase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2929": {
+    "name": "Proprotein convertase subtilisin/kexin type 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2949": {
+    "name": "Prostaglandin G/H synthase 1",
+    "organism": "Ovis aries"
+  },
+  "CHEMBL2954": {
+    "name": "Cathepsin S",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2955": {
+    "name": "Sphingosine 1-phosphate receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2959": {
+    "name": "Tyrosine-protein kinase ITK/TSK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2966": {
+    "name": "Adenosine deaminase",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL2971": {
+    "name": "Tyrosine-protein kinase JAK2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2973": {
+    "name": "Rho-associated protein kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL298": {
+    "name": "Gastrin/cholecystokinin type B receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL299": {
+    "name": "Protein kinase C alpha type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL2993": {
+    "name": "Amine oxidase [flavin-containing] B",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL2996": {
+    "name": "Protein kinase C delta type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3004": {
+    "name": "Multidrug resistance-associated protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3009": {
+    "name": "Receptor tyrosine-protein kinase erbB-4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL301": {
+    "name": "Cyclin-dependent kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3012": {
+    "name": "High affinity 3',5'-cyclic-AMP phosphodiesterase 7A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL302": {
+    "name": "Adenosine receptor A2a",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3023": {
+    "name": "Sphingosine kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3024": {
+    "name": "Serine/threonine-protein kinase PLK1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3025": {
+    "name": "Carbonic anhydrase 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3028": {
+    "name": "Prolyl hydroxylase EGLN2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3037": {
+    "name": "Cannabinoid receptor 1",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL304": {
+    "name": "Norepinephrine transporter",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3045": {
+    "name": "Protein kinase C beta type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3048": {
+    "name": "Nitric oxide synthase 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3066": {
+    "name": "Gonadotropin-releasing hormone receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3072": {
+    "name": "Androgen receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL308": {
+    "name": "Cyclin-dependent kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3081": {
+    "name": "Aldo-keto reductase family 1 member B1",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL309": {
+    "name": "Muscarinic acetylcholine receptor M2",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3105": {
+    "name": "Poly [ADP-ribose] polymerase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3108640": {
+    "name": "Bromodomain-containing protein 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3108645": {
+    "name": "Histone-lysine N-methyltransferase NSD2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3108660": {
+    "name": "von Hippel-Lindau disease tumor suppressor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3114": {
+    "name": "Sucrase-isomaltase, intestinal",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3116": {
+    "name": "Cyclin-dependent kinase 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL312": {
+    "name": "Polyunsaturated fatty acid 5-lipoxygenase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL313": {
+    "name": "Sodium-dependent serotonin transporter",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3130": {
+    "name": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit delta isoform",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3132741": {
+    "name": "Peregrin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3138": {
+    "name": "D(3) dopamine receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3142": {
+    "name": "DNA-dependent protein kinase catalytic subunit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3145": {
+    "name": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit beta isoform",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL315": {
+    "name": "Alpha-1B adrenergic receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3155": {
+    "name": "5-hydroxytryptamine receptor 7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3157": {
+    "name": "B2 bradykinin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3160": {
+    "name": "Thymidylate synthase",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL318": {
+    "name": "Adenosine receptor A1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3180": {
+    "name": "Cocaine esterase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3181": {
+    "name": "17-beta-hydroxysteroid dehydrogenase type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL319": {
+    "name": "Alpha-1A adrenergic receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3192": {
+    "name": "Histone deacetylase 8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3198": {
+    "name": "Acetylcholinesterase",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3199": {
+    "name": "Acetylcholinesterase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL320": {
+    "name": "Muscarinic acetylcholine receptor M3",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3201": {
+    "name": "Aryl hydrocarbon receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3202": {
+    "name": "Prolyl endopeptidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL321": {
+    "name": "Matrix metalloproteinase-9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL322": {
+    "name": "5-hydroxytryptamine receptor 2A",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3222": {
+    "name": "Delta-type opioid receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3223": {
+    "name": "5-hydroxytryptamine receptor 7",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3227": {
+    "name": "Metabotropic glutamate receptor 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3229": {
+    "name": "Fatty-acid amide hydrolase 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3230": {
+    "name": "Sphingosine 1-phosphate receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3231": {
+    "name": "Rho-associated protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3234": {
+    "name": "Tyrosine-protein kinase HCK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL324": {
+    "name": "5-hydroxytryptamine receptor 2C",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3242": {
+    "name": "Carbonic anhydrase 12",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3247": {
+    "name": "3-hydroxy-3-methylglutaryl-coenzyme A reductase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL325": {
+    "name": "Histone deacetylase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3251": {
+    "name": "Nuclear factor NF-kappa-B p105 subunit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL326": {
+    "name": "Alpha-1D adrenergic receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3267": {
+    "name": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3268": {
+    "name": "Phosphatidylinositol 4-kinase beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3286": {
+    "name": "Urokinase-type plasminogen activator",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3297639": {
+    "name": "G-protein coupled receptor 52",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL330": {
+    "name": "Glutamate receptor ionotropic, NMDA 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3308": {
+    "name": "Caspase-6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL331": {
+    "name": "Cyclin-dependent kinase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3310": {
+    "name": "Histone deacetylase 11",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3318": {
+    "name": "Tyrosinase",
+    "organism": "Agaricus bisporus"
+  },
+  "CHEMBL332": {
+    "name": "Interstitial collagenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL333": {
+    "name": "72 kDa type IV collagenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL335": {
+    "name": "Tyrosine-protein phosphatase non-receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3351": {
+    "name": "Acetyl-CoA carboxylase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3356": {
+    "name": "Cytochrome P450 1A2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3358": {
+    "name": "Amine oxidase [flavin-containing] A",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3359": {
+    "name": "fMet-Leu-Phe receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3360": {
+    "name": "Adenosine receptor A3",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3371": {
+    "name": "5-hydroxytryptamine receptor 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3374": {
+    "name": "Type-1 angiotensin II receptor",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL3379": {
+    "name": "Cytochrome P450 4F2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL338": {
+    "name": "Sodium-dependent dopamine transporter",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL339": {
+    "name": "D(2) dopamine receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3392948": {
+    "name": "Ferroportin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3397": {
+    "name": "Cytochrome P450 2C9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3399910": {
+    "name": "G protein-coupled receptor 88",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL340": {
+    "name": "Cytochrome P450 3A4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3403": {
+    "name": "Butyrylcholinesterase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3426": {
+    "name": "5-hydroxytryptamine receptor 5A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3437": {
+    "name": "Amine oxidase [copper-containing] 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL344": {
+    "name": "Melanin-concentrating hormone receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3464": {
+    "name": "Nitric oxide synthase, inducible",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3468": {
+    "name": "Caspase-7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3471": {
+    "name": "Human immunodeficiency virus type 1 integrase",
+    "organism": "Human immunodeficiency virus 1"
+  },
+  "CHEMBL3473": {
+    "name": "C-C chemokine receptor type 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3474": {
+    "name": "Phospholipase A2, membrane associated",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3486": {
+    "name": "Dihydroorotate dehydrogenase",
+    "organism": "Plasmodium falciparum"
+  },
+  "CHEMBL3492": {
+    "name": "Proteasome Macropain subunit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3501": {
+    "name": "Cholecystokinin receptor type A",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL3508": {
+    "name": "Gastrin/cholecystokinin type B receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3510": {
+    "name": "Carbonic anhydrase 14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3524": {
+    "name": "Histone deacetylase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3529": {
+    "name": "Inhibitor of nuclear factor kappa-B kinase subunit epsilon",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3540": {
+    "name": "Chemerin-like receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3553": {
+    "name": "Non-receptor tyrosine-protein kinase TYK2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3559": {
+    "name": "Steryl-sulfatase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3563": {
+    "name": "Cruzipain",
+    "organism": "Trypanosoma cruzi"
+  },
+  "CHEMBL3568": {
+    "name": "Nitric oxide synthase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3571": {
+    "name": "Cannabinoid receptor 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3572": {
+    "name": "Cholesteryl ester transfer protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3577": {
+    "name": "Aldehyde dehydrogenase 1A1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3580522": {
+    "name": "Programmed cell death 1 ligand 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3582": {
+    "name": "Protein kinase C epsilon type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3587": {
+    "name": "Dual specificity mitogen-activated protein kinase kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3588740": {
+    "name": "RNA 5'-monophosphate methyltransferase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3589": {
+    "name": "Adenosine kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3594": {
+    "name": "Carbonic anhydrase 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3602": {
+    "name": "Sigma non-opioid intracellular receptor 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3614": {
+    "name": "Kappa-type opioid receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3616": {
+    "name": "Protein kinase C eta type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3622": {
+    "name": "Cytochrome P450 2C19",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3629": {
+    "name": "Casein kinase II subunit alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3632452": {
+    "name": "Mucosa-associated lymphoid tissue lymphoma translocation protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3638344": {
+    "name": "Genome polyprotein",
+    "organism": "Hepatitis C virus genotype 1a (isolate H) (HCV)"
+  },
+  "CHEMBL3649": {
+    "name": "Xanthine dehydrogenase/oxidase",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL3650": {
+    "name": "Fibroblast growth factor receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3663": {
+    "name": "Growth factor receptor-bound protein 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3674": {
+    "name": "Fatty acid-binding protein 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3687": {
+    "name": "Polyunsaturated fatty acid lipoxygenase ALOX12",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3691": {
+    "name": "Autotaxin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3706": {
+    "name": "Disintegrin and metalloproteinase domain-containing protein 17",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3710": {
+    "name": "Prostaglandin E2 receptor EP3 subtype",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3713062": {
+    "name": "Tissue factor pathway inhibitor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3714079": {
+    "name": "G-protein coupled receptor 84",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3714130": {
+    "name": "G-protein coupled receptor 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3714531": {
+    "name": "Palmitoleoyl-protein carboxylesterase NOTUM",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3717": {
+    "name": "Hepatocyte growth factor receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3719": {
+    "name": "Melanocortin receptor 4",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3720": {
+    "name": "ATP-citrate synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3729": {
+    "name": "Carbonic anhydrase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3751648": {
+    "name": "Period circadian protein homolog 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3759": {
+    "name": "Histamine H4 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3763008": {
+    "name": "Protein cereblon",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3764": {
+    "name": "Urotensin-2 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3766": {
+    "name": "Vasopressin V2 receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3769": {
+    "name": "Serine protease 1",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL3772": {
+    "name": "Metabotropic glutamate receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3774295": {
+    "name": "Lysine-specific demethylase 5B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3774298": {
+    "name": "Histone acetyltransferase KAT6A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3776": {
+    "name": "Caspase-8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3778": {
+    "name": "Interleukin-1 receptor-associated kinase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3779755": {
+    "name": "NACHT, LRR and PYD domains-containing protein 3",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3784": {
+    "name": "Histone acetyltransferase p300",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3785": {
+    "name": "Hydroxycarboxylic acid receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3788": {
+    "name": "Serine/threonine-protein kinase PLK4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3795": {
+    "name": "Melanocyte-stimulating hormone receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3797": {
+    "name": "Serine-protein kinase ATM",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3798": {
+    "name": "Calcitonin gene-related peptide type 1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3807": {
+    "name": "Tyrosine-protein phosphatase non-receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3815": {
+    "name": "Squalene synthase",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3816": {
+    "name": "Cytosolic phospholipase A2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3819": {
+    "name": "Lysophosphatidic acid receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3820": {
+    "name": "Hexokinase-4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3830": {
+    "name": "AP2-associated protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3833": {
+    "name": "Trace amine-associated receptor 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3834": {
+    "name": "Cytoplasmic tyrosine-protein kinase BMX",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3837": {
+    "name": "Procathepsin L",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3861": {
+    "name": "[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 2, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3864": {
+    "name": "Tyrosine-protein phosphatase non-receptor type 11",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3869": {
+    "name": "Matrix metalloproteinase-14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3880": {
+    "name": "Heat shock protein HSP 90-alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3884": {
+    "name": "Sodium/glucose cotransporter 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3891": {
+    "name": "Calpain-1 catalytic subunit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3892": {
+    "name": "Sphingosine 1-phosphate receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3905": {
+    "name": "Tyrosine-protein kinase Lyn",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3906": {
+    "name": "Ribosomal protein S6 kinase alpha-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3910": {
+    "name": "11-beta-hydroxysteroid dehydrogenase 1",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL3911": {
+    "name": "Leukotriene B4 receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3920": {
+    "name": "Protein kinase C theta type",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3921": {
+    "name": "Heparanase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3922": {
+    "name": "Methionine aminopeptidase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3943": {
+    "name": "Histamine H1 receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL3948": {
+    "name": "Type-1 angiotensin II receptor",
+    "organism": "Oryctolagus cuniculus"
+  },
+  "CHEMBL3949": {
+    "name": "Endothelin receptor type B",
+    "organism": "Sus scrofa"
+  },
+  "CHEMBL3952": {
+    "name": "Kappa-type opioid receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL3959": {
+    "name": "Ribosyldihydronicotinamide dehydrogenase [quinone]",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3969": {
+    "name": "Carbonic anhydrase 5B, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3973": {
+    "name": "Fibroblast growth factor receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3974": {
+    "name": "Proteinase-activated receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3975": {
+    "name": "Fructose-1,6-bisphosphatase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3976": {
+    "name": "Dipeptidyl peptidase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3979": {
+    "name": "Peroxisome proliferator-activated receptor delta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3983": {
+    "name": "Dual specificity protein kinase TTK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3988583": {
+    "name": "Sepiapterin reductase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3991": {
+    "name": "Coagulation factor VII",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL3994": {
+    "name": "Enoyl-[acyl-carrier-protein] reductase [NADPH] FabI",
+    "organism": "Staphylococcus aureus"
+  },
+  "CHEMBL3996": {
+    "name": "Oxytocin receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL3998": {
+    "name": "D(2) dopamine receptor",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL4005": {
+    "name": "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4015": {
+    "name": "C-C chemokine receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4018": {
+    "name": "Neuropeptide Y receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4026": {
+    "name": "Signal transducer and activator of transcription 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4029": {
+    "name": "C-X-C chemokine receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4036": {
+    "name": "Cyclin-dependent kinase 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4040": {
+    "name": "Mitogen-activated protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4068": {
+    "name": "Chymase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4070": {
+    "name": "Casein kinase II subunit alpha'",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4071": {
+    "name": "Cathepsin G",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4072": {
+    "name": "Cathepsin B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4073": {
+    "name": "Matrilysin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4077": {
+    "name": "Melanocyte-stimulating hormone receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL4078": {
+    "name": "Acetylcholinesterase",
+    "organism": "Electrophorus electricus"
+  },
+  "CHEMBL4080": {
+    "name": "Bombesin receptor subtype-3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4093": {
+    "name": "Oxysterols receptor LXR-beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4096": {
+    "name": "Cellular tumor antigen p53",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4102": {
+    "name": "Prostaglandin G/H synthase 2",
+    "organism": "Ovis aries"
+  },
+  "CHEMBL4105864": {
+    "name": "Sigma intracellular receptor 2",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL4105907": {
+    "name": "Sigma intracellular receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4123": {
+    "name": "Neurotensin receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4124": {
+    "name": "Histamine H3 receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL4128": {
+    "name": "Angiopoietin-1 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4130": {
+    "name": "Endothelin-1 receptor",
+    "organism": "Sus scrofa"
+  },
+  "CHEMBL4142": {
+    "name": "Fibroblast growth factor receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4143": {
+    "name": "Calpain-2 catalytic subunit",
+    "organism": "Sus scrofa"
+  },
+  "CHEMBL4145": {
+    "name": "Histone deacetylase 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4153": {
+    "name": "Sigma non-opioid intracellular receptor 1",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL4158": {
+    "name": "Fatty acid synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4159": {
+    "name": "3-hydroxyacyl-CoA dehydrogenase type-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4163": {
+    "name": "Toll-like receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4179": {
+    "name": "Mitogen-activated protein kinase 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4188": {
+    "name": "Rhodesain",
+    "organism": "Trypanosoma brucei rhodesiense"
+  },
+  "CHEMBL4191": {
+    "name": "Monoglyceride lipase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4198": {
+    "name": "E3 ubiquitin-protein ligase XIAP",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4203": {
+    "name": "Dual specificity protein kinase CLK4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4204": {
+    "name": "MAP kinase-interacting serine/threonine-protein kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4224": {
+    "name": "Dual specificity protein kinase CLK1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4225": {
+    "name": "Dual specificity protein kinase CLK2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4226": {
+    "name": "Dual specificity protein kinase CLK3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4227": {
+    "name": "N-formyl peptide receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4235": {
+    "name": "11-beta-hydroxysteroid dehydrogenase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4246": {
+    "name": "Tyrosine-protein kinase Tec",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4247": {
+    "name": "ALK tyrosine kinase receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4261": {
+    "name": "Hypoxia-inducible factor 1-alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4282": {
+    "name": "RAC-alpha serine/threonine-protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4295646": {
+    "name": "Mannan-binding lectin serine protease 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4296": {
+    "name": "Sodium channel protein type 9 subunit alpha",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4296320": {
+    "name": "RNA-directed RNA polymerase",
+    "organism": "Hepacivirus hominis"
+  },
+  "CHEMBL4302": {
+    "name": "ATP-dependent translocase ABCB1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4303": {
+    "name": "Heat shock protein HSP 90-beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4308": {
+    "name": "B1 bradykinin receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4315": {
+    "name": "P2Y purinoceptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4321": {
+    "name": "Prostaglandin G/H synthase 2",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL4333": {
+    "name": "Sphingosine 1-phosphate receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4354": {
+    "name": "Mu-type opioid receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL4360": {
+    "name": "Monocarboxylate transporter 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4361": {
+    "name": "Induced myeloid leukemia cell differentiation protein Mcl-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4367": {
+    "name": "Tyrosine-protein kinase TXK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4372": {
+    "name": "Lethal factor",
+    "organism": "Bacillus anthracis"
+  },
+  "CHEMBL4393": {
+    "name": "Macrophage metalloelastase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4394": {
+    "name": "Sphingosine kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4409": {
+    "name": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4411": {
+    "name": "Prostaglandin E synthase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4414": {
+    "name": "Plasmepsin II",
+    "organism": "Plasmodium falciparum"
+  },
+  "CHEMBL4422": {
+    "name": "Free fatty acid receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4423": {
+    "name": "C-C chemokine receptor type 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4425": {
+    "name": "Dual specificity calcium/calmodulin-dependent 3',5'-cyclic nucleotide phosphodiesterase 1B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4427": {
+    "name": "Prostaglandin D2 receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4429": {
+    "name": "Neuromedin-K receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4437": {
+    "name": "Phosphatidylinositol 3-kinase regulatory subunit beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4439": {
+    "name": "TGF-beta receptor type-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4441": {
+    "name": "C-X-C chemokine receptor type 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4462": {
+    "name": "NAD-dependent protein deacetylase sirtuin-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4471": {
+    "name": "Prothrombin",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL4477": {
+    "name": "Metabotropic glutamate receptor 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL4478": {
+    "name": "Voltage-dependent N-type calcium channel subunit alpha-1B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4481": {
+    "name": "Nitric oxide synthase, inducible",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4489": {
+    "name": "Melanocortin receptor 5",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL4501": {
+    "name": "Ribosomal protein S6 kinase beta-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4506": {
+    "name": "NAD-dependent protein deacetylase sirtuin-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4508": {
+    "name": "Glutaminyl-peptide cyclotransferase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4518": {
+    "name": "P2Y purinoceptor 14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4523": {
+    "name": "Serine/threonine-protein kinase pim-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4523156": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase 19",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4523357": {
+    "name": "Ubiquitin carboxyl-terminal hydrolase 30",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4523377": {
+    "name": "Stimulator of interferon genes protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4523582": {
+    "name": "Replicase polyprotein 1ab",
+    "organism": "Severe acute respiratory syndrome coronavirus 2"
+  },
+  "CHEMBL4523954": {
+    "name": "Nonstructural protein 3",
+    "organism": "Zika virus"
+  },
+  "CHEMBL4527": {
+    "name": "TRAF2 and NCK-interacting protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4531": {
+    "name": "Galectin-3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4550": {
+    "name": "Arachidonate 5-lipoxygenase-activating protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4561": {
+    "name": "Neuropeptide Y receptor type 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4566": {
+    "name": "Endothelin-1 receptor",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL4578": {
+    "name": "Maternal embryonic leucine zipper kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4581": {
+    "name": "Kinesin-like protein KIF11",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4588": {
+    "name": "Neutrophil collagenase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4598": {
+    "name": "Serine/threonine-protein kinase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4599": {
+    "name": "Activated CDC42 kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4600": {
+    "name": "Serine/threonine-protein kinase PAK 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4601": {
+    "name": "Protein-tyrosine kinase 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4607": {
+    "name": "Type-2 angiotensin II receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4608": {
+    "name": "Melanocortin receptor 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4616": {
+    "name": "Growth hormone secretagogue receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4618": {
+    "name": "Leukotriene A-4 hydrolase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4620": {
+    "name": "Genome polyprotein",
+    "organism": "Hepatitis C virus genotype 1a (isolate 1) (HCV)"
+  },
+  "CHEMBL4625": {
+    "name": "Bcl-2-like protein 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4630": {
+    "name": "Serine/threonine-protein kinase Chk1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4644": {
+    "name": "Melanocortin receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4657": {
+    "name": "Dipeptidyl peptidase 8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4660": {
+    "name": "ADP-ribosyl cyclase/cyclic ADP-ribose hydrolase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4662": {
+    "name": "Proteasome Macropain subunit MB1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4681": {
+    "name": "Aldo-keto reductase family 1 member C3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4683": {
+    "name": "Prolyl endopeptidase FAP",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4685": {
+    "name": "Indoleamine 2,3-dioxygenase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4691": {
+    "name": "Proteinase-activated receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4697": {
+    "name": "Hexose transporter 1",
+    "organism": "Plasmodium falciparum"
+  },
+  "CHEMBL4718": {
+    "name": "MAP kinase-interacting serine/threonine-protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4722": {
+    "name": "Aurora kinase A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4739695": {
+    "name": "N6-adenosine-methyltransferase catalytic subunit",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4766": {
+    "name": "[Pyruvate dehydrogenase (acetyl-transferring)] kinase isozyme 1, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4768": {
+    "name": "Acetylcholinesterase",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL4769": {
+    "name": "Geranylgeranyl pyrophosphate synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4774": {
+    "name": "Melanocortin receptor 3",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL4777": {
+    "name": "Neuropeptide Y receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4780": {
+    "name": "Acetylcholinesterase",
+    "organism": "Torpedo californica"
+  },
+  "CHEMBL4789": {
+    "name": "Carbonic anhydrase 5A, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4792": {
+    "name": "Orexin receptor type 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4793": {
+    "name": "Dipeptidyl peptidase 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4794": {
+    "name": "Transient receptor potential cation channel subfamily V member 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4801": {
+    "name": "Caspase-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4816": {
+    "name": "RAC-gamma serine/threonine-protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4822": {
+    "name": "Beta-secretase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4828": {
+    "name": "Synaptic vesicular amine transporter",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL4829": {
+    "name": "Acetyl-CoA carboxylase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4835": {
+    "name": "L-lactate dehydrogenase A chain",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4879459": {
+    "name": "E3 ubiquitin-protein ligase CBL-B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4879514": {
+    "name": "Microtubule-associated protein 1 light chain 3 beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4895": {
+    "name": "Tyrosine-protein kinase receptor UFO",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4898": {
+    "name": "BDNF/NT-3 growth factors receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4908": {
+    "name": "Trace amine-associated receptor 1",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL4937": {
+    "name": "Casein kinase I isoform epsilon",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4975": {
+    "name": "Adenosine receptor A1",
+    "organism": "Bos taurus"
+  },
+  "CHEMBL4979": {
+    "name": "Sodium/glucose cotransporter 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL4980": {
+    "name": "Neuronal acetylcholine receptor subunit alpha-7",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL5014": {
+    "name": "Receptor-interacting serine/threonine-protein kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5017": {
+    "name": "5-hydroxytryptamine receptor 4",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5023": {
+    "name": "E3 ubiquitin-protein ligase Mdm2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5024": {
+    "name": "Serine/threonine-protein kinase ATR",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5027": {
+    "name": "Flap endonuclease 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5071": {
+    "name": "Prostaglandin D2 receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5076": {
+    "name": "Histamine H3 receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5077": {
+    "name": "Butyrylcholinesterase",
+    "organism": "Equus caballus"
+  },
+  "CHEMBL5103": {
+    "name": "Polyamine deacetylase HDAC10",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5113": {
+    "name": "Orexin/Hypocretin receptor type 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5122": {
+    "name": "Discoidin domain-containing receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5136": {
+    "name": "Platelet-activating factor receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5137": {
+    "name": "Metabotropic glutamate receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5145": {
+    "name": "Serine/threonine-protein kinase B-raf",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5147": {
+    "name": "Ephrin type-B receptor 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5160": {
+    "name": "Transient receptor potential cation channel subfamily A member 1",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL5162": {
+    "name": "Neuropeptide S receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5203": {
+    "name": "Deoxyuridine 5'-triphosphate nucleotidohydrolase, mitochondrial",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5251": {
+    "name": "Tyrosine-protein kinase BTK",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5263": {
+    "name": "Glucose-dependent insulinotropic receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL5282": {
+    "name": "Cytochrome P450 2A6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5285": {
+    "name": "Mitogen-activated protein kinase kinase kinase 5",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5314": {
+    "name": "Tyrosine-protein kinase receptor TYRO3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5319": {
+    "name": "Epithelial discoidin domain-containing receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5331": {
+    "name": "Tyrosine-protein kinase Mer",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5358": {
+    "name": "eIF-2-alpha kinase GCN2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5366": {
+    "name": "Poly [ADP-ribose] polymerase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5373": {
+    "name": "Cannabinoid receptor 2",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL5393": {
+    "name": "Broad substrate specificity ATP-binding cassette transporter ABCG2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5401": {
+    "name": "Signal transducer and activator of transcription 6",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5407": {
+    "name": "Serine/threonine-protein kinase pim-3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5408": {
+    "name": "Serine/threonine-protein kinase TBK1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5409": {
+    "name": "G-protein coupled bile acid receptor 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5414": {
+    "name": "Beta-2 adrenergic receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5422": {
+    "name": "Protein disulfide-isomerase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5443": {
+    "name": "Cell division cycle 7-related protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5462": {
+    "name": "Baculoviral IAP repeat-containing protein 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5464": {
+    "name": "Receptor-interacting serine/threonine-protein kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5465386": {
+    "name": "Metallo-beta-lactamase type 2",
+    "organism": "Bacteria"
+  },
+  "CHEMBL5469": {
+    "name": "Protein-tyrosine kinase 2-beta",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5471": {
+    "name": "Beta-1 adrenergic receptor",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5485": {
+    "name": "D-amino-acid oxidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5491": {
+    "name": "Wee1-like protein kinase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5493": {
+    "name": "Free fatty acid receptor 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5498": {
+    "name": "Muscarinic acetylcholine receptor M3",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5500": {
+    "name": "Histone acetyltransferase KAT2B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5514": {
+    "name": "Huntingtin",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5524": {
+    "name": "Protein arginine N-methyltransferase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5543": {
+    "name": "Dual specificity tyrosine-phosphorylation-regulated kinase 1B",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5555": {
+    "name": "Stearoyl-CoA desaturase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5567": {
+    "name": "Luciferin 4-monooxygenase",
+    "organism": "Photinus pyralis"
+  },
+  "CHEMBL5568": {
+    "name": "Proto-oncogene tyrosine-protein kinase ROS",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5570": {
+    "name": "Macrophage colony-stimulating factor 1 receptor",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL5608": {
+    "name": "NT-3 growth factor receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5619": {
+    "name": "DNA repair nuclease/redox regulator APEX1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5620": {
+    "name": "Proteasome subunit beta type-8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5645": {
+    "name": "Cysteinyl leukotriene receptor 1",
+    "organism": "Cavia porcellus"
+  },
+  "CHEMBL5646": {
+    "name": "N-formyl peptide receptor 3",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5652": {
+    "name": "Glucose-dependent insulinotropic receptor",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5658": {
+    "name": "Prostaglandin E synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5697": {
+    "name": "Egl nine homolog 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5719": {
+    "name": "Cyclin-dependent kinase 8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5747": {
+    "name": "CREB-binding protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5749": {
+    "name": "Mitogen-activated protein kinase kinase kinase kinase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5763": {
+    "name": "Cholinesterase",
+    "organism": "Equus caballus"
+  },
+  "CHEMBL5800": {
+    "name": "Falcipain 2",
+    "organism": "Plasmodium falciparum"
+  },
+  "CHEMBL5804": {
+    "name": "Toll-like receptor 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5805": {
+    "name": "Toll-like receptor 8",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5815": {
+    "name": "C-C chemokine receptor type 9",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5853": {
+    "name": "Diacylglycerol O-acyltransferase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5855": {
+    "name": "Serine/threonine-protein kinase Nek1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5879": {
+    "name": "Hematopoietic prostaglandin D synthase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5888": {
+    "name": "Mitogen-activated protein kinase kinase kinase 14",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5896": {
+    "name": "Lysine-specific demethylase 4A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5903": {
+    "name": "Activin receptor type-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5925": {
+    "name": "Ectonucleotide pyrophosphatase/phosphodiesterase family member 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5932": {
+    "name": "LIM domain kinase 2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5936": {
+    "name": "Toll-like receptor 7",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5957": {
+    "name": "5'-nucleotidase",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5971": {
+    "name": "Protein smoothened",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL5979": {
+    "name": "Alkaline phosphatase, tissue-nonspecific isozyme",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6009": {
+    "name": "Diacylglycerol O-acyltransferase 1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6032": {
+    "name": "Histone-lysine N-methyltransferase EHMT2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6080": {
+    "name": "Protein smoothened",
+    "organism": "Mus musculus"
+  },
+  "CHEMBL6110": {
+    "name": "Thioredoxin glutathione reductase",
+    "organism": "Schistosoma mansoni"
+  },
+  "CHEMBL6111": {
+    "name": "Protein-arginine deiminase type-4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6115": {
+    "name": "Lysosomal protective protein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6120": {
+    "name": "Solute carrier family 22 member 12",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6135": {
+    "name": "Neuraminidase",
+    "organism": "Influenza A virus"
+  },
+  "CHEMBL6136": {
+    "name": "Lysine-specific histone demethylase 1A",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6140": {
+    "name": "cAMP and cAMP-inhibited cGMP 3',5'-cyclic phosphodiesterase 10A",
+    "organism": "Rattus norvegicus"
+  },
+  "CHEMBL6141": {
+    "name": "Acyl-CoA:cholesterol acyltransferase",
+    "organism": "Oryctolagus cuniculus"
+  },
+  "CHEMBL6152": {
+    "name": "Alpha-synuclein",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6154": {
+    "name": "Poly [ADP-ribose] polymerase tankyrase-2",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6164": {
+    "name": "Poly [ADP-ribose] polymerase tankyrase-1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6166": {
+    "name": "Mitogen-activated protein kinase kinase kinase kinase 4",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6167": {
+    "name": "Serine/threonine-protein kinase LATS1",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6175": {
+    "name": "Lysine-specific demethylase 4C",
+    "organism": "Homo sapiens"
+  },
+  "CHEMBL6184": {
+    "name": "Transporter",
+    "organism": "Rattus norvegicus"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "model": "YOLOE-26s-seg",
+  "source": "https://github.com/ultralytics/ultralytics",
+  "checkpoint_url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26s-seg.pt",
+  "documentation": "https://docs.ultralytics.com/models/yoloe/",
+  "prompts": [
+    "plant root",
+    "tree bark",
+    "seed",
+    "flower",
+    "fruit",
+    "plant stem",
+    "rhizome",
+    "plant latex",
+    "tree resin",
+    "plant"
+  ],
+  "sha256": {
+    "yoloe-26s-seg.pt": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+    "plant-parts.npz": "f60ed655435106dba31158533b2c1910be1865852590a6283869949f6eb75f24"
+  },
+  "scope": "Experimental zero-shot localization; not botanical authentication or validated condition assessment"
+}

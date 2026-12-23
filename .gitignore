@@ -29,3 +29,16 @@ data/test-artifacts/
 *.key
 .DS_Store
 Thumbs.db
+
+# One-time text encoder is unnecessary once prompt embeddings are prepared.
+models/yolo/mobileclip2_b.ts
+models/yolo/config/
+
+# Download reproducibly with scripts/fetch_plant_part_assets.py.
+models/plant-organs/model.safetensors
+
+# Local source photographs used for the photo-identity evaluation.
+/plant-part-training/data/medicinal-leaf-images/
+/models/plant-organs/*.partial
+data/reference/lotus/*.gz.part
+models/plant-organs/*.part

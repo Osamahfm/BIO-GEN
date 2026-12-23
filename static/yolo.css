@@ -1,0 +1,62 @@
+.yolo-workspace { margin:1.2rem 0; border:1px solid #d5e3d5; border-radius:12px; overflow:hidden; background:#fff; }
+.yolo-workspace header { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; padding:1.2rem; background:#eff6eb; }
+.yolo-eyebrow { display:block; color:#5e7e66; font-size:.63rem; letter-spacing:.12em; font-weight:700; }
+.yolo-workspace header h4 { margin:.4rem 0; font-size:1.35rem; }.yolo-workspace header p { margin:0; font-size:.8rem; line-height:1.6; max-width:36rem; color:#56705c; }
+.yolo-body { padding:1rem; }.yolo-controls { display:flex; align-items:end; gap:.7rem; flex-wrap:wrap; margin:0; }.yolo-controls label { margin:0; font-size:.75rem; max-width:10rem; }.yolo-controls input { padding:.6rem; }
+.yolo-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:1rem 0; }.yolo-summary>div { background:#f4f8f0; border:1px solid #e3eadd; border-radius:7px; padding:.7rem; }.yolo-summary strong { display:block; font-size:1.15rem; }.yolo-summary span { font-size:.67rem; color:#66806b; }
+.yolo-view-controls { display:flex; gap:.4rem; margin-bottom:.6rem; }.yolo-view-controls .button { padding:.45rem .6rem; font-size:.7rem; }.yolo-view-controls [aria-pressed=true] { background:#e8f2e5; border-color:#568066; }
+.yolo-result-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:.8rem; align-items:start; }.yolo-image { margin:0; position:relative; background:#f4f6ef; border-radius:8px; overflow:hidden; }.yolo-image>img { display:block; width:100%; height:auto; }
+.yolo-boxes { position:absolute; inset:0; }.yolo-boxes button { position:absolute; background:transparent; border:1px solid transparent; border-radius:3px; cursor:pointer; padding:0; }.yolo-boxes button>span { position:absolute; top:0;left:0; color:#fff; background:#1f5a40e0; padding:.18rem .3rem; font-size:.58rem; opacity:0; }.yolo-boxes button:hover,.yolo-boxes button[aria-pressed=true] { border:2px solid #d7a547; background:#d9b85212; z-index:1; }.yolo-boxes button:hover>span,.yolo-boxes button[aria-pressed=true]>span { opacity:1; }
+.yolo-leaf-list { display:grid; gap:.5rem; max-height:24rem; overflow-y:auto; }.yolo-leaf { display:flex; gap:.6rem; align-items:center; padding:.5rem; border:1px solid #e0e9dc; border-radius:7px; background:#fff; cursor:pointer; text-align:left; color:inherit; font-family:inherit; }.yolo-leaf img { width:3.5rem;height:3.5rem;object-fit:contain;background:#f2f7ed;border-radius:4px; }.yolo-leaf strong { display:block;font-size:.8rem; }.yolo-leaf small { display:block;font-size:.65rem;line-height:1.6;color:#657d68; }.yolo-leaf[aria-pressed=true] { border-color:#49805b;background:#eef7e8;box-shadow:inset 3px 0 #49805b; }
+.yolo-selection-note { font-size:.8rem; color:#4e6d57; }.yolo-body details { border-top:1px solid #e3eadd;padding-top:.7rem;margin-top:.9rem; }.yolo-body details p { font-size:.75rem;line-height:1.6; }.yolo-quality { border:1px solid #d8e4d5;border-radius:8px;padding:1rem;margin-top:1rem; }.yolo-quality h4 { margin:.35rem 0; }.yolo-quality p { margin:.4rem 0;font-size:.8rem; }.yolo-colour-metrics { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0; }.yolo-colour-metrics strong,.yolo-colour-metrics span { display:block; }.yolo-colour-metrics strong { font-size:1.2rem; }.yolo-colour-metrics span { font-size:.7rem;color:#69806e; }
+@media(max-width:700px){.yolo-result-grid {grid-template-columns:minmax(0,1fr);}.yolo-leaf-list {grid-template-columns:repeat(2,minmax(0,1fr));max-height:17rem;}.yolo-leaf {padding:.35rem;gap:.35rem;}.yolo-leaf img {width:2.5rem;height:2.5rem;}}
+@media(max-width:420px){.yolo-workspace header{flex-wrap:wrap;}.yolo-summary{gap:.3rem;}.yolo-summary>div{padding:.5rem;}.yolo-summary strong{font-size:.95rem;}.yolo-colour-metrics{gap:.4rem;}.yolo-colour-metrics strong{font-size:1rem;}}
+
+.yolo-species-comparison {margin-top:1rem;padding-top:1rem;border-top:1px solid #dce8d7;}
+.yolo-species-comparison > strong {font-size:.83rem;}
+
+.yolo-workspace > header {height:auto;min-height:0;}
+.yolo-workspace header .pill {white-space:nowrap;}
+
+/* Process 2 */
+.quality-workspace{container:quality / inline-size;color:#173e34;overflow-wrap:anywhere}
+.quality-workspace .section-top h3{font-size:clamp(21px,3cqi,27px);letter-spacing:-.025em;margin:9px 0 6px}
+.quality-workspace .subtle,.quality-workspace .quality-checks p,.quality-tip p{font-size:13px;line-height:1.55;color:#52685f;margin:5px 0}
+.quality-identity{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;margin:20px 0;background:#f5f9f5;border:1px solid #dbe7de;border-radius:14px}
+.quality-identity small{display:block;color:#52685f;margin-top:4px}
+.quality-identity .button{flex:none;background:white}
+.quality-workspace .yolo-workspace,.quality-workspace .quality-checks>section{border:0;background:none;padding:0;overflow:visible;margin:24px 0}
+.quality-workspace .yolo-workspace header{position:static;height:auto;padding:0;background:none;border:0;box-shadow:none;flex-wrap:wrap;gap:8px}
+.quality-workspace .yolo-workspace header h4,.quality-workspace .quality-title{font-size:17px;color:#173e34;margin:0 0 6px}
+.quality-workspace .quality-title{display:flex;align-items:center;gap:16px;margin-top:26px}
+.quality-title:after{content:"";height:1px;background:#dfe8e1;flex:1}
+.quality-workspace .yolo-body{padding:0}
+.quality-workspace .yolo-controls{display:grid;grid-template-columns:minmax(0,1fr) 145px auto;gap:12px;margin:16px 0}
+.quality-workspace .yolo-controls label,.quality-checks label{max-width:none;min-width:0;font-size:13px;color:#29483d}
+.quality-workspace :is(select,.yolo-controls input){width:100%;height:44px;box-sizing:border-box;font-size:13px;padding:0 10px;border-radius:8px;background:white}
+.quality-workspace .yolo-controls button{min-height:44px}
+.quality-workspace summary{cursor:pointer;font-size:13px;font-weight:600;color:#245841}
+.quality-workspace .yolo-body details,.quality-outline,.quality-workspace>details.subtle{background:white;border:0;border-top:1px solid #dfe8e1;border-radius:0;margin:10px 0 0;padding:13px 0 8px;font-size:13px}
+.quality-workspace :is(.metrics,.yolo-summary,.yolo-colour-metrics){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f4f8f5;border-radius:12px;gap:0;padding:15px 0;margin:16px 0}
+.quality-workspace :is(.metrics,.yolo-summary,.yolo-colour-metrics)>div{background:none;border:0;border-radius:0;padding:0 16px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.quality-workspace :is(.metrics,.yolo-summary,.yolo-colour-metrics)>div+div{border-left:1px solid #d7e4db}
+.quality-workspace :is(.metric b,.yolo-summary strong,.yolo-colour-metrics strong){font-size:17px;font-variant-numeric:tabular-nums}
+.quality-workspace :is(.metric small,.yolo-summary span,.yolo-colour-metrics span,figcaption){font-size:12px;color:#50695b;line-height:1.5}
+.quality-workspace .image-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;margin:16px 0}
+.quality-workspace .image-pair img{object-fit:contain;width:100%;height:clamp(180px,30cqi,340px);border-radius:12px}
+.quality-workspace .yolo-view-controls,.quality-workspace .leaf-outline-controls{flex-wrap:wrap}
+.quality-workspace .yolo-view-controls [aria-pressed=true]{background:#174a3a;color:white}
+.quality-workspace .quality-checks .field-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));align-items:end;gap:16px}
+.quality-tip{border-left:3px solid #84ad93;padding-left:14px;font-size:14px}
+.quality-workspace .form-actions span{font-size:12px}
+@container quality (max-width:680px){
+ .quality-workspace .yolo-controls,.quality-workspace .yolo-result-grid{grid-template-columns:minmax(0,1fr)}
+ .quality-workspace .yolo-leaf-list{max-height:210px}
+}
+@container quality (max-width:510px){
+ .quality-workspace :is(.metrics,.yolo-summary,.yolo-colour-metrics){grid-template-columns:1fr;gap:14px}
+ .quality-workspace :is(.metrics,.yolo-summary,.yolo-colour-metrics)>div+div{border:0}
+ .quality-workspace :is(.quality-identity,.section-top,.form-actions){flex-direction:column;align-items:stretch}
+ .quality-workspace .pill{align-self:flex-start}
+ .quality-workspace .yolo-leaf-list{grid-template-columns:1fr}
+}

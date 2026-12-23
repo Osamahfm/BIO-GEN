@@ -1,0 +1,353 @@
+{
+  "part": "seed",
+  "task": "plant_species_identification",
+  "model_version": "dinov2-v1",
+  "backbone_type": "dinov2-small",
+  "feature_recipe": "Concatenated CLS token and mean patch token; official pinned DINOv2 preprocessing",
+  "classifier": "linear",
+  "labels": [
+    "Adenanthera pavonina",
+    "Anacardium occidentale",
+    "Cannabis sativa",
+    "Carya illinoinensis",
+    "Cicer arietinum",
+    "Coffea arabica",
+    "Cordeauxia edulis",
+    "Phaseolus vulgaris",
+    "Zea mays"
+  ],
+  "total_images": 567,
+  "class_counts": {
+    "Adenanthera pavonina": 54,
+    "Anacardium occidentale": 64,
+    "Cannabis sativa": 20,
+    "Carya illinoinensis": 79,
+    "Cicer arietinum": 52,
+    "Coffea arabica": 100,
+    "Cordeauxia edulis": 18,
+    "Phaseolus vulgaris": 80,
+    "Zea mays": 100
+  },
+  "split_counts": {
+    "train": 351,
+    "validation": 108,
+    "test": 108
+  },
+  "source_groups": {
+    "train": 302,
+    "validation": 94,
+    "test": 94
+  },
+  "group_overlap": 0,
+  "sources": [
+    {
+      "name": "TPC-268 species-organ labels (selected source subset)",
+      "url": "https://huggingface.co/datasets/jinyu-xu/TPC-268",
+      "license": "CC BY-NC 4.0 per upstream LICENSE; also retain CC BY-NC-SA 4.0 repository-card notice"
+    }
+  ],
+  "split_method": "Fixed grouped splits retained; source tree IDs for bark and perceptual-hash groups otherwise.",
+  "validation_accuracy": 0.9722222222222222,
+  "validation_macro_f1": 0.9604674192909487,
+  "model_selection": [
+    {
+      "kind": "linear",
+      "C": 0.01,
+      "validation_accuracy": 0.9629629629629629,
+      "validation_macro_f1": 0.9524828113063408
+    },
+    {
+      "kind": "linear",
+      "C": 0.1,
+      "validation_accuracy": 0.9722222222222222,
+      "validation_macro_f1": 0.9604674192909487
+    },
+    {
+      "kind": "linear",
+      "C": 1.0,
+      "validation_accuracy": 0.9722222222222222,
+      "validation_macro_f1": 0.9604674192909487
+    },
+    {
+      "kind": "rbf",
+      "alpha": 0.1,
+      "validation_accuracy": 0.9629629629629629,
+      "validation_macro_f1": 0.942339975076548
+    },
+    {
+      "kind": "rbf",
+      "alpha": 1,
+      "validation_accuracy": 0.9629629629629629,
+      "validation_macro_f1": 0.942339975076548
+    },
+    {
+      "kind": "rbf",
+      "alpha": 10,
+      "validation_accuracy": 0.9444444444444444,
+      "validation_macro_f1": 0.8841389168754898
+    }
+  ],
+  "temperature": 0.6154305898249748,
+  "accept_threshold": 0.8,
+  "test_accuracy": 0.9722222222222222,
+  "test_macro_f1": 0.9662979733086957,
+  "report": {
+    "Adenanthera pavonina": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Anacardium occidentale": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 13.0
+    },
+    "Cannabis sativa": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "Carya illinoinensis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 15.0
+    },
+    "Cicer arietinum": {
+      "precision": 0.9166666666666666,
+      "recall": 1.0,
+      "f1-score": 0.9565217391304348,
+      "support": 11.0
+    },
+    "Coffea arabica": {
+      "precision": 0.9444444444444444,
+      "recall": 0.9444444444444444,
+      "f1-score": 0.9444444444444444,
+      "support": 18.0
+    },
+    "Cordeauxia edulis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "Phaseolus vulgaris": {
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.9629629629629629,
+      "support": 14.0
+    },
+    "Zea mays": {
+      "precision": 0.9523809523809523,
+      "recall": 1.0,
+      "f1-score": 0.975609756097561,
+      "support": 20.0
+    },
+    "accuracy": 0.9722222222222222,
+    "macro avg": {
+      "precision": 0.9792768959435626,
+      "recall": 0.9581128747795415,
+      "f1-score": 0.9662979733086957,
+      "support": 108.0
+    },
+    "weighted avg": {
+      "precision": 0.9734347442680776,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9717035848373974,
+      "support": 108.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20
+    ]
+  ],
+  "test_selective_count": 101,
+  "test_selective_accuracy": 1.0,
+  "accuracy_target": 0.8,
+  "accuracy_target_met": true,
+  "scope": "Only the named training species and source-photo conditions; not independent field accuracy or botanical authentication.",
+  "limitations": [
+    "Closed-set scores do not establish identity of unfamiliar species.",
+    "No physical plant IDs are available for most data sources.",
+    "Source/background bias and small per-class samples limit generalisation.",
+    "Model selection and temperature use validation only; test is not used to choose configurations."
+  ],
+  "sha256": {
+    "head.npz": "a10e473fd33b1d0143824361fb7d97f094d06cfb397ab67b7975600ef37eb960",
+    "backbone": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "training_manifest": "d08f501846f9c6762235b8f2d5c1fc5dcfbc8e9b8cd165f2c90047e14e5f5aba"
+  },
+  "validation_report": {
+    "Adenanthera pavonina": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Anacardium occidentale": {
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9411764705882353,
+      "support": 9.0
+    },
+    "Cannabis sativa": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Carya illinoinensis": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 14.0
+    },
+    "Cicer arietinum": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Coffea arabica": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1-score": 0.9333333333333333,
+      "support": 21.0
+    },
+    "Cordeauxia edulis": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "Phaseolus vulgaris": {
+      "precision": 1.0,
+      "recall": 0.9411764705882353,
+      "f1-score": 0.9696969696969697,
+      "support": 17.0
+    },
+    "Zea mays": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 20.0
+    },
+    "accuracy": 0.9722222222222222,
+    "macro avg": {
+      "precision": 0.9861111111111112,
+      "recall": 0.944081336238199,
+      "f1-score": 0.9604674192909487,
+      "support": 108.0
+    },
+    "weighted avg": {
+      "precision": 0.9756944444444444,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9718095992605796,
+      "support": 108.0
+    }
+  },
+  "test_accuracy_wilson95": [
+    0.9214952880548753,
+    0.9905088320578553
+  ]
+}

@@ -1,0 +1,52 @@
+/* Process 1 only */
+.profile-workspace{container:profile / inline-size;color:#173e34;overflow-wrap:anywhere}
+.profile-workspace .section-top h3{font-size:clamp(21px,3cqi,27px);letter-spacing:-.025em;margin:9px 0 6px}
+.profile-workspace .subtle{font-size:13px;line-height:1.5;color:#52685f;margin:5px 0}
+.profile-photo{margin:21px 0;display:grid;gap:18px;background:#f5f9f5;border:1px solid #dbe7de;border-radius:14px;padding:18px;align-items:center}
+.profile-photo .specimen,.profile-photo .upload-box{margin:0;padding:0;border:0;background:none;min-width:0}
+.profile-photo .specimen img{width:106px;height:112px;background:white;border:1px solid #dae5dc;border-radius:10px}
+.profile-photo .specimen .button{margin-top:6px;background:white;padding:9px 14px}
+.profile-photo .upload-box>span{background:#dfede3;color:#165540;border-radius:50%;width:42px;text-align:center;line-height:42px}
+.profile-photo .specimen+.upload-box>span{display:none}
+.profile-photo label,.profile-photo .specimen>div,#profileForm label{min-width:0}
+.profile-photo input[type=file]{width:100%;font-size:12px;color:#49645a;margin:4px 0 0}
+.profile-photo input::file-selector-button{background:white;color:#154f40;border:1px solid #bfd4c6;border-radius:7px;padding:8px 12px;cursor:pointer;margin-right:9px;font-weight:600}
+.profile-workspace .predictions{padding:0;margin:24px 0 16px;border:0}
+.profile-workspace .predictions>b{font-size:16px;color:#173e34}
+.profile-workspace .prediction-row{display:grid;grid-template-columns:22px minmax(0,1fr) 21% 54px;align-items:center;gap:10px;margin:0;border-bottom:1px solid #e4ebe6;padding:12px 0;font-size:13px}
+.profile-workspace .prediction-row small{color:#64796e;font-variant-numeric:tabular-nums}
+.profile-workspace .prediction-row button{font-size:14px;font-weight:600;text-decoration:none;color:#13654e;overflow-wrap:anywhere}
+.profile-workspace .prediction-row button:hover{text-decoration:underline}
+.profile-workspace .prediction-row span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.profile-workspace meter{width:100%;height:13px}
+.profile-workspace meter::-webkit-meter-bar{background:#e5eee7;border:none}
+.profile-workspace meter::-webkit-meter-optimum-value{background:#298063;border-radius:8px}
+.profile-workspace .predictions p:last-child{margin-top:12px}
+.profile-workspace .notice{padding:15px 18px;line-height:1.55;font-size:13px;border-radius:10px}
+.profile-workspace .notice h4{font-size:16px;margin:6px 0}
+.profile-workspace .notice p{margin:5px 0}
+.profile-workspace summary{cursor:pointer;font-weight:600}
+.profile-workspace .notice details{margin-top:10px}
+#profileForm h4{font-size:16px;display:flex;align-items:center;gap:16px;margin:26px 0 14px}
+#profileForm h4:after{content:"";flex:1;height:1px;background:#dfe8e1}
+#profileForm .field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0}
+#profileForm label,.profile-notes summary,.profile-photo label{font-size:13px;color:#29483d;font-weight:600}
+#profileForm :is(input,select,textarea){box-sizing:border-box;width:100%;background:white;font-size:14px;font-weight:400;border-radius:8px;min-height:44px}
+#profileForm .subtle{display:block;font-size:12px;font-weight:400}
+.profile-notes{grid-column:1/-1}
+.profile-notes small{margin-left:6px;color:#60746a;font-weight:400}
+#profileForm .form-actions span{font-size:12px}
+@container profile (min-width:720px){
+ .profile-photo:has(.specimen){grid-template-columns:minmax(0,1fr) 250px}
+ .profile-photo .specimen+.upload-box{border-left:1px solid #d6e2d9;padding-left:20px}
+}
+@container profile (max-width:640px){
+ #profileForm .field-grid{grid-template-columns:minmax(0,1fr)}
+ .profile-photo .specimen+.upload-box{border-top:1px solid #d6e2d9;padding-top:14px}
+}
+@container profile (max-width:440px){
+ .profile-photo .specimen,#profileForm .form-actions,.profile-workspace .section-top{flex-direction:column;align-items:stretch}
+ .profile-workspace .pill{align-self:flex-start}
+ .profile-workspace .prediction-row{grid-template-columns:18px 1fr 50px}
+ .profile-workspace meter{grid-area:2/2/3/4}
+}

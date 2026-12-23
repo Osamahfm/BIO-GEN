@@ -1,0 +1,164 @@
+{
+  "part": "bark",
+  "task": "plant_species_identification",
+  "model_version": "dinov2-v1",
+  "backbone_type": "dinov2-small",
+  "feature_recipe": "Concatenated CLS token and mean patch token; official pinned DINOv2 preprocessing",
+  "classifier": "linear",
+  "labels": [
+    "Pinus rigida",
+    "Populus grandidentata"
+  ],
+  "total_images": 187,
+  "class_counts": {
+    "Pinus rigida": 123,
+    "Populus grandidentata": 64
+  },
+  "split_counts": {
+    "train": 72,
+    "validation": 47,
+    "test": 68
+  },
+  "source_groups": {
+    "train": 3,
+    "validation": 2,
+    "test": 2
+  },
+  "group_overlap": 0,
+  "sources": [
+    {
+      "name": "BarkNet 1.0 PID/PEG",
+      "url": "https://zenodo.org/records/11508014",
+      "license": "MIT"
+    }
+  ],
+  "split_method": "Fixed grouped splits retained; source tree IDs for bark and perceptual-hash groups otherwise.",
+  "validation_accuracy": 1.0,
+  "validation_macro_f1": 1.0,
+  "model_selection": [
+    {
+      "kind": "linear",
+      "C": 0.01,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "linear",
+      "C": 0.1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "linear",
+      "C": 1.0,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 0.1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 1,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "kind": "rbf",
+      "alpha": 10,
+      "validation_accuracy": 1.0,
+      "validation_macro_f1": 1.0
+    }
+  ],
+  "temperature": 0.08072397211701678,
+  "accept_threshold": 0.8,
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "report": {
+    "Pinus rigida": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 45.0
+    },
+    "Populus grandidentata": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 23.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 68.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 68.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      45,
+      0
+    ],
+    [
+      0,
+      23
+    ]
+  ],
+  "test_selective_count": 68,
+  "test_selective_accuracy": 1.0,
+  "accuracy_target": 0.8,
+  "accuracy_target_met": true,
+  "scope": "Only the named training species and source-photo conditions; not independent field accuracy or botanical authentication.",
+  "limitations": [
+    "Closed-set scores do not establish identity of unfamiliar species.",
+    "No physical plant IDs are available for most data sources.",
+    "Source/background bias and small per-class samples limit generalisation.",
+    "Model selection and temperature use validation only; test is not used to choose configurations."
+  ],
+  "sha256": {
+    "head.npz": "377ed6a14db6af26b3d003886cab0d4868324c68d0dfd1724b38dd227f35003b",
+    "backbone": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "training_manifest": "d08f501846f9c6762235b8f2d5c1fc5dcfbc8e9b8cd165f2c90047e14e5f5aba"
+  },
+  "validation_report": {
+    "Pinus rigida": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 29.0
+    },
+    "Populus grandidentata": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 47.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 47.0
+    }
+  },
+  "test_accuracy_wilson95": [
+    0.9465268034119508,
+    1.0
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "part": "whole plant",
+  "task": "plant_species_identification",
+  "labels": [
+    "Beta vulgaris",
+    "Ficus carica",
+    "Helianthus annuus",
+    "Lactuca sativa",
+    "Nicotiana tabacum",
+    "Oryza sativa",
+    "Triticum aestivum",
+    "Zea mays"
+  ],
+  "total_images": 267,
+  "class_counts": {
+    "Beta vulgaris": 29,
+    "Ficus carica": 36,
+    "Helianthus annuus": 31,
+    "Lactuca sativa": 21,
+    "Nicotiana tabacum": 24,
+    "Oryza sativa": 65,
+    "Triticum aestivum": 43,
+    "Zea mays": 18
+  },
+  "split_counts": {
+    "train": 169,
+    "validation": 49,
+    "test": 49
+  },
+  "source_groups": {
+    "train": 166,
+    "validation": 48,
+    "test": 48
+  },
+  "group_overlap": 0,
+  "split_method": "Disjoint physical tree IDs when available; otherwise connected perceptual-hash groups.",
+  "sources": [
+    {
+      "name": "TPC-268 species-organ labels (selected source subset)",
+      "url": "https://huggingface.co/datasets/jinyu-xu/TPC-268",
+      "license": "CC BY-NC 4.0 per upstream LICENSE; also retain CC BY-NC-SA 4.0 repository-card notice"
+    }
+  ],
+  "chosen_C": 0.1,
+  "validation_macro_f1": 0.9682539682539683,
+  "temperature": 0.5000063322577876,
+  "accept_threshold": 0.8,
+  "test_accuracy": 1.0,
+  "test_macro_f1": 1.0,
+  "report": {
+    "Beta vulgaris": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "Ficus carica": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 7.0
+    },
+    "Helianthus annuus": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "Lactuca sativa": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Nicotiana tabacum": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 4.0
+    },
+    "Oryza sativa": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 12.0
+    },
+    "Triticum aestivum": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "Zea mays": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 3.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 49.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 49.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      12,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ],
+  "test_selective_count": 46,
+  "test_selective_accuracy": 1.0,
+  "scope": "Only the listed TPC-268 whole-plant species and source photographic conditions.",
+  "limitations": [
+    "A closed species list can mislabel unknown species; unfamiliar images must remain review cases.",
+    "Image perceptual groups do not establish independent physical plants when specimen IDs are unavailable.",
+    "Small per-class test supports and source/background effects limit conclusions.",
+    "Predicted names do not authenticate a specimen, establish chemical composition or assess safety."
+  ],
+  "sha256": {
+    "head.npz": "675928abcce80bd4dce49764b3963021a4b519390cf00fb281d273f5e9f53f64",
+    "backbone": "a6d3a19467090ed53345af84b92327593c63aa324e10a9ea1878c03e315881f1",
+    "training_manifest": "41bfa6199803bcfee8dbe29f465616cc4fbf51aff40d82cab452b5787a2e663a"
+  }
+}

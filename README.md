@@ -1,261 +1,320 @@
 # BIO-GEN
 
-**A local, evidence-aware research prototype for medicinal plant analysis**
+An implemented research proof of concept connecting all ten processes of the BIO-GEN overview:
 
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Components: third-party notices](https://img.shields.io/badge/components-third--party%20notices-blue)](THIRD_PARTY_NOTICES.md)
-[![Status: Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)](docs/MILESTONE.md)
+**C0 initial case → C1 plant and disease profile → C2 visual quality results → C3 documented compounds and molecular triage → C4 modeled production scenarios → C5 molecular target hypotheses → C6 ADMET and combination screening → C7 batch simulation → C8 nonclinical sensitivity → C9 synthetic trials → C10 readiness and monitoring. Milestone outputs retain evidence, uncertainty and case history.**
 
-BIO-GEN connects the first three processes of the proposed platform:
+The [original Processes 1–3 guide](README.processes-1-3.md) documents the earlier prototype.
 
-```text
-C0  Create case  →  C1  Confirm plant profile  →  C2  Assess image quality  →  C3  Retrieve and triage compounds
-```
+## Set up or update on Windows x64
 
-The application runs entirely on a local Windows workstation. It combines a trained plant-image classifier, reproducible visual-quality measurements, botanical/chemical evidence sources, molecular descriptors, persistent case revisions, and exportable reports.
+Install Git for Windows and Python 3.12 x64 with the Python launcher. A current
+Windows installation with tar.exe is required to extract the herbarium archive.
+Use a short writable path such as C:\src and allow several GB of free space
+for Python, downloaded archives, extracted images and the compound index.
 
-> [!IMPORTANT]
-> BIO-GEN is a research and educational proof of concept, not a medical diagnostic, therapeutic, or regulatory decision system. Predictions and database records do not establish the composition, purity, safety, efficacy, or clinical suitability of a specimen.
+- **First checkout** — clone the repository and double-click **Start BIO-GEN.cmd**.
+- **Subsequent updates** — close the server with **Stop BIO-GEN.cmd**, then double-click
+  **Update BIO-GEN.cmd**. It runs a fast-forward-only pull followed by setup and startup.
+  Local conflicts stop the update without resetting your work.
+- **Already pulled with Git or VS Code?** Open **Start BIO-GEN.cmd**. Plain Git pulls
+  transfer tracked files only. Dependencies and missing assets are restored at launch.
+- **Check the installation** — double-click **Verify BIO-GEN.cmd** to recheck
+  source hashes, rebuild derived data as needed and run the complete pytest suite.
+  Verification uses an isolated case directory. It leaves saved research cases alone.
 
-<p align="center">
-  <img src="docs/BIO-GEN-preview.png" alt="BIO-GEN application preview" width="900">
-</p>
-
-## Contents
-
-- [Key capabilities](#key-capabilities)
-- [Implemented workflow](#implemented-workflow)
-- [Quick start](#quick-start)
-- [Using the application](#using-the-application)
-- [Model performance](#model-performance)
-- [Compound evidence](#compound-evidence)
-- [Architecture](#architecture)
-- [Project structure](#project-structure)
-- [Testing and reproduction](#testing-and-reproduction)
-- [Scientific scope and limitations](#scientific-scope-and-limitations)
-- [Documentation and provenance](#documentation-and-provenance)
-
-## Key capabilities
-
-- **Persistent research cases** with immutable SQLite snapshots and stale-edit protection
-- **40-label image identification** using a trained ResNet18 classification head
-- **Human-confirmed plant profiles** that separate species, plant part, and target-disease context
-- **Visual-quality analysis** through PlantCV, OpenCV segmentation, colour observations, and sharpness checks
-- **Full LOTUS species retrieval** with canonical SMILES deduplication and retained literature references
-- **COCONUT fallback lookup** for species absent from the installed LOTUS release
-- **Molecular property analysis** using the original IMPPAT2 script plus RDKit descriptors and QED
-- **Explicit evidence status** for species-level records, part-supported records, and unanalysed structures
-- **Review tracking** for evidence-supported, assumed, and unresolved findings
-- **Print, CSV, and JSON exports** including the complete local case history
-- **Offline-first operation** after setup and reference indexing
-
-## Implemented workflow
-
-| Stage | Purpose | Implemented behaviour |
-|---|---|---|
-| **C0** | Case setup | Create or reopen a case, upload an image, and preserve revision history |
-| **C1** | Plant profile | Suggest an image label, then require researcher confirmation of species, part, and disease context |
-| **C2** | Visual analysis | Generate a segmentation overlay and prototype quality indicators |
-| **C3** | Compound discovery | Retrieve documented compounds, analyse structures, apply optional property filters, and record evidence |
-
-### Demonstration walkthrough
-
-1. Choose **Explore a sourced Tulsi example** to create an attributed demonstration case.
-2. Optionally run **Suggest plant identity**. Treat the result as a suggestion rather than botanical confirmation.
-3. Confirm the plant profile, plant part, identity basis, and target-disease context in **Process 1**.
-4. Run **Analyse specimen** in **Process 2** and inspect the recorded visual indicators and overlay.
-5. Run **Retrieve all documented compounds** in **Process 3**.
-6. Inspect structure, reference, species/part, coverage, and molecular-property evidence.
-7. Add a review and export a printable report, compound CSV, or complete JSON history.
-8. Reload a saved case from the sidebar; every accepted revision remains available.
-
-An example case created during interface verification is included for demonstration. Any automated verification note is labelled as verification, not expert approval.
-
-## Quick start
-
-### Prerequisites
-
-- Windows with PowerShell
-- Python 3.12
-- Internet access for first-time setup and optional external-source refresh
-- Approximately 3 GB free disk space for dependencies and local compound data
-
-### Fresh clone
+For the command line, run the following from a new checkout.
 
 ```powershell
-git clone https://github.com/Osamahfm/BIO-GEN.git
+git clone --branch main https://github.com/Osamahfm/BIO-GEN.git
 cd BIO-GEN
-.\setup.ps1 -Python python
-.\.venv\Scripts\python.exe scripts\download_lotus.py
-.\.venv\Scripts\python.exe scripts\index_lotus.py
+.\setup.ps1 -Verify -RunTests
 .\start.ps1
 ```
 
-The application is available at **http://127.0.0.1:8765**.
+Setup creates a project-local virtual environment and installs the tested package lock.
+Use `setup.ps1 -Python <path-to-python.exe>` to select an interpreter when creating it.
+If an existing environment uses an incompatible Python version, move that environment
+aside before trying again. Your cases are stored separately in `data/cases/`.
 
-You can also double-click **Start BIO-GEN.cmd**. The launcher starts or reuses the local FastAPI server, opens the browser, and stores the server process in `server.pid`. Use **Stop BIO-GEN.cmd** or `.\stop.ps1` to stop it.
+The first run downloads about 2.5 GB of public assets in addition to Python wheels.
+Keep the console open. It retrieves the segmentation checkpoint, raw turmeric images,
+PANGAEA herbarium scans, three BarkNet subsets, a pinned PlantOrgans sample and LOTUS.
+It builds the local compound index, extracts annotations and regenerates the two
+partition manifests without replacing the trained classifiers. Other required models
+are versioned in Git or supplied by installed packages. This prepares the runtime
+and tests, not every historical dataset used to train the original models.
 
-### Dependencies and local data
+If a transfer fails, rerun Start. Verified local files are reused. Interrupted large
+transfers can resume if the source supports byte ranges. A local mirror with matching
+repository-relative asset paths can be selected with `BIOGEN_ASSET_CACHE`. Mirror
+files undergo the same digest checks. Keep the first run online for package downloads
+and any missing assets. Online evidence searches still depend on external services.
 
-The setup script creates `.venv` and installs `requirements.txt`. For a reproducible environment, exact installed versions are recorded in `requirements-lock.txt`.
+See [compound retrieval](docs/COMPOUND_RETRIEVAL.md) and
+[third-party notices](THIRD_PARTY_NOTICES.md) for provenance and licensing.
 
-The repository includes:
+## Open the application
 
-- the trained checkpoint: `models/plant_model.pt`
-- model evaluation and split records
-- third-party source snapshots and licenses under `vendor/`
-- public reference data and LOTUS metadata under `data/reference/`
+Double-click **Start BIO-GEN.cmd**, or run `./start.ps1` from this folder.
 
-The setup and reference scripts retrieve pinned or public sources as needed. No account, hosted model, cloud database, API key, or credential is required for the included workflow.
+Visit **http://127.0.0.1:8765**. Run setup once on each computer before starting the server. The launcher starts a hidden local server and opens your browser, or reuses the existing BIO-GEN server. Use **Stop BIO-GEN.cmd** to stop it; saved cases remain on disk.
 
-## Using the application
+The app runs on your computer. No account, hosted LLM, cloud database, or API key is required for the included workflow. Setup installs the ADMET-AI pretrained weights with its Python package. Dataset downloads, external evidence lookup and reference refresh require internet access.
 
-### Plant identity
+## Try the demonstration
 
-The 40 image-model labels and the 30 profile records are exposed through a shared 57-option catalog. Training labels and reference-only choices are explicitly distinguished.
+1. Choose **Explore a sourced Tulsi example** on the welcome screen. It creates a case with an attributed dataset photograph and an explicitly labelled dataset-based identity.
+2. In **Process 1**, optionally run **Suggest plant identity**. Review model suggestions; the researcher confirms the actual identity, plant part and target human disease. The target disease is context, not a therapeutic prediction.
+3. In **Process 2**, choose **Analyse specimen**. Inspect the foreground overlay and the recorded visual indicators.
+4. In **Process 3**, choose **Retrieve all documented compounds**. The complete installed LOTUS release is queried for your species. Inspect every retrieved structure, its references and plant-part evidence. Property filters are optional and off by default; pagination only affects the display.
+5. Continue to **Process 4**, then choose **Run production scenarios**. For Tulsi leaves, the model links the eugenol structure and its leaf evidence from C3 to the EGS1 pathway. Run the automatic combination search to compare precursor-supply and reaction-capacity assumptions for the supported compounds. Inspect the tested combinations and selected output.
+6. In **Process 5**, select a compound from the saved discovery results, predict molecular targets, select a target, and save the compound to the Process 6 shortlist. Repeat for compounds you want to compare.
+7. In **Process 6**, run a selected compound or **Run all shortlisted compounds**. Compare endpoint values, inspect follow-up flags, retrieve endpoint evidence, and record a cited research review. Save the combination screen with at least two shortlisted predictions to continue to Process 7.
+8. In **Process 7**, choose a condition or enter manual shares. Save and run through **Process 10** for a scenario with default assumptions, or save only Step 7 to customize each study.
+9. Export the printable report, compound CSV, or complete JSON history. Reopen cases from the sidebar to inspect the saved revisions.
 
-Broad or ambiguous labels may be saved as label-only profiles for image-quality testing. Compound discovery remains blocked until the researcher confirms an exact scientific species.
+Use the sourced example button to create a local demonstration case after cloning.
 
-### Visual quality
+## What is implemented
 
-Process 2 combines saturation thresholding, segmentation, object-size checks, colour observations, and image sharpness measurements. Prototype thresholds determine whether a case is held or flagged. Poor masks or complex backgrounds may require manual interpretation.
+- A custom responsive BIO-GEN interface with case creation and reopening.
+- Immutable case snapshots in SQLite; atomic transitions reject stale edits.
+- Original Ayur-Ai knowledge-base retrieval and checkpoint inference.
+- An actual trained 40-label ResNet18 identification model. The architecture and checkpoint utilities come from Ayur-Ai; BIO-GEN trains its classification head on public images.
+- PlantCV/OpenCV specimen-image analysis with segmentation review, suitability flags, and a manual leaf-outline correction option.
+- Direct execution of the original IMPPAT2 `MolecularProperties.py` script on real chemical structures.
+- Structure validation, canonical SMILES deduplication, molecular images, property filters, and QED annotations.
+- Full LOTUS species lookup, taxon-aware matching, retained references, explicitly unverified plant parts, and separately supported part-specific records.
+- COBRApy with GLPK for Process 4. The objective is to maximize the eugenol output reaction at steady state. This initial model covers Tulsi leaves and uses arbitrary flux units with assumed capacities. Additional species, parts and compounds need evidence-linked pathway models.
+- Process 5 target prediction with the bundled ChEMBL 36 ONNX model and RDKit molecular fingerprints. The target metadata and model license are included in `models/chembl36/`.
+- Process 6 local ADMET-AI 2.0.0 inference across 41 endpoints, batch comparison, out-of-range checks, research follow-up flags, ChEMBL assay evidence, Europe PMC literature leads, and saved researcher reviews.
+- Saved formulation intake carrying Process 6 estimates, citations and remaining questions. This is the interface for Process 7.
+- Evidence links, review records, unresolved flags, and recommendation holds for critical image-quality failures.
+- Printable reports, CSV downloads and JSON exports including all saved revisions.
+- Invalidating downstream analyses when the image or confirmed profile changes.
 
-### Compound retrieval
+## Measured model performance
 
-Process 3 searches the complete installed LOTUS release for an exact confirmed species. Property filters are **off by default** and change selection/display, not the underlying retrieved evidence.
+On the downloaded dataset: **5,945 images, 40 dataset labels**. Perceptual-hash groups were kept together before splitting: 4,152 training / 891 validation / 902 test images. The frozen-backbone classification head reached **84.59% accuracy and 0.8454 macro F1 on the internal test split**. Selection used validation loss, not the test set.
 
-For missing LOTUS species, a COCONUT fallback can perform exact-species verification. Incomplete provider pages, missing plant-part support, cache failures, and zero-result searches are reported separately.
+These are internal prototype results. They do not establish field performance or independent specimen-level generalization. Collection/site leakage may remain despite perceptual-hash grouping. Scores are uncalibrated; unsupported species can receive confident incorrect labels. The knowledge base has 30 profiles, whereas the image model has 40 dataset labels. They are separate resources, and not every image label has an authenticated botanical mapping.
 
-See [compound retrieval documentation](docs/COMPOUND_RETRIEVAL.md) for matching, coverage, and provenance rules.
+Details: [model report](models/identification.json), [split manifest](models/split-manifest.json), and [model documentation](docs/MODEL.md).
 
-## Model performance
+## Scientific scope and limits
 
-The classifier uses a frozen ImageNet ResNet18 backbone and a trained classification head.
+- The image model classifies dataset plant labels. It is **not a trained plant-disease classifier**.
+- Visual colour and segmentation are measured, with prototype suitability checks. Fully discoloured tissue or complex backgrounds may invalidate the mask.
+- No chemical purity, phytochemical concentration, compound presence in this specimen, clinical efficacy, or patient safety is established.
+- The installed LOTUS release provides broad species-level coverage. Its 37,469 organism labels include non-plant organisms. Plant part is unverified unless separately supported by the curated references. Missing records remain explicit evidence gaps; database coverage is not chemical completeness.
+- Process 3 performs physicochemical filtering. Process 4 performs a bounded automatic scenario search. Process 5 ranks model-based target hypotheses. NSGA-II and MOBO remain future optimization components.
+- Reviews are recorded as supplied. Reviewer credentials are not authenticated. A review note does not silently clear measured image failures.
+- The implemented retrieval is Ayur-Ai's offline TF-IDF search, not a complete evidence-grounded LLM/RAG system.
+- Processes 7–10 use illustrative scenarios. The application cannot establish clinical safety, efficacy or regulatory compliance.
 
-| Dataset image count | Train | Validation | Test |
-|---:|---:|---:|---:|
-| 5,945 | 4,152 | 891 | 902 |
+## Project layout
 
-Perceptual-hash groups were kept together across splits. The checkpoint reached:
+- `biogen/`: original BIO-GEN backend, process adapters, persistence and reports.
+- `static/`: original BIO-GEN interface and attributed example photograph.
+- `vendor/ayur-ai/`: upstream source and MIT license.
+- `vendor/imppat2/`: upstream source and MIT license.
+- `.venv/`: per-computer Python environment created by setup and excluded from Git.
+- `models/`: trained checkpoint, evaluation, training history and split records.
+- `data/reference/`: independently curated associations and PubChem structure responses.
+- `data/cases/`: saved cases and uploaded/analysed images; excluded from version control.
+- `scripts/`: training, reference preparation, catalog import and browser verification.
+- `tests/`: real component and case-transition checks.
+- `docs/`: provenance, verification results and interface screenshots.
 
-- **84.59% test accuracy**
-- **0.8454 macro F1**
-- Validation loss was used for checkpoint selection
+## Reproduce and extend
 
-The complete report is available in [models/identification.json](models/identification.json), with split details in [models/split-manifest.json](models/split-manifest.json) and methodology in [docs/MODEL.md](docs/MODEL.md).
-
-These are internal prototype results. They do not establish field performance, independent specimen-level generalization, clinical validity, or plant-disease diagnosis. Unsupported species can receive confident incorrect labels.
-
-## Compound evidence
-
-The installed LOTUS 2026-04-13 snapshot contains:
-
-- 674,454 occurrence records
-- 227,298 structure entries
-- 37,469 organism-name labels
-
-LOTUS records are not assumed to prove compound presence in a particular specimen or plant part. Plant-part support is:
-
-- **verified** only when independently supported by the curated evidence catalog
-- **unverified** for species-only LOTUS records
-- **complete** as source coverage only, never as chemical completeness
-
-Verified examples in the current snapshot include 106 unique structures for _Ocimum tenuiflorum_, 449 for _Azadirachta indica_, 195 for _Mentha spicata_, and 770 for _Mangifera indica_. Counts describe database coverage, not measured specimen composition.
-
-## Architecture
-
-```text
-Browser / responsive UI
-        │
-        ▼
-FastAPI API + static application
-        │
-        ├── Profiling        ── Ayur-Ai knowledge base / ResNet18
-        ├── Quality           ── PlantCV / OpenCV / PIL
-        ├── Chemistry         ── LOTUS / COCONUT / RDKit / IMPPAT2
-        └── Store / Reports   ── SQLite / CSV / JSON / HTML
-```
-
-### Main components
-
-- `biogen/app.py` - HTTP routes, uploads, exports, and process transitions
-- `biogen/store.py` - SQLite persistence and immutable case history
-- `biogen/profiling.py` - plant catalog and image prediction
-- `biogen/quality.py` - visual-quality measurements and segmentation
-- `biogen/chemistry.py` - retrieval orchestration and molecular triage
-- `biogen/plant_compounds.py` - LOTUS indexing and lookup
-- `static/` - responsive browser interface
-- `scripts/` - setup, dataset preparation, model training, indexing, and verification
-
-## Project structure
-
-```text
-biogen/                 Application backend and process adapters
-static/                 Browser interface and demonstration assets
-models/                 Trained checkpoint and evaluation records
-data/reference/         Curated associations and downloaded source metadata
-data/cases/             Local SQLite cases and uploaded images
-scripts/                Training, indexing, import, and verification utilities
-tests/                  Component and workflow tests
-docs/                   Reports, provenance, verification, and screenshots
-vendor/                 Pinned third-party source snapshots
-```
-
-Runtime data under `data/cases/`, `.venv/`, caches, logs, and large downloaded/indexed reference files is excluded from version control.
-
-## Testing and reproduction
-
-Run the test suite:
+Python 3.12 was used. For a clean environment run `setup.ps1 -Python <path-to-python>`. The exact installed versions are in `requirements-lock.txt`; CPU PyTorch can be installed from `https://download.pytorch.org/whl/cpu`.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest tests -q
-```
-
-Prepare a reference catalog:
-
-```powershell
 .\.venv\Scripts\python.exe scripts\prepare_reference.py
-```
-
-Retrain the image classifier:
-
-```powershell
 .\.venv\Scripts\python.exe scripts\train_identification.py --threads 4 --epochs 150
 ```
 
-Download and index LOTUS:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\download_lotus.py
-.\.venv\Scripts\python.exe scripts\index_lotus.py
-```
-
-To add independently sourced plant-part records, complete `data/reference/import-template.csv` and run:
+To add other plants, fill `data/reference/import-template.csv` with independently sourced plant-part associations and verified SMILES, then run:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\import_compounds.py your-records.csv
 ```
 
-Do not infer that a missing plant or part has no compounds. Do not merge leaf evidence into a root case or laboratory evidence into an untested specimen.
+Do not treat an unknown plant as having no phytochemicals. Do not merge a plant's root associations into a leaf case. Add evidence instead.
 
-## Scientific scope and limitations
+See [third-party notices](THIRD_PARTY_NOTICES.md), [model provenance](docs/MODEL.md), and [milestone acceptance](docs/MILESTONE.md).
 
-- The image model labels dataset images; it is **not** a plant-disease classifier.
-- Target disease is stored as human-research context, not as a predicted therapeutic use.
-- Visual flags use prototype thresholds and do not establish specimen health or field suitability.
-- LOTUS retrieval establishes source coverage, not phytochemical purity or presence in the uploaded specimen.
-- Molecular filtering is physicochemical triage, not binding prediction, safety assessment, or multi-objective optimization.
-- IMPPAT2 and RDKit results do not establish drug-likeness, clinical efficacy, or patient safety.
-- The offline Ayur-Ai TF-IDF knowledge retrieval is not a complete evidence-grounded LLM or RAG system.
-- Review text is preserved as supplied; credentials are not authenticated and reviews do not silently clear technical failures.
-- Processes 4–10 of the proposed BIO-GEN platform are not implemented in this milestone.
+## Expanded compound retrieval
 
-## Documentation and provenance
+Process 3 uses LOTUS 2026-04-13 (674,454 occurrence records / 227,298 structure entries), with no five-compound cap. Verified examples: Tulsi 106, Neem 449, spearmint 195 valid unique structures; mango 770 valid plus one unanalysed source record retained. These are source-coverage counts, not measured specimen composition. See [compound retrieval documentation](docs/COMPOUND_RETRIEVAL.md).
 
-- [Milestone acceptance](docs/MILESTONE.md)
-- [Model documentation](docs/MODEL.md)
-- [Compound retrieval](docs/COMPOUND_RETRIEVAL.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+If a species is absent from LOTUS, Process 3 can use a COCONUT fallback with exact-species verification and a local cache. The initial lookup requires internet. A source with overlapping or incomplete pages is labelled incomplete, even when verified compounds can be displayed. Use Refresh external source to retry; do not interpret the retrieved count as chemical completeness.
 
-Third-party acknowledgements include Ayur-Ai, IMPPAT2, PlantCV, LOTUS, COCONUT, RDKit, PubChem, the Indian Medicinal Leaves dataset, and the Python research stack. Component licenses and database terms differ; review [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution or scientific use.
+## Plant dropdown coverage
+
+The dropdown now uses a shared catalog containing all 40 model labels and the original 30 reference profiles (57 merged choices). Common names are shown in brackets. Training labels and reference-only choices are explicitly distinguished. The same catalog names image predictions. Broad/ambiguous class labels can be saved as label-only profiles and used for image-quality testing. Exact species remains unconfirmed, so compound discovery is held until a researcher supplies a species. They are not silently assigned to a different plant. Suggested mappings do not independently authenticate the training photos.
+
+## Working together
+
+The shared branch is `main`. Create a personal feature branch for your changes and open a pull request to `main`.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c feature/your-change
+```
+
+After editing, run the relevant tests, commit your changes, and push your feature branch. Each computer has its own local cases. Share exported JSON reports when the team needs to inspect a research case.
+
+The bundled ChEMBL ONNX model and plant identification checkpoint are included. LOTUS is downloaded and indexed using the setup commands above. No API key is needed for the included workflow.
+
+
+## YOLO leaf regions in Processes 1 and 2
+
+The bundled GenYOLO-Leaf YOLO11n-seg checkpoint is under `models/yolo/`. Install the pinned Ultralytics dependency using the normal setup command. No API key or model download is needed for this checkpoint after cloning the model files.
+
+In Process 1, select leaves, choose **Locate specimen**, and choose a numbered leaf. **Review plant identity** compares the original photograph and its isolated crop using the existing 40-label species model. A disagreement is shown explicitly. You can select the whole photo for comparison. Detection scores and species scores describe separate tasks.
+
+Process 2 uses the selected instance mask for color measurements. If no leaf is selected, it selects the largest detected leaf. The page shows the detected count, selected region, and green, yellow/brown and dark pixel proportions. Inspect the overlay and use the existing outline tool to correct the measured region.
+
+Roots and other non-leaf parts use researcher-confirmed identity, experimental YOLOE region localization, neutral region visibility checks, and part-specific condition review. Leaf detection counts depend on the threshold and visibility. Performance on the BIO-GEN specimen distribution requires a separately annotated evaluation set.
+
+
+### Plant-part workflow
+Processes 1 and 2 accept leaves, root, bark, seed, flower, and fruit. Leaves retain GenYOLO-Leaf and the existing 40-label leaf species classifier. Other parts use experimental YOLOE-26s-seg localization with saved text embeddings (`models/yolo/plant-parts.npz`); inference needs no encoder download or network access. Model/embedding checksums and prompts are recorded in `models/yolo/parts-provenance.json`. No part-specific detection accuracy has been established. Species for non-leaf specimens must be researcher-confirmed with references.
+
+Process 2 supports drawn outlines for every part, neutral region coverage and exposure checks, and part-specific researcher condition observations. Natural brown or yellow non-leaf tissue is not labeled as unhealthy. Neither the visual detector nor these measurements establish potency, purity, microbial safety, or botanical identity. Changing part/image/selected region invalidates affected downstream results; observations and masks are recorded in case history and JSON exports.
+
+
+### Labeled data and reliability revision
+`data/reference/plant-part-datasets.json` records annotation types, licensing, local import manifests, scope and missing coverage. Dataset files stay in ignored `data/training/plant-parts-v1/`. `GET /api/vision/evaluation` returns the actual recorded evaluations. Software tests are not model-accuracy measurements.
+
+For fruits and stems, a supervised UPerNet-Swin model replaces forced single-text-prompt segmentation. It predicts background and competing organs together. Its 20-image audit is from the upstream validation split, so it does not establish independent field accuracy. Flowers have no positive masks in that particular audit, and are explicitly unmeasured there. Leaves retain the existing dedicated detector.
+
+All non-leaf model regions require an explicit researcher confirmation before Process 2 uses their masks. Historical non-leaf measurements without confirmation require a rerun. A low-confidence text match is a candidate region, never a confirmed root. Manual outlines remain available for every part. The advisory organ classifier is trained on source-group-separated organ crops and abstains when evidence, confidence or feature familiarity is insufficient. It does not identify species.
+
+The turmeric visual-pattern model is restricted to researcher-confirmed `Curcuma longa` leaves. It uses raw labeled images, near-duplicate-grouped train/validation/test splits, validation temperature scaling and part-consistency checks. Its single-source results do not establish disease diagnosis, chemical purity, potency, microbial safety or accuracy for other species.
+
+Reproduction (run from the project root):
+- `python scripts/fetch_plant_part_assets.py --models` restores the large supervised checkpoint omitted from git.
+- `python scripts/fetch_plant_part_assets.py --datasets` downloads the licensed raw archives (about 2 GB); split manifests and image hashes are retained locally.
+- `python scripts/extract_plant_part_data.py` safely extracts manual annotations and bark archives.
+- `python scripts/train_turmeric_quality.py` trains the turmeric head and records its grouped evaluation.
+- `python scripts/train_organ_check.py` trains the advisory organ head from the extracted annotations and records source-disjoint results.
+- `python scripts/evaluate_organs.py` reruns the fixed mask audit if its local sample manifest is installed.
+
+
+
+### Process 4 coverage across species and plant parts
+Process 4 exposes every valid compound structure retrieved in Process 3. Existing Tulsi-leaf curated pathways remain available where their part evidence matches. Other candidates use explicit **batch material-balance planning**, not an invented genetic pathway. This includes any recorded species and plant part with a valid retrieved compound; absence of chemical evidence is still visible.
+
+A batch plan requires dry biomass (g), concentration (mg/g), low/nominal/high recovery, and optionally processing capacity (mg/batch). It computes `biomass × concentration × recovery`, bounded by declared processing capacity. The automated search crosses recovery-derived supply levels with processing-capacity scenarios, displays every tested combination, and saves the assumptions and concentration citation. A blank processing-capacity input explicitly uses nominal recovered mass as an assumed reference bound. No concentration is guessed from the species or image.
+
+The outputs are conditional **mg per batch scenario estimates**. They do not establish measured yield, genetic effects, compound presence in the selected part, purity or dosing. C4 passes the exact compound structure to Processes 5–6; physical availability remains unverified. The comparison engine does not silently create material-balance plans without batch inputs. Changing the upstream profile or discovery clears affected plans.
+
+### Evidence-assisted species review
+
+Process 1 now runs its own transient YOLO leaf localisation and compares up to three crops, including original background context, with the whole-photo ResNet18 result. These crops do not read or change Process 2 masks. Weak scores, ambiguous scientific-name mappings, missing crops, or disagreement withhold a primary suggestion. Raw model scores remain visible and uncalibrated.
+
+Identity retrieval uses an exact-species-filtered TF-IDF index over 38 locally cached GBIF species-name records and the existing curated part-specific reference-image links. A fixed-template synthesis cites retrieved fields; no generative LLM is used. Taxonomic matches do not authenticate training images or specimens. Disease and medicinal-use text never influence image ranking. Non-leaf parts support researcher-supplied name retrieval, not automatic species recognition.
+
+The exploratory 40-image source-matched audit matched 34 dataset labels with the baseline model; only 2 images met the strict suggestion rule, and 38 were withheld. This is not a claim of improved general accuracy. Dataset labels are not independently authenticated botanical species. Results, input hashes and limits are retained in `models/identity-review/evaluation.json`, also returned by `/api/vision/evaluation`. Reproduce with `python scripts/evaluate_identity_review.py`. An independent field dataset, unknown-species evaluation and trained non-leaf species models are still needed.
+
+
+### Species models trained by photographed plant part
+
+The new models classify **species**, not organ categories, visual condition or chemical quality. They use frozen ResNet18 image features with a separately fitted species head for each supported part. Dataset names, actual training/validation/test counts, supported scientific names, head/backbone checksums and held-out metrics are stored in `models/part-species/<part>/evaluation.json`. The original grouped source records are retained in `splits.json`; `scripts/train_part_species.py` reproduces head fitting from these manifests. JSON manifests contain local source-image paths that must be remapped when reproducing on another computer.
+
+Source data and curation decisions are documented in `data/reference/species-training-sources.json`. Bark images split by physical tree ID. Other source sets use connected perceptual-hash groups before splitting; those groups reduce near-duplicate leakage but cannot establish independent physical plants. Only raw author photographs are used; augmented copies do not count as new data. Hyperparameter and temperature selection use validation, with a separate held-out test. Small per-species supports, source-specific backgrounds and unknown species limit interpretation.
+
+Process 1 routes non-leaf photos to their own trained head and shows its limited species list. Unfamiliar photos, weak class evidence and names outside that list remain review cases. The five-species medicinal leaf head is an additional bounded check alongside the existing broader leaf suggestions; it cannot reject species outside its five-name training list. Process 2 remains responsible for specimen localization and visible-condition review; species predictions do not authenticate plant material or determine chemical composition.
+
+
+
+Active plant-part options are limited to leaves, root, bark, seed, flower and fruit. Removed options are rejected by the API and cannot start new processing runs. Existing cases and historical model/dataset provenance are retained; update an old case in Process 1 before continuing it.
+
+
+## Combination workflow
+
+Save targets for two or more distinct structures from the same case in Process 5.
+Retrieve exact activity evidence there before shortlisting to include it in the counts.
+Run ADMET for those structures in Process 6, select ingredients and save the screen.
+Optional expansion sends public compound and target identifiers to external databases and returns
+up to 100 direct Open Targets associations per mapped human target. Location fields may
+be empty. Counts describe coverage of individual ingredients, including potentially
+weak activity records. They cannot establish a direction of effect or mixture benefit.
+
+Process 7 stores a hypothetical form, optional disease association, researcher site
+and abstract mass balance. Each retained amount equals input × share × (1 − loss)
+using fractional shares and uniform fractional loss. No dosage or compatibility
+is inferred. Saving another screen resets the current batch. Changes to saved
+ADMET inputs invalidate the screen and batch. Previous snapshots remain in history.
+
+
+## From a saved blend to the final report
+
+Open the C7 case and choose **Continue to nonclinical simulation**. Each run records
+the input revision and assumptions. Changing an earlier stage archives dependent
+outputs in case history. Export JSON to inspect previous scenarios.
+
+- **C8** uses the C7 ingredient shares to weight hypothetical signal inputs in
+  arbitrary units. Two independent normal group means give a contrast standard
+  deviation of SD × sqrt(2 / replicates). A common set of 5,000 draws compares three
+  additive shifts. The intervals are central simulated ranges. No pharmacokinetic
+  translation or inference of synergy is performed.
+- **C9** compares 75%, 100% and 125% enrollment with upward rounding. Each phase
+  uses 5,000 independent virtual cohorts per design and random independent dropout.
+  Phase I counts event records. Phases II and III compare binary response rates in
+  two arms. Frequencies exclude empty-arm draws. Human assumptions are entered
+  separately from C8. The exact Pareto comparison minimizes enrollment, cost,
+  sequential recruitment time and the central Phase III range width under budget.
+  This small finite comparison does not implement evolutionary NSGA-II search.
+- **C10** combines the selected design, C6 ingredient flags, review records,
+  evidence gaps and optional synthetic monitoring counts. The alert rule is
+  inclusive. Zero observations mean missing data. A new review reopens C10.
+  Hold status is retained regardless of the counts. Open the report for print
+  or download the case history. This is a research checklist with no jurisdictional
+  certification or patient surveillance.
+
+Run the connected scenario tests with `.venv/Scripts/python.exe -m pytest tests/test_studies.py`.
+
+## Anatomy and share sensitivity
+
+C6 online searches retain the relevant Open Targets disease ancestor labels.
+For older data, data/reference/anatomy-ancestors.json contains a partial public
+ontology snapshot keyed by disease ID. Source and retrieval date are recorded
+in the file. Explicit locations and referenced sites take precedence over
+indirect locations, exact matches to anatomical ontology categories and broad
+system labels. A broad category does not establish organ exposure.
+
+C7 offers a read-only preview. C10 and the report use saved shares. Among
+conditions linked to all ingredients with complete numeric scores, each
+ingredient contributes its best recorded target association. The research
+index is the geometric mean weighted by normalized mass shares, compared with
+equal weighting. Zero remains zero. Missing scores do not count as zeros.
+Ties use the minimum score, name and ID. Rankings include unmapped conditions.
+The index describes sensitivity to a modeling choice and cannot estimate
+therapeutic efficacy, potency, organ delivery or synergy.
+
+## Step 7 • disease-specific NSGA-II search
+
+Select a fully scored condition under All ingredients. The preview runs
+pymoo NSGA-II (seed 42, 60 generations, population at least 64) with
+one whole percent reserved per ingredient and largest-remainder rounding.
+It maximizes the existing association index while minimizing the largest
+share. The displayed trade-offs are nondominated among evaluated splits.
+The balanced scenario minimizes the maximum of the normalized losses
+relative to both objective extremes. Ties favor a smaller largest share.
+Two-ingredient searches are checked against all 99 allocations. Searches
+with more ingredients are approximate. If links or numeric scores are
+missing or there is no informative contrast, the search abstains.
+No dose, synergy, mixture safety, exposure or clinical response is modeled.
+Selecting a condition in Step 7 applies its available NSGA-II shares to a draft.
+Manual edits override the split. Reset draft restores the saved formulation or initial defaults.
+Save C7 only to customize Steps 8-10. Save & run through Step 10 commits four revisions
+together or rolls back all four on failure. This simulation assumes zero ingredient signals,
+30% response in both arms, the Base design and no monitoring records. Previous results
+remain in case history. The report identifies the selected condition and formulation.
