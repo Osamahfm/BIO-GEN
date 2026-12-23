@@ -276,3 +276,32 @@
 .production-combo-panel p { margin: .2rem 0 .45rem; }
 .production-combo-panel svg { border: 0; }
 .production-search-curve figcaption { font-size: .9rem; }
+.p4{container:p4 / inline-size;color:#173e34;overflow-wrap:anywhere}
+.p4 .section-top h3{font-size:clamp(21px,3cqi,27px);letter-spacing:-.025em;margin:9px 0}
+.p4 .subtle,.p4 .notice,.p4-next{font-size:13px;line-height:1.55}
+.p4-picker,.p4-reader{background:linear-gradient(120deg,#eff7f3,#f9fbf6);border:1px solid #d7e7dd;padding:18px;border-radius:15px;margin:20px 0}
+.p4-context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.p4-context span,.p4-context small{font-size:12px;color:#50695b}
+.p4-context:last-child{margin-top:12px}
+.p4-fields,.p4-reader{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:center}
+.p4-fields{margin:16px 0}
+.p4 label{font-size:13px;min-width:0;color:#29483d;font-weight:600}
+.p4 :is(input,select){box-sizing:border-box;width:100%;min-height:44px;border-radius:8px;background:white;font-size:14px}
+.p4 summary{cursor:pointer;font-weight:600}
+.p4 [hidden]{display:none!important}
+.p4 .result-story-hero{background:radial-gradient(ellipse at top right,#226e63,transparent 65%),linear-gradient(120deg,#102e2b,#104336);color:white}
+.p4 .result-story-hero h4{font-size:clamp(20px,3cqi,28px);color:white}
+.p4 .result-story-number strong{color:#bcf2bd}
+.p4 .production-combo-panel{border-radius:14px;padding:16px}
+.p4 .production-combo-panel:has(.inspected){border-color:#378a72;background:#f5fbf7}
+.p4 circle[data-run]{cursor:pointer}
+.p4 circle.inspected,.p4 circle[data-run]:hover{stroke:#ed9b32;stroke-width:3px}
+.p4-reader output{font-size:14px;font-weight:600;line-height:1.6}
+.p4-more,.p4-next{margin:20px 0 12px;border-top:1px solid #dce7de;padding-top:16px}
+.p4-next{color:#456354}
+.p4 #continueToMolecular{background:#153e34;color:white}
+.p4 #batchProductionForm .field-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));align-items:end}
+@container p4 (max-width:605px){
+ .p4 .p4-fields,.p4 .p4-reader,.p4 .result-story-hero,.p4 .production-decision,.p4 .production-combo-grid{grid-template-columns:minmax(0,1fr)}
+ .p4 .section-top{flex-wrap:wrap}
+}

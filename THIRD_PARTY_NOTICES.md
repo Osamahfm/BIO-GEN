@@ -114,6 +114,11 @@ YOLOE-26s-seg is supplied by Ultralytics under AGPL-3.0 (https://github.com/ultr
 - Raw medicinal leaves: https://doi.org/10.17632/fj93rrfv2y.2 ; mirror https://huggingface.co/datasets/Project-AgML/medicinal_leaf_species_classification . CC BY 4.0. Only raw originals are used; the ambiguous mint category is excluded. Five exact author-labelled species remain.
 These datasets train bounded species heads on frozen ResNet18 features, independently of the organ-localization and specimen-condition models. Per-head source attribution and split records accompany the trained artifacts. Latex remains untrained. Resin includes one supported resin species and an explicitly out-of-scope gum comparison, not general resin-species coverage.
 
+## 3D anatomy
+BodyParts3D, (c) The Database Center for Life Science licensed under [CC Attribution-Share Alike 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/).
+See [source IDs and modifications](static/atlas/LICENSE.txt) for the adapted meshes, distributed under the same license.
+Three.js r160 and OrbitControls (local import adjusted), [MIT](static/three-license.txt).
+
 ## Restored validation fixtures
 
 - `tests/fixtures/leaf-231.jpg` is an unchanged copy of Curry Leaf (10).jpg,
