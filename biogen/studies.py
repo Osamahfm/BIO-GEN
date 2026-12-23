@@ -282,16 +282,27 @@ def report(case):
             else:
                 sections.append('<p>No matched published control benchmark was applied. Response rates are scenario inputs.</p>')
             for d in row['designs']:
-                sections.append(f'<h3>{d["name"]} · N={d["total"]} · {d["months"]} recruitment months · '
+                handoff = ' · carried to C10' if d['name'] == row['assumptions']['design'] else ''
+                sections.append(f'<h3>{d["name"]}{handoff} · N={d["total"]} · {d["months"]} recruitment months · '
                                 f'{d["cost"]} cost units · within budget: {d["feasible"]} · Pareto: {d["pareto"]}</h3>')
                 for p in d['phases']:
                     if 'allocation' in p:
                         amounts = ', '.join(f'{escape(i["name"])} {x:g}' for i,x in zip(row['formulation']['ingredients'],p['allocation']))
                         sections.append(f'<p>Phase {p["phase"]} · {p["blend_slots"]} virtual blend slots · '
                                         f'{amounts} (one abstract unit per slot, no dosing implication)</p>')
-                    metric = ('any event' if p['phase'] == 1 else 'difference meets threshold')
-                    sections.append(f'<p>Phase {p["phase"]} · N={p["enrolled"]} · {metric}: '
-                                    f'{p.get("any_event", p.get("above"))}% · valid draws {p.get("valid", DRAWS)}/{DRAWS}</p>')
+                    valid = p.get('valid', row['draws'])
+                    if not valid:
+                        sections.append(f'<p>Phase {p["phase"]} · N={p["enrolled"]} · no valid draws</p>')
+                        continue
+                    if p['phase'] == 1:
+                        unit = 'events'
+                        frequency = f'any event {p["any_event"]}%'
+                    else:
+                        unit = 'pp'
+                        frequency = f'at least {row["assumptions"]["threshold"]:g} pp in {p["above"]}%'
+                    sections.append(f'<p>Phase {p["phase"]} · N={p["enrolled"]} · median {p["median"]:g} {unit} · '
+                                    f'central 95% range {p["low"]:g} to {p["high"]:g} {unit} · {frequency} · '
+                                    f'valid draws {valid}/{row["draws"]}</p>')
         else:
             sections.append(f'<p>{escape(row["status"])} · {row["design"]} · monitoring rate: '
                             + ('no data' if row['rate'] is None else str(row['rate'])+'%')+'</p>')

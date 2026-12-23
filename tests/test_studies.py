@@ -46,6 +46,7 @@ def test_pipeline_and_archive():
     assert c10['readiness']['rate'] == 5
     report = ''.join(studies.report(c10))
     assert 'Synthetic trial designs' in report and '<script>' not in report
+    assert 'Base · carried to C10' in report and 'central 95% range 100 to 100 pp' in report
     assert '&lt;script&gt;' in report
     exported = client.get('/api/cases/'+c10['id']+'/export.json').json()
     assert exported['case']['stage'] == 'C10'
