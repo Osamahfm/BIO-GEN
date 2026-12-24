@@ -60,9 +60,9 @@ Double-click **Start BIO-GEN.cmd**, or run `./start.ps1` from this folder.
 
 Visit **http://127.0.0.1:8765**. Run setup once on each computer before starting the server. The launcher starts a hidden local server and opens your browser, or reuses the existing BIO-GEN server. Use **Stop BIO-GEN.cmd** to stop it; saved cases remain on disk.
 
-The ten-process workflow runs locally without an account or API key. Setup installs the ADMET-AI pretrained weights with its Python package. Dataset downloads and evidence refresh need internet access. The optional OpenAI evidence review also needs internet access and an API key.
+The ten-process workflow runs locally without an account or API key. Setup installs the ADMET-AI pretrained weights with its Python package. Dataset downloads and evidence refresh need internet access. Optional AI evidence reviews also need internet access and an API key.
 
-### Optional OpenAI evidence review
+### Optional AI evidence review
 
 Open a case with a saved result and choose **Draft evidence review** under
 **Evidence & Uncertainty**. BIO-GEN uses the case revision's saved results and
@@ -70,22 +70,26 @@ selected evidence records to draft findings, uncertainties and questions for
 expert review. Expand **Inspect cited evidence** to check the records referenced
 by the draft. Use **Record a review** to enter your own assessment.
 
-Start BIO-GEN from a PowerShell window that has an OpenAI API key in its environment.
-Enter the key at the masked prompt and leave it in this shell for the launch.
+Double-click **Start BIO-GEN with Groq.cmd** or **Start BIO-GEN with OpenAI.cmd**
+and enter the corresponding key at the masked prompt. The launcher restarts
+BIO-GEN if needed and confirms that the selected provider is enabled for that
+session. Get a Groq key in the [Groq console](https://console.groq.com/keys).
 
-```powershell
-$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
-& '.\Stop BIO-GEN.cmd'
-& '.\Start BIO-GEN.cmd'
-```
+If you already set `GROQ_API_KEY` or `OPENAI_API_KEY` in a PowerShell
+window, launch **Start BIO-GEN.cmd** from that window. When both keys are set,
+the default is OpenAI. Set `BIOGEN_LLM_PROVIDER` to `groq` or `openai` to
+choose explicitly. A Codex Cloud vault entry is separate from the local server.
 
-The default model is `gpt-6.1-terra`. Set `BIOGEN_OPENAI_MODEL` before launch
-to select another available model with Responses API Structured Outputs.
+Groq defaults to `openai/gpt-oss-20b` and supports a
+`BIOGEN_GROQ_MODEL` override. OpenAI defaults to `gpt-6.1-terra` and supports
+a `BIOGEN_OPENAI_MODEL` override. The selected model must support strict
+Structured Outputs.
+
 Generating a draft submits selected saved results and public reference metadata
-to OpenAI. Images, researcher names, case titles and free-text notes stay in
-BIO-GEN. Drafts are displayed for review and do not create case revisions or
-appear in saved reports. BIO-GEN sends `store: false` with each draft request.
-See [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data).
+to the chosen provider. Images, researcher names, case titles and free-text
+notes stay in BIO-GEN. Drafting does not create case revisions or change saved
+reports. OpenAI requests use `store: false`. See [Groq data handling](https://console.groq.com/docs/your-data) and
+[OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data).
 
 ## Try the demonstration
 
@@ -135,7 +139,7 @@ Details: [model report](models/identification.json), [split manifest](models/spl
 - The installed LOTUS release provides broad species-level coverage. Its 37,469 organism labels include non-plant organisms. Plant part is unverified unless separately supported by the curated references. Missing records remain explicit evidence gaps; database coverage is not chemical completeness.
 - Process 3 performs physicochemical filtering. Process 4 performs a bounded automatic scenario search. Process 5 ranks model-based target hypotheses. NSGA-II and MOBO remain future optimization components.
 - Reviews are recorded as supplied. Reviewer credentials are not authenticated. A review note does not silently clear measured image failures.
-- Ayur-Ai provides offline TF-IDF retrieval for plant context. The optional OpenAI review drafts from saved case evidence and cites the supplied records.
+- Ayur-Ai provides offline TF-IDF retrieval for plant context. The optional AI review drafts from saved case evidence and cites the supplied records.
 - Processes 7–10 use illustrative scenarios. The application cannot establish clinical safety, efficacy or regulatory compliance.
 
 ## Project layout
