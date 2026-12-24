@@ -4,12 +4,15 @@ function openLLMReview(){
   const dialog=$('llmDraftDialog'), generate=$('llmGenerate');
   const status=$('llmDraftStatus'), output=$('llmDraftOutput');
   const config=system?.llm_review;
+  const provider=config?.provider||(config?.enabled?'OpenAI':null);
   $('llmDraftSnapshot').textContent=`Saved ${snapshot.stage} · revision ${snapshot.revision}`;
+  $('llmDraftProvider').textContent=provider||'the configured provider';
+  generate.textContent=provider?`Generate with ${provider}`:'Generate draft';
   output.replaceChildren();
   generate.disabled=!config?.enabled;
   status.textContent=config?.enabled
     ? `Model ${config.model}. Review the draft and its sources before recording a decision.`
-    : 'Set OPENAI_API_KEY on the server, then restart BIO-GEN to enable drafting.';
+    : 'Use Start BIO-GEN with Groq.cmd or Start BIO-GEN with OpenAI.cmd to configure a key.';
   let activeRequest;
   dialog.onclose=()=>activeRequest?.abort();
   generate.onclick=async()=>{
@@ -29,7 +32,7 @@ function openLLMReview(){
         return;
       }
       output.innerHTML=renderLLMReview(result);
-      status.textContent=`OpenAI draft · ${result.model} · ${result.stage} revision ${result.revision}`;
+      status.textContent=`${result.provider||provider} draft · ${result.model} · ${result.stage} revision ${result.revision}`;
     }catch(error){
       if(!request.signal.aborted)status.textContent=error.message;
     }finally{

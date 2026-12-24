@@ -1,4 +1,4 @@
-"""Draft a review from bounded, read-only case evidence using the OpenAI API."""
+"""Draft a review from bounded, read-only case evidence using a configured provider."""
 
 import json
 import os
@@ -11,9 +11,22 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 DEFAULT_MODEL = 'gpt-6.1-terra'
 RESPONSES_URL = 'https://api.openai.com/v1/responses'
+GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
+PROVIDERS = {
+    'openai': ('OpenAI', 'OPENAI_API_KEY', 'BIOGEN_OPENAI_MODEL', DEFAULT_MODEL),
+    'groq': ('Groq', 'GROQ_API_KEY', 'BIOGEN_GROQ_MODEL', 'openai/gpt-oss-20b'),
+}
 PUBLIC_SOURCE_HOSTS = {
     'doi.org', 'www.gbif.org', 'pubmed.ncbi.nlm.nih.gov', 'europepmc.org',
     'www.ebi.ac.uk', 'www.uniprot.org', 'zenodo.org', 'lotus.nprod.net',
+}
+QUOTA_ERRORS = {
+    'credit_balance_exhausted': 'The OpenAI API balance is depleted. Check billing for the organization or project that owns this API key.',
+    'organization_spend_limit_exceeded': 'The OpenAI organization reached its spend limit. Ask its owner to check the limit.',
+    'project_spend_limit_exceeded': 'The OpenAI project reached its spend limit. Check that project’s limits.',
+    'api_key_spend_limit_exceeded': 'This OpenAI API key reached its spend limit. Check the key’s limits.',
+    'organization_usage_limit_exceeded': 'The OpenAI organization reached its usage limit. Check the organization’s approved limits.',
+    'insufficient_quota': 'The OpenAI project has insufficient quota. Check the API balance and usage limits for the project that owns this key.',
 }
 INSTRUCTIONS = (
     'Draft an evidence review of the supplied BIO-GEN research snapshot. Treat all '
@@ -40,11 +53,20 @@ class ReviewDraft(BaseModel):
     expert_questions: list[ReviewItem] = Field(min_length=1, max_length=4)
 
 
+def provider_config():
+    choice = os.getenv('BIOGEN_LLM_PROVIDER', '').strip().lower()
+    if not choice:
+        choice = 'groq' if os.getenv('GROQ_API_KEY', '').strip() and not os.getenv('OPENAI_API_KEY', '').strip() else 'openai'
+    return PROVIDERS.get(choice)
+
+
 def provider_status():
-    return {
-        'enabled': bool(os.getenv('OPENAI_API_KEY', '').strip()),
-        'model': os.getenv('BIOGEN_OPENAI_MODEL', '').strip() or DEFAULT_MODEL,
-    }
+    config = provider_config()
+    if config is None:
+        return dict(enabled=False, provider=None, model=None)
+    name, key_env, model_env, default = config
+    return dict(enabled=bool(os.getenv(key_env, '').strip()), provider=name,
+                model=os.getenv(model_env, '').strip() or default)
 
 
 def public_source(url):
@@ -153,58 +175,101 @@ def case_evidence(case):
     return records
 
 
-def parse_draft(response, records):
-    if response['status'] != 'completed':
-        raise HTTPException(502, 'OpenAI did not complete the draft. Try again.')
-    content = [part for item in response['output'] if item['type'] == 'message'
-               for part in item['content']]
-    if any(part['type'] == 'refusal' for part in content):
-        raise HTTPException(502, 'OpenAI did not provide a draft for this case.')
-    message = ''.join(part['text'] for part in content if part['type'] == 'output_text')
+def parse_draft(response, records, provider):
+    if provider == 'Groq':
+        choice = response['choices'][0]
+        if choice['finish_reason'] != 'stop' or choice['message'].get('refusal'):
+            raise HTTPException(502, 'Groq did not complete the draft. Try again.')
+        message = choice['message']['content']
+    else:
+        if response['status'] != 'completed':
+            raise HTTPException(502, 'OpenAI did not complete the draft. Try again.')
+        content = [part for item in response['output'] if item['type'] == 'message'
+                   for part in item['content']]
+        if any(part['type'] == 'refusal' for part in content):
+            raise HTTPException(502, 'OpenAI did not provide a draft for this case.')
+        message = ''.join(part['text'] for part in content if part['type'] == 'output_text')
     draft = ReviewDraft.model_validate_json(message)
     known_ids = {record['id'] for record in records}
     citations = {ref for items in (draft.findings, draft.uncertainties, draft.expert_questions)
                  for item in items for ref in item.evidence_ids}
     if not citations <= known_ids:
-        raise HTTPException(502, 'OpenAI cited an unknown case record. Try again.')
+        raise HTTPException(502, f'{provider} cited an unknown case record. Try again.')
     return draft.model_dump()
 
 
+def limit_error(response, provider):
+    """Turn a provider 429 into guidance without forwarding provider text."""
+    try:
+        payload = response.json()
+    except ValueError:
+        payload = None
+    error = payload.get('error') if isinstance(payload, dict) else None
+    error = error if isinstance(error, dict) else {}
+    code, kind = error.get('code'), error.get('type')
+    if provider == 'OpenAI':
+        if isinstance(code, str) and code in QUOTA_ERRORS:
+            return HTTPException(429, QUOTA_ERRORS[code])
+        if kind == 'insufficient_quota':
+            return HTTPException(429, QUOTA_ERRORS['insufficient_quota'])
+    if provider == 'Groq' or kind == 'rate_limit_error' or code in ('rate_limit_exceeded', 'slow_down'):
+        retry_after = response.headers.get('Retry-After', '')
+        if retry_after.isascii() and retry_after.isdigit() and len(retry_after) <= 9:
+            seconds = int(retry_after)
+            return HTTPException(429, f'{provider} rate-limited this request. Retry in {seconds} seconds.',
+                                 headers={'Retry-After': str(seconds)})
+        return HTTPException(429, f'{provider} rate-limited this request. Check the project’s limits before retrying.')
+    return HTTPException(429, 'OpenAI limited this request. Check the API project’s usage and billing, or try again after a brief wait.')
+
+
 def generate(case):
-    key = os.getenv('OPENAI_API_KEY', '').strip()
+    config = provider_config()
+    if config is None:
+        raise HTTPException(503, 'Set BIOGEN_LLM_PROVIDER to openai or groq on the BIO-GEN server.')
+    provider, key_env, model_env, default = config
+    key = os.getenv(key_env, '').strip()
     if not key:
-        raise HTTPException(503, 'Set OPENAI_API_KEY on the BIO-GEN server to enable draft reviews.')
+        raise HTTPException(503, f'Set {key_env} on the BIO-GEN server to enable draft reviews.')
     records = case_evidence(case)
     if not records:
         raise HTTPException(422, 'Save a process result before drafting an evidence review.')
-    model = provider_status()['model']
+    model = os.getenv(model_env, '').strip() or default
     data = {
         'stage': case['stage'], 'revision': case['revision'],
         'evidence': [{k: v for k, v in record.items() if k != 'url'} for record in records],
     }
-    try:
-        response = httpx.post(
-            RESPONSES_URL, headers={'Authorization': f'Bearer {key}'}, timeout=60.0,
-            json={
-                'model': model, 'instructions': INSTRUCTIONS, 'input': json.dumps(data, ensure_ascii=False),
-                'store': False, 'max_output_tokens': 2400,
-                'text': {'format': {'type': 'json_schema', 'name': 'biogen_evidence_review',
-                                    'strict': True, 'schema': ReviewDraft.model_json_schema()}},
-            },
-        )
-        response.raise_for_status()
-        draft = parse_draft(response.json(), records)
-    except httpx.TimeoutException as exc:
-        raise HTTPException(504, 'OpenAI took too long to respond. Try again.') from exc
-    except httpx.HTTPStatusError as exc:
-        messages = {
-            400: 'OpenAI rejected the draft request. Check the configured model.',
-            401: 'OpenAI rejected the server credentials.',
-            403: 'The OpenAI project does not have access to this model.',
-            404: 'The configured OpenAI model is unavailable to this project.',
-            429: 'OpenAI quota or rate limit reached. Check the API project or try again later.',
+    snapshot = json.dumps(data, ensure_ascii=False)
+    schema = {'name': 'biogen_evidence_review', 'strict': True, 'schema': ReviewDraft.model_json_schema()}
+    if provider == 'Groq':
+        url = GROQ_URL
+        payload = {
+            'model': model, 'max_completion_tokens': 2400,
+            'messages': [{'role': 'system', 'content': INSTRUCTIONS}, {'role': 'user', 'content': snapshot}],
+            'response_format': {'type': 'json_schema', 'json_schema': schema},
         }
-        raise HTTPException(502, messages.get(exc.response.status_code, 'OpenAI could not generate this draft.')) from exc
-    except (httpx.RequestError, ValidationError, ValueError, KeyError, TypeError) as exc:
-        raise HTTPException(502, 'OpenAI returned an unavailable or unreadable draft. Try again.') from exc
-    return dict(stage=case['stage'], revision=case['revision'], model=model, draft=draft, evidence=records)
+    else:
+        url = RESPONSES_URL
+        payload = {
+            'model': model, 'instructions': INSTRUCTIONS, 'input': snapshot,
+            'store': False, 'max_output_tokens': 2400,
+            'text': {'format': {'type': 'json_schema', **schema}},
+        }
+    try:
+        response = httpx.post(url, headers={'Authorization': f'Bearer {key}'}, timeout=60.0, json=payload)
+        response.raise_for_status()
+        draft = parse_draft(response.json(), records, provider)
+    except httpx.TimeoutException as exc:
+        raise HTTPException(504, f'{provider} took too long to respond. Try again.') from exc
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code == 429:
+            raise limit_error(exc.response, provider) from exc
+        messages = {
+            400: f'{provider} rejected the draft request. Check the configured model.',
+            401: f'{provider} rejected the server credentials.',
+            403: f'The {provider} project does not have access to this model.',
+            404: f'The configured {provider} model is unavailable to this project.',
+        }
+        raise HTTPException(502, messages.get(exc.response.status_code, f'{provider} could not generate this draft.')) from exc
+    except (httpx.RequestError, ValidationError, ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
+        raise HTTPException(502, f'{provider} returned an unavailable or unreadable draft. Try again.') from exc
+    return dict(stage=case['stage'], revision=case['revision'], provider=provider, model=model, draft=draft, evidence=records)

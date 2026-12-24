@@ -18,12 +18,12 @@
 <dialog id="llmDraftDialog" class="llm-review-dialog" aria-labelledby="llmDraftTitle">
   <h2 id="llmDraftTitle">Draft evidence review</h2>
   <p id="llmDraftSnapshot"></p>
-  <p>Generating sends selected saved results and public reference metadata to OpenAI. Images, researcher names, and free-text notes stay in BIO-GEN.</p>
+  <p>Generating sends selected saved results and public reference metadata to <span id="llmDraftProvider">the configured provider</span>. Images, researcher names, and free-text notes stay in BIO-GEN.</p>
   <p id="llmDraftStatus" role="status"></p>
   <div id="llmDraftOutput"></div>
   <form class="dialog-actions" method="dialog">
     <button class="button outline">Close</button>
-    <button type="button" class="button primary" id="llmGenerate">Generate with OpenAI</button>
+    <button type="button" class="button primary" id="llmGenerate">Generate draft</button>
   </form>
 </dialog>
 <dialog id="newDialog"><form id="newForm"><div class="eyebrow">A NEW RESEARCH DIRECTION</div><h2>Create a research case</h2><label>Case title<input name="title" placeholder="e.g. Tulsi leaf · exploratory screening" required maxlength="180"></label><div class="dialog-actions"><button type="button" class="button outline" onclick="document.getElementById('newDialog').close()">Cancel</button><button class="button primary">Create case →</button></div></form></dialog>
@@ -40,4 +40,4 @@
 <script src="/static/yolo.js?v=quality-3"></script>
 <script src="/static/identity.js?v=part-species-2"></script>
 <script src="/static/photo_identity.js?v=2"></script>
-<script src="/static/view3d.js?v=2"></script><script src="/static/llm_review.js?v=1"></script><script src="/static/app.js?v=llm-review-1"></script></body></html>
+<script src="/static/view3d.js?v=2"></script><script src="/static/llm_review.js?v=2"></script><script src="/static/app.js?v=llm-review-1"></script></body></html>
