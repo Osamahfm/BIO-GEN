@@ -60,7 +60,32 @@ Double-click **Start BIO-GEN.cmd**, or run `./start.ps1` from this folder.
 
 Visit **http://127.0.0.1:8765**. Run setup once on each computer before starting the server. The launcher starts a hidden local server and opens your browser, or reuses the existing BIO-GEN server. Use **Stop BIO-GEN.cmd** to stop it; saved cases remain on disk.
 
-The app runs on your computer. No account, hosted LLM, cloud database, or API key is required for the included workflow. Setup installs the ADMET-AI pretrained weights with its Python package. Dataset downloads, external evidence lookup and reference refresh require internet access.
+The ten-process workflow runs locally without an account or API key. Setup installs the ADMET-AI pretrained weights with its Python package. Dataset downloads and evidence refresh need internet access. The optional OpenAI evidence review also needs internet access and an API key.
+
+### Optional OpenAI evidence review
+
+Open a case with a saved result and choose **Draft evidence review** under
+**Evidence & Uncertainty**. BIO-GEN uses the case revision's saved results and
+selected evidence records to draft findings, uncertainties and questions for
+expert review. Expand **Inspect cited evidence** to check the records referenced
+by the draft. Use **Record a review** to enter your own assessment.
+
+Start BIO-GEN from a PowerShell window that has an OpenAI API key in its environment.
+Enter the key at the masked prompt and leave it in this shell for the launch.
+
+```powershell
+$env:OPENAI_API_KEY = [Net.NetworkCredential]::new('', (Read-Host 'OpenAI API key' -AsSecureString)).Password
+& '.\Stop BIO-GEN.cmd'
+& '.\Start BIO-GEN.cmd'
+```
+
+The default model is `gpt-6.1-terra`. Set `BIOGEN_OPENAI_MODEL` before launch
+to select another available model with Responses API Structured Outputs.
+Generating a draft submits selected saved results and public reference metadata
+to OpenAI. Images, researcher names, case titles and free-text notes stay in
+BIO-GEN. Drafts are displayed for review and do not create case revisions or
+appear in saved reports. BIO-GEN sends `store: false` with each draft request.
+See [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data).
 
 ## Try the demonstration
 
@@ -110,7 +135,7 @@ Details: [model report](models/identification.json), [split manifest](models/spl
 - The installed LOTUS release provides broad species-level coverage. Its 37,469 organism labels include non-plant organisms. Plant part is unverified unless separately supported by the curated references. Missing records remain explicit evidence gaps; database coverage is not chemical completeness.
 - Process 3 performs physicochemical filtering. Process 4 performs a bounded automatic scenario search. Process 5 ranks model-based target hypotheses. NSGA-II and MOBO remain future optimization components.
 - Reviews are recorded as supplied. Reviewer credentials are not authenticated. A review note does not silently clear measured image failures.
-- The implemented retrieval is Ayur-Ai's offline TF-IDF search, not a complete evidence-grounded LLM/RAG system.
+- Ayur-Ai provides offline TF-IDF retrieval for plant context. The optional OpenAI review drafts from saved case evidence and cites the supplied records.
 - Processes 7–10 use illustrative scenarios. The application cannot establish clinical safety, efficacy or regulatory compliance.
 
 ## Project layout
