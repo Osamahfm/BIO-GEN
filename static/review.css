@@ -80,3 +80,9 @@
  #screeningSummary small{font-size:11px}
  #safetyStudio .anatomy-systemic{display:flex;flex-wrap:wrap}
 }
+.evidence-panel #llmDraftAction:not([hidden]){margin:12px 0 8px}
+dialog.llm-review-dialog{max-width:680px}
+.llm-review-dialog li,.llm-review-dialog dd{line-height:1.6;overflow-wrap:anywhere}
+.llm-review-dialog dt{margin-top:12px;font-weight:650}
+.llm-review-dialog dd{margin-left:0}
+.llm-review-dialog small{color:#426458}

@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from typing import Annotated
 
 from . import anatomy_context, disease_context, studies, combination, condition_screening, photo_identity, part_species, identity, candidates, chemistry, molecular, molecular_evidence, part_profiles, production, profiling, quality, safety, safety_evidence, store, vision, turmeric_quality
+from . import llm_review
 from .settings import DATA, ROOT
 
 app = FastAPI(title='BIO-GEN', description='Processes 1–10 research proof of concept', version='0.1.0')
@@ -25,7 +26,7 @@ app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
 @app.middleware('http')
 async def supported_case_part(request, call_next):
     match = re.fullmatch(r'/api/cases/([a-f0-9]{32})/([^/]+)', request.url.path)
-    if match and request.method == 'POST' and match[2] not in {'profile', 'identify', 'image', 'reviews'}:
+    if match and request.method == 'POST' and match[2] not in {'profile', 'identify', 'image', 'reviews', 'evidence-draft'}:
         try:
             case = store.get(match[1])
         except KeyError:
@@ -188,7 +189,8 @@ def status():
     import importlib.metadata as md
     return {'application': 'BIO-GEN', 'plant_parts':list(part_profiles.PART_TERMS), 'photo_identity':photo_identity.status(), 'condition_screening':condition_screening.status(), 'vision': vision.status(), 'model': profiling.model_status(), 'species_models':part_species.status(), 'plants': len(profiling.knowledge().plants),
             'components': {x: md.version(x) for x in ['plantcv', 'rdkit', 'fastapi']},
-            'scope': 'Processes 1–10', 'case_count': store.case_count(), 'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
+            'scope': 'Processes 1–10', 'case_count': store.case_count(), 'llm_review': llm_review.provider_status(),
+            'compound_database': __import__('biogen.plant_compounds', fromlist=['status']).status()}
 
 
 @app.get('/api/plants')
@@ -838,6 +840,17 @@ def select_candidate(case_id: str, body: CandidateSelectionRequest):
     handoff['candidate_selection'] = selection
     return store.update(case_id, body.revision, {'candidate_selection': selection, 'formulation_input': handoff},
                         f'Candidate selected for formulation study: {chosen["compound"]["name"]}')
+
+
+@app.post('/api/cases/{case_id}/evidence-draft')
+def evidence_draft(case_id: str, body: Revision):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'The case changed. Reopen it before drafting a review.')
+    result = llm_review.generate(case)
+    if store.get(case_id)['revision'] != body.revision:
+        raise HTTPException(409, 'The case changed during drafting. Reopen it before trying again.')
+    return result
 
 
 @app.post('/api/cases/{case_id}/reviews')
