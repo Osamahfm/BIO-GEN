@@ -1,10 +1,12 @@
 function formulationSummary(b){
+  const tablet=b.tablet?.rows[b.tablet.selected];
   const mix=b.ingredients.map(i=>esc(i.name)+' '+i.share+'%').join(' + ');
   return `<div class="study-context"><div class="panel-kicker">C7 · ${b.optimization?'NSGA-II BALANCED':'SAVED FORMULATION'}</div>
     <h3>${esc(b.indication||'Exploratory case')}</h3><strong>${mix}</strong>
     <p>${esc(b.form)} · ${esc(b.anatomy?.label||'Body context unassigned')}${b.anatomy?' ('+esc(b.anatomy.basis)+')':''}
     ${b.optimization?' · Association index '+b.optimization.index.toFixed(4):''}</p>
     ${b.site?'<p>Researcher hypothesis · '+esc(b.site)+'</p>':''}
+    ${tablet?`<p>Synthetic tablet · Q45 ${tablet.q45}% · hardness ${tablet.hardness} a.u. · friability ${tablet.friability}%</p>`:''}
     <small>Simulation only · Clinical outcomes are independent assumptions.</small></div>`;
 }
 
@@ -81,12 +83,52 @@ function trialDesignDetails(r,d){
       `${p.valid??r.draws}/${r.draws}`]))+allocation;
 }
 
+function scenarioIntervals(scenarios){
+  const low=Math.min(0,...scenarios.map(row=>row.low));
+  const high=Math.max(0,...scenarios.map(row=>row.high));
+  const position=value=>high===low?50:100*(value-low)/(high-low);
+  return `<figure class="sim-plot"><figcaption>Simulated change from control</figcaption>
+    <small>Each line spans the central 95% of draws. The dot marks the median and the dashed line marks zero.</small>
+    ${scenarios.map((row,i)=>`<div class="sim-line"><span>${['Lower','Additive','Upper'][i]}</span>
+      <div class="sim-track sim-range" aria-hidden="true">
+        <i style="left:${position(row.low)}%;width:${position(row.high)-position(row.low)}%"></i>
+        <em style="left:${position(0)}%"></em><b style="left:${position(row.median)}%"></b>
+      </div><b>${esc(row.median)}</b></div>`).join('')}
+    <div class="sim-scale"><span>${low}</span><span>${high}</span></div>
+    <small>Arbitrary units · positive values indicate a higher simulated readout.</small></figure>`;
+}
+
+function designCosts(designs,budget){
+  const scale=Math.max(budget,...designs.map(d=>d.cost),1);
+  const fmt=value=>value.toLocaleString(undefined,{maximumFractionDigits:2});
+  return `<figure class="sim-plot"><figcaption>Enrollment cost by design</figcaption>
+    <small>Budget marker at ${fmt(budget)} cost units. Amber indicates a budget overrun.</small>
+    ${designs.map(d=>`<div class="sim-line"><span>${esc(d.name)} · ${d.total} enrolled</span>
+      <div class="sim-track" aria-hidden="true"><i style="width:${100*d.cost/scale}%;background:${d.cost>budget?'#b56b2e':'#18765b'}"></i><em style="left:${100*budget/scale}%"></em></div>
+      <b>${fmt(d.cost)}${d.cost>budget?' · over':''}</b></div>`).join('')}</figure>`;
+}
+
+function monitoringChart(r){
+  const {trigger,observed,events}=r.assumptions;
+  const rate=observed?100*events/observed:null;
+  const counts=[['Evidence gaps',r.gaps.length],['Alerts',r.alerts.length],['Source-linked reviews',r.sources],['Unresolved reviews',r.unresolved]];
+  const scale=Math.max(1,...counts.map(item=>item[1]));
+  return `<figure class="sim-plot"><figcaption>Monitoring and evidence review</figcaption>
+    ${rate==null?'<p>No synthetic records entered. Monitoring rate unavailable.</p>':`<div class="sim-line"><span>Events · ${events} of ${observed}</span>
+      <div class="sim-track" aria-hidden="true"><i style="width:${rate}%;background:${rate>=trigger?'#b56b2e':'#18765b'}"></i><em style="left:${trigger}%"></em></div>
+      <b>${r.rate}%</b></div><small>0–100% · Dashed marker at ${trigger}% · ${rate>=trigger?'Alert threshold reached':'Below alert threshold'}</small>`}
+    <h4>Review counts</h4>
+    ${counts.map(([label,count])=>`<div class="sim-line"><span>${label}</span><div class="sim-track" aria-hidden="true"><i style="width:${100*count/scale}%"></i></div><b>${count}</b></div>`).join('')}
+    <small>Bars use the largest count as their scale. Categories can overlap.</small></figure>`;
+}
+
 function studyResults(n,r){
   if(!r)return '';
   const range=p=>p.median==null?'No valid draws':`${p.median} [${p.low}, ${p.high}]`;
   const pct=x=>x==null?'No data':x+'%';
   const title=`<h3>Saved C${n} · input revision ${r.input_revision}</h3>`;
   if(n===8)return title+`<p>${r.draws.toLocaleString()} simulations per scenario · weighted contrast ${r.center}</p>`+
+    scenarioIntervals(r.scenarios)+
     (r.formulation?studyTable(['Ingredient','Share','Weighted contribution'],r.formulation.ingredients.map((item,i)=>[item.name,item.share+'%',r.contributions[i].toFixed(4)])):'')+
     studyTable(['Scenario','Shift','Median [central 95%]','Above zero'],r.scenarios.map((s,i)=>[['Lower','Additive','Upper'][i],s.shift,range(s),pct(s.positive)]))+
     `<p class="subtle">A positive result means a higher simulated readout. Its biological meaning is unknown.</p>`;
@@ -95,13 +137,14 @@ function studyResults(n,r){
     const reference=r.reference?`<h4>Phase III · no-effect benchmark · ${esc(d.name)}</h4><p>Both arms use the same placebo rate. Threshold crossings show sampling variation.</p>`+
       studyTable(['Both arms','Central 95% range (pp)','Threshold met','Valid draws'],r.reference.scenarios.map(s=>[pct(s.rate),s.valid?s.low+' to '+s.high:'Unavailable',pct(s.above),s.valid])):'';
     return title+`<p><strong>${esc(d.name)}</strong> carried to C10 · ${r.draws} simulations per phase</p>`+
-      trialComparison(r)+`<label class="trial-design-picker">Inspect a design
+      designCosts(r.designs,r.assumptions.budget)+trialComparison(r)+`<label class="trial-design-picker">Inspect a design
       <select id="trialDesignDetails">${r.designs.map(v=>`<option ${v===d?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>
       <div id="trialDesignResult" aria-live="polite">${trialDesignDetails(r,d)}</div>
       <p class="subtle">Phase I counts simulated event records after dropout. Phases II–III show blend minus control in percentage points (pp), excluding draws with empty arms. These frequencies are neither statistical power nor predictions of clinical success.</p>`+reference;
   }
   return title+`${formulationSummary(current.batch)}
     <a class="button primary" target="_blank" rel="noopener" href="/api/cases/${current.id}/report">View final report ↗</a>
+    ${monitoringChart(r)}
     ${r.flagged_ingredients?.length?'<h4>Ingredient signals · mixture risk unknown</h4>'+studyTable(['Ingredient','Share','Flag','Individual score'],r.flagged_ingredients.map(f=>[f.name,f.share+'%',f.endpoint,f.score.toFixed(4)])):''}
     <details><summary>Compare other conditions at these shares</summary><div id="savedRanking"></div></details>
     <div class="notice"><b>${esc(r.status)}</b> · ${r.gaps.length} gaps · ${r.alerts.length} alerts</div>

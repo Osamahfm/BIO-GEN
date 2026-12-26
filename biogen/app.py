@@ -1,3 +1,4 @@
+from typing import Literal
 import csv
 import html
 import io
@@ -1148,7 +1149,32 @@ def save_combination(case_id: str, body: CombinationRequest):
                         'Combination screened · ' + str(len(body.keys)) + ' compounds')
 
 
+class TabletExperiment(Revision):
+    mode: Literal['release', 'tradeoff'] = 'tradeoff'
+
+
+def tablet_result(mode):
+    import subprocess
+    from .tablet import experiment
+    try:
+        return experiment(mode)
+    except (subprocess.SubprocessError, OSError, ValueError) as exc:
+        raise HTTPException(503, 'Tablet simulation failed. Check the project dependencies and retry.') from exc
+
+
+@app.post('/api/cases/{case_id}/tablet-experiment')
+def preview_tablet(case_id: str, body: TabletExperiment):
+    case = store.get(case_id)
+    if case['revision'] != body.revision:
+        raise HTTPException(409, 'Reopen this case to use the latest revision.')
+    if not case.get('combination'):
+        raise HTTPException(422, 'Save a Process 6 combination first.')
+    return tablet_result(body.mode)
+
+
 class BatchRequest(Revision):
+    tablet_mode: Literal['release', 'tradeoff'] | None = None
+    tablet_index: int | None = Field(default=None, ge=0, strict=True)
     optimized: bool = False
     weights: list[float]
     units: int
@@ -1163,6 +1189,13 @@ def save_batch(case_id: str, body: BatchRequest):
     case, _ = molecular_case(case_id, body.revision)
     try:
         result = combination.simulate(case, body.weights, body.loss, body.units, body.form, body.disease_id, body.site)
+        if body.tablet_mode is not None or body.tablet_index is not None:
+            if body.form != 'Tablet' or body.tablet_mode is None or body.tablet_index is None:
+                raise ValueError('Choose a tablet experiment and an evaluated row.')
+            experiment = tablet_result(body.tablet_mode)
+            if body.tablet_index >= len(experiment['rows']):
+                raise ValueError('Unknown tablet experiment row.')
+            result['tablet'] = dict(experiment, selected=body.tablet_index)
         result['revision'] = body.revision + 1
         if body.disease_id:
             disease = next(d for d in case['combination']['diseases'] if d['id'] == body.disease_id)

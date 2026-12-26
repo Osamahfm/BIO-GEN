@@ -223,6 +223,14 @@ def formulation_report(batch):
     anatomy = batch.get('anatomy') or {}
     out = ['<h2>Selected formulation · '+escape(batch.get('indication') or 'Exploratory')+'</h2>',
            '<p><strong>'+mix+'</strong> · '+escape(batch['form'])+'</p>']
+    if simulation := batch.get('tablet'):
+        row = simulation['rows'][simulation['selected']]
+        out.append(f'<h3>Synthetic tablet study · {escape(simulation["method"])} · run {simulation["selected"]+1}</h3>')
+        out.append('<p>Illustrative only. Active blend 30% of tablet mass. '
+                   + ' · '.join(f'{escape(key)} {value}%' for key,value in row['excipients'].items())+'</p>')
+        out.append(f'<p>Q45 {row["q45"]}% · hardness {row["hardness"]} arbitrary units · '
+                   f'friability {row["friability"]}% · seed {simulation["seed"]}. '
+                   'These synthetic values are independent of compound identity and clinical outcomes.</p>')
     if anatomy:
         out.append('<p>Disease context · '+escape(anatomy['label'])+' ('+escape(anatomy['basis'])+')</p>')
     if opt := batch.get('optimization'):

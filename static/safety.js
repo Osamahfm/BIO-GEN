@@ -64,7 +64,7 @@ function renderSafety() {
     <h3>ADMET &amp; organ risk</h3>
     <p class="subtle">Compare predictions, inspect organ coverage and review supporting studies.</p></div>
     <span class="pill" id="admetStatus"></span></div>
-    ${shortlist.length ? `<form id="admetForm">
+    ${shortlist.length ? `<div id="nextScreen"></div><form id="admetForm">
       <label>Process 5 shortlist<select id="admetCompound">${shortlist.map((item,index) =>
         `<option value="${index}" ${index === Math.max(found,0) ? 'selected' : ''}>${esc(item.compound.name)}${runs.has(item.compound.smiles) ? ' · saved' : ''}</option>`).join('')}</select></label>
       <p class="subtle">ADMET-AI uses molecular structure. Protein targets provide research context.</p>

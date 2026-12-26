@@ -167,3 +167,5 @@ xarray==2026.12.0
 xsdata==26.12
 yarl==1.25.1
 zict==3.0.0
+
+botorch==0.16.1
